@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 00:42:00 (KST)",
-  "count": 82,
+  "updated_at": "2026-12-06 00:48:53 (KST)",
+  "count": 77,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -861,80 +861,6 @@
         "파리",
         "몽생미셸",
         "지베르니"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "프랑스 완전일주 10일 #남프랑스일주#몽생미쉘/지베르니#루아르고성#와이너리#10大하이라이트/아울렛#월드체인4성급/파노라마레스토랑",
-      "price": "5,465,000원~",
-      "price_num": 5465000,
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "아비뇽",
-        "리옹",
-        "에즈",
-        "지베르니",
-        "루아르"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "서유럽 3국 10일(프/스/이)_노팁 /세느강유람선/융프라우요흐/마테호른뷰/루체른/스트라스부르/아울렛/자유시간",
-      "price": "6,790,000원~",
-      "price_num": 6790000,
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "cities": [
-        "스트라스부르",
-        "콜마르",
-        "루체른"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "서유럽 3국 10일(프/스/이) [라이프전용] 1인 599만원_ 노팁/노옵션/스위스3DAY(융프라우/마테호른/베른)/나폼소/베니스아울렛",
-      "price": "6,290,000원~",
-      "price_num": 6290000,
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "니스",
-        "로마"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "서유럽 3국 10일(프/스/이)_와이너리투어_스위스2DAY(피르스트&융프라우)_베르사유/에펠탑&세느강유람선_전4성호텔",
-      "price": "6,890,000원~",
-      "price_num": 6890000,
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "[연휴 출발] 서유럽 3국 (프랑스/스위스/이탈리아) 9일~10일",
-      "price": "3,199,000원~",
-      "price_num": 3199000,
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
       "is_new": false
