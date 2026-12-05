@@ -1,24 +1,316 @@
 {
-  "updated_at": "2026-12-05 23:38:12 (KST)",
-  "count": 3,
+  "updated_at": "2026-12-05 23:47:19 (KST)",
+  "count": 13,
+  "exchange_rate": {
+    "current": 1425.57,
+    "high": 1517.02,
+    "low": 1425.57,
+    "avg": 1471.15,
+    "diff": -83.71,
+    "diff_pct": -5.55,
+    "summary": "현재 1유로는 1,425.6원이며, 한 달 전보다 83.7원(5.55%) 하락한 약세 흐름입니다. 최근 30일 평균(1,471.2원) 대비 평균보다 낮은(유리한) 구간에 있습니다.",
+    "history": [
+      {
+        "date": "2026-11-05",
+        "rate": 1509.28
+      },
+      {
+        "date": "2026-11-06",
+        "rate": 1517.02
+      },
+      {
+        "date": "2026-11-09",
+        "rate": 1507.46
+      },
+      {
+        "date": "2026-11-10",
+        "rate": 1501.56
+      },
+      {
+        "date": "2026-11-11",
+        "rate": 1487.57
+      },
+      {
+        "date": "2026-11-12",
+        "rate": 1478.32
+      },
+      {
+        "date": "2026-11-13",
+        "rate": 1477.8
+      },
+      {
+        "date": "2026-11-16",
+        "rate": 1470.23
+      },
+      {
+        "date": "2026-11-17",
+        "rate": 1468.36
+      },
+      {
+        "date": "2026-11-18",
+        "rate": 1461.3
+      },
+      {
+        "date": "2026-11-19",
+        "rate": 1460.23
+      },
+      {
+        "date": "2026-11-20",
+        "rate": 1472.04
+      },
+      {
+        "date": "2026-11-23",
+        "rate": 1475.51
+      },
+      {
+        "date": "2026-11-24",
+        "rate": 1473.99
+      },
+      {
+        "date": "2026-11-25",
+        "rate": 1471.19
+      },
+      {
+        "date": "2026-11-26",
+        "rate": 1475.75
+      },
+      {
+        "date": "2026-11-27",
+        "rate": 1462.65
+      },
+      {
+        "date": "2026-11-30",
+        "rate": 1449.87
+      },
+      {
+        "date": "2026-12-01",
+        "rate": 1447.85
+      },
+      {
+        "date": "2026-12-02",
+        "rate": 1441.01
+      },
+      {
+        "date": "2026-12-03",
+        "rate": 1430.79
+      },
+      {
+        "date": "2026-12-04",
+        "rate": 1425.57
+      }
+    ]
+  },
   "products": [
     {
       "agency": "하나투어",
-      "title": "[즉시확정][파리] 뮤지엄패스 2일권 #e티켓 #교환X #바로사용",
-      "price": "139,081원",
-      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+      "title": "남프랑스 9일#미모사로드[ 봄레미모사~망들리우라나풀르] #황금일정 #시내호텔1박 #프로방스부터 코트다쥐르까지 #소도시투어#역사문화 예술기행#맛10",
+      "price": "4,899,000원~",
+      "price_num": 4899000,
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "cities": [
+        "니스",
+        "프로방스",
+        "아비뇽",
+        "마르세유",
+        "엑상프로방스",
+        "에즈"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
     },
     {
       "agency": "하나투어",
-      "title": "[즉시확정][파리] 뮤지엄패스 4일권 #e티켓 #교환X #바로사용",
-      "price": "170,558원",
-      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+      "title": "프랑스&스위스 +런던 12일#전일정4성호텔 #시내호텔1박 #2대전망대(융프라우&리기산) #몽생미쉘 #베르사유 #파리1일자유 #리기LOK7전망대식사 #파리뷰프렌치3코스#세느강유람선",
+      "price": "6,931,600원~",
+      "price_num": 6931600,
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "파리",
+        "몽생미셸",
+        "옹플뢰르",
+        "베르사유",
+        "인터라켄",
+        "루체른"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
     },
     {
       "agency": "하나투어",
-      "title": "[파리] 루브르박물관 투어 #공인가이드",
-      "price": "31,108원",
-      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+      "title": "프랑스 일주 10일 #시내호텔1박 #에펠탑2층전망대 #몽생미셸 #샤갈&오르세미술관 #세느강유람선 #보르도와이너리 #초고속열차T.G.V.탑승 #맛8",
+      "price": "5,199,000원~",
+      "price_num": 5199000,
+      "type": "프랑스 단독",
+      "airline": "티웨이",
+      "cities": [
+        "파리",
+        "니스",
+        "몽생미셸",
+        "프로방스",
+        "아비뇽",
+        "마르세유"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[출발확정] 서유럽 3국* 10일 #전 일정 4성 호텔 #시내호텔 1박 #스위스 2박 #융프라우 #3대특전(세느강유람선,베네치아 대운하투어,로마벤츠투어) #에펠탑프렌치3코스 #시에나",
+      "price": "5,899,000원~",
+      "price_num": 5899000,
+      "type": "프랑스 멀티",
+      "airline": "티웨이",
+      "cities": [
+        "파리",
+        "인터라켄",
+        "루체른",
+        "로마",
+        "베네치아",
+        "피렌체"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[겨울여행페스타]프랑스 일주 10일 #파리와 남프랑스 #몽생미쉘 #시내호텔1박#노르망디에서~프로방스까지#보르도와이너리#샤갈미술관#초고속열차T.G.V.탑승#맛9",
+      "price": "4,999,000원~",
+      "price_num": 4999000,
+      "type": "프랑스 단독",
+      "airline": "티웨이",
+      "cities": [
+        "파리",
+        "니스",
+        "몽생미셸",
+        "프로방스",
+        "아비뇽",
+        "마르세유"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "서유럽 3국 (독일,프랑스,스위스) 9일 #아기자기 소도시 #시내호텔 1박 #융프라우 요흐 #힐링 온천 체험 #루체른 #스트라스부르 #콜마르 #퓌센",
+      "price": "5,399,000원~",
+      "price_num": 5399000,
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "스트라스부르",
+        "콜마르",
+        "취리히",
+        "인터라켄",
+        "루체른",
+        "프랑크푸르트"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[로마공항미팅]서유럽 3국 9일#시내호텔 2박#전 일정 4성 호텔 #스위스2박 #융프라우 #에펠탑/세느강유람선 #베네치아 대운하투어 #로마벤츠투어 #9대특식",
+      "price": "5,490,000원~",
+      "price_num": 5490000,
+      "type": "프랑스 멀티",
+      "airline": "항공사 미표기",
+      "cities": [
+        "파리",
+        "인터라켄",
+        "루체른",
+        "로마",
+        "베네치아",
+        "피렌체"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[랜드팩] 프랑스&스위스 2개국 8일 #전일정4성호텔 #시내호텔1박 #융프라우 #그뤼에르치즈공장 #베르사유 #고흐마을 #노르망디 #몽생미쉘 #파리뷰프렌치3코스#세느강유람선#맛",
+      "price": "4,590,000원~",
+      "price_num": 4590000,
+      "type": "프랑스 멀티",
+      "airline": "항공사 미표기",
+      "cities": [
+        "파리",
+        "베르사유",
+        "로마",
+        "베네치아"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[랜드팩] 서유럽 4국 11일#시내호텔1박 #전일정4성급 호텔 #융프라우등정#3대특전(세느강유람선,베네치아 대운하투어,로마벤츠투어) #파리뷰프렌치3코스 #피사",
+      "price": "6,090,000원~",
+      "price_num": 6090000,
+      "type": "프랑스 멀티",
+      "airline": "항공사 미표기",
+      "cities": [
+        "파리",
+        "로마",
+        "베네치아"
+      ],
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4%20%ED%8C%A8%ED%82%A4%EC%A7%80&keywordCateg=DS",
+      "is_new": true
+    },
+    {
+      "agency": "교원투어",
+      "title": "서유럽 3국 9일(프/스/이) [THE끌림] 파리2DAY+융프라우+2대박물관(루브르/바티칸)_6대특식_아울렛",
+      "price": "2,940,000원~",
+      "price_num": 2940000,
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "cities": [
+        "파리",
+        "칸"
+      ],
+      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "is_new": true
+    },
+    {
+      "agency": "교원투어",
+      "title": "12/18,22,23,26 ,1/9 확정🧡서유럽3국 9일/10일(프/스/이) [매력만점🧡_ NO환차] 4성급(월드체인포함) #최초의산악열차+리기등정' #폼페이/아말피코스트/포지타노",
+      "price": "2,999,000원~",
+      "price_num": 2999000,
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "cities": [
+        "파리"
+      ],
+      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "is_new": true
+    },
+    {
+      "agency": "교원투어",
+      "title": "서유럽 3국 9일(프/스/이) #주말출도착# 2大박물관(루브르/바티칸)_알프스의 여왕'리기+산악열차'#폼페이/아말피코스트/포지타노",
+      "price": "2,799,000원~",
+      "price_num": 2799000,
+      "type": "프랑스 멀티",
+      "airline": "핀에어",
+      "cities": [
+        "칸"
+      ],
+      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "is_new": true
+    },
+    {
+      "agency": "교원투어",
+      "title": "서유럽 3국 10일(프/스/이) [돌로미티를 품은⛰️] #직항탑승 #융프라우/돌로미티+파리2DAY# 바티칸하이패스+4성급7박+특식",
+      "price": "3,090,000원~",
+      "price_num": 3090000,
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "파리",
+        "칸"
+      ],
+      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "is_new": true
     }
   ]
 }
