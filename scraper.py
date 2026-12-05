@@ -143,19 +143,21 @@ def is_valid_title(line):
 def norm(s):
     return re.sub(r'[^가-힣a-zA-Z0-9]', '', s or '').lower()
 
-def find_code_in_json(obj, norm_keys, agency_name, debug_keys):
+def find_code_in_json(obj, norm_keys, price_num, agency_name):
     if isinstance(obj, dict):
         matched = False
+        has_price = False
         for v in obj.values():
-            if isinstance(v, str) and len(v) >= 8:
+            if isinstance(v, str) and len(v) >= 6:
                 nv = norm(v)
                 if any(nk in nv for nk in norm_keys):
                     matched = True
-                    break
-        if matched:
-            if len(debug_keys) < 1:
-                debug_keys.append(list(obj.keys())[:15])
+            elif isinstance(v, (int, float)) and int(v) == price_num:
+                has_price = True
+            if isinstance(v, str) and (str(price_num) in v.replace(",", "")):
+                has_price = True
 
+        if matched or (has_price and any(isinstance(v, str) and len(v) >= 10 and any(k in v for k in ("프랑스", "파리", "서유럽", "유럽")) for v in obj.values())):
             if agency_name == "하나투어":
                 code = obj.get("saleProdCd") or obj.get("rprsProdCd") or obj.get("pkgCd")
                 if code:
@@ -184,17 +186,17 @@ def find_code_in_json(obj, norm_keys, agency_name, debug_keys):
                     return f"https://lottetour.com/product/detail/{vs}"
 
         for v in obj.values():
-            res = find_code_in_json(v, norm_keys, agency_name, debug_keys)
+            res = find_code_in_json(v, norm_keys, price_num, agency_name)
             if res:
                 return res
     elif isinstance(obj, list):
         for item in obj:
-            res = find_code_in_json(item, norm_keys, agency_name, debug_keys)
+            res = find_code_in_json(item, norm_keys, price_num, agency_name)
             if res:
                 return res
     return None
 
-def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons, debug_keys):
+def extract_detail_url(card, title, price_num, agency_name, base_domain, fallback_url, api_jsons):
     try:
         anc = card.locator("xpath=ancestor-or-self::a[@href]").first
         if anc.count() > 0:
@@ -215,12 +217,11 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
         pass
 
     nt = norm(title)
-    norm_keys = [k for k in [nt[:10], nt[3:13], nt[-10:]] if len(k) >= 6]
-    if norm_keys:
-        for data in api_jsons:
-            found = find_code_in_json(data, norm_keys, agency_name, debug_keys)
-            if found:
-                return found
+    norm_keys = [k for k in [nt[:8], nt[4:12], nt[-8:]] if len(k) >= 5]
+    for data in api_jsons:
+        found = find_code_in_json(data, norm_keys, price_num, agency_name)
+        if found:
+            return found
 
     try:
         html = card.inner_html()
@@ -242,28 +243,31 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
     return fallback_url
 
 def extract_lottetour_cards(page, base_domain, fallback_url):
-    """롯데관광 전용: 상세 링크(<a>) 단위로 개별 상품 카드 분리"""
+    """롯데관광 전용: 가격 텍스트에서 가장 가까운 개별 상품 박스(li/div) 추출"""
     raw_items = page.evaluate("""() => {
         const results = [];
-        const links = Array.from(document.querySelectorAll('a[href]'));
-        const seenHref = new Set();
-        for (const a of links) {
-            const href = (a.getAttribute('href') || '').trim();
-            if (!href || href.startsWith('#') || href.toLowerCase().startsWith('javascript')) continue;
-            if (!/(pkg|prod|goods|detail|tour|ev_|master)/i.test(href)) continue;
-            if (seenHref.has(href)) continue;
-
-            // a 태그 자신 또는 가장 가까운 상품 박스(li/div)에서 텍스트 추출
-            let box = a;
-            for (let i = 0; i < 4 && box.parentElement; i++) {
-                const t = (box.innerText || '').trim();
-                if (/[1-9][0-9]?,[0-9]{3},[0-9]{3}/.test(t) && t.length >= 25) break;
-                box = box.parentElement;
+        const priceRegex = /[1-9][0-9]?,[0-9]{3},[0-9]{3}/;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const used = new Set();
+        let node;
+        while ((node = walker.nextNode())) {
+            const val = (node.nodeValue || '').trim();
+            if (!priceRegex.test(val)) continue;
+            let el = node.parentElement;
+            let card = null;
+            for (let i = 0; i < 6 && el && el !== document.body; i++) {
+                const txt = (el.innerText || '').trim();
+                if (txt.length >= 30 && txt.length <= 1200) {
+                    card = el;
+                    if (['LI', 'ARTICLE', 'TR'].includes(el.tagName) || txt.length >= 80) break;
+                }
+                el = el.parentElement;
             }
-            const txt = (box.innerText || '').trim();
-            if (txt.length >= 25 && txt.length <= 2000 && /[1-9][0-9]?,[0-9]{3},[0-9]{3}/.test(txt)) {
-                seenHref.add(href);
-                results.push({ text: txt, href: href });
+            if (card && !used.has(card)) {
+                used.add(card);
+                const a = card.querySelector('a[href]') || card.closest('a[href]');
+                const href = a ? (a.getAttribute('href') || '') : '';
+                results.push({ text: card.innerText.trim(), href: href, html: card.innerHTML.slice(0, 800) });
             }
         }
         return results;
@@ -274,6 +278,8 @@ def extract_lottetour_cards(page, base_domain, fallback_url):
     for item in raw_items:
         text = item.get("text", "")
         href = (item.get("href") or "").strip()
+        html = item.get("html", "")
+
         price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})\s*원?~?', text)
         if not price_match:
             continue
@@ -295,7 +301,14 @@ def extract_lottetour_cards(page, base_domain, fallback_url):
             continue
         seen_titles.add(title)
 
-        full_link = href if href.startswith("http") else base_domain + href
+        full_link = fallback_url
+        if href and not href.startswith("#") and not href.lower().startswith("javascript"):
+            full_link = href if href.startswith("http") else base_domain + href
+        else:
+            m = re.search(r'([A-Z]{2,4}[0-9]{4,10})', html)
+            if m:
+                full_link = f"https://lottetour.com/product/detail/{m.group(1)}"
+
         trip_type, airline, cities = parse_metadata(title, text)
         products.append({
             "agency": "롯데관광",
@@ -315,7 +328,6 @@ def scrape_agency(context, agency):
     base_domain = "/".join(target_url.split("/")[:3])
     products = []
     api_jsons = []
-    debug_keys = []
     page = context.new_page()
 
     def handle_response(res):
@@ -388,7 +400,7 @@ def scrape_agency(context, agency):
                         continue
                     seen_titles.add(title)
 
-                    full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons, debug_keys)
+                    full_link = extract_detail_url(card, title, price_num, name, base_domain, page.url, api_jsons)
                     trip_type, airline, cities = parse_metadata(title, text)
 
                     products.append({
@@ -409,8 +421,6 @@ def scrape_agency(context, agency):
 
         linked_cnt = sum(1 for p in products if p["url"] != page.url)
         print(f"[{name}] 수집 완료: {len(products)}건 (개별링크 성공: {linked_cnt}건 / JSON: {len(api_jsons)}개)")
-        if name in ("교원투어", "한진관광") and linked_cnt < len(products) and debug_keys:
-            print(f"  └ [{name} JSON 키] {debug_keys[0]}")
     except Exception as e:
         print(f"[{name}] 오류 발생: {e}")
     finally:
