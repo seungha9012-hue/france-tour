@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 04:16:27 (KST)",
-  "count": 78,
+  "updated_at": "2026-12-06 04:22:48 (KST)",
+  "count": 83,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -448,7 +448,7 @@
     },
     {
       "agency": "롯데관광",
-      "title": "[유럽/아프리카/중동/인도]",
+      "title": "[유럽/아프리카/중동/인도]\n[정통][KE]『서유럽의 모든 것을 담다』 서유럽 3개국(프랑스/스위스/이탈리아) 10일",
       "price": "4,290,000원~",
       "price_num": 4290000,
       "type": "프랑스 멀티",
@@ -458,8 +458,80 @@
         "아를",
         "로마"
       ],
-      "url": "https://lottetour.com/evtList/826/854/1000/2792?godId=61230",
-      "is_new": false
+      "url": "https://lottetour.com/evtList/826/854/1000/2794?godId=61230",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[실속][KE]『오! 솔레미오(’O Sole Mio) 예술의 길 위에서』 서유럽 4개국(영국/프랑스/스위스/이탈리아) 10일",
+      "price": "5,390,000원~",
+      "price_num": 5390000,
+      "type": "프랑스 멀티",
+      "airline": "항공사 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1000/1492?godId=66028",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[정통][프랑스/직항][KE]『고흐가 들려주는 프로방스 이야기』 프랑스 완전일주 11일",
+      "price": "7,990,000원~",
+      "price_num": 7990000,
+      "type": "프랑스 단독",
+      "airline": "직항",
+      "cities": [
+        "파리",
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1000/2798?godId=51345",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』 남프랑스 일주 8일",
+      "price": "11,290,000원~",
+      "price_num": 11290000,
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "cities": [
+        "니스",
+        "프로방스",
+        "마르세유",
+        "모나코",
+        "칸"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1493/5399?godId=58653",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
+      "price": "12,990,000원~",
+      "price_num": 12990000,
+      "type": "프랑스 단독",
+      "airline": "항공사 미표기",
+      "cities": [
+        "파리",
+        "니스",
+        "몽생미셸"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1493/5339?godId=62978",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』 남프랑스+돌로미티 10일",
+      "price": "13,890,000원~",
+      "price_num": 13890000,
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1000/2792?godId=64994",
+      "is_new": true
     },
     {
       "agency": "한진관광",
@@ -543,7 +615,7 @@
         "루아르"
       ],
       "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41A99",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -556,7 +628,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41B62",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -569,7 +641,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWSEA0199",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -582,7 +654,7 @@
         "파리"
       ],
       "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWWEU0031",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -596,7 +668,7 @@
         "보르도"
       ],
       "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41989",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "참좋은여행",
