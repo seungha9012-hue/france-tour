@@ -29,7 +29,6 @@ CITIES = [
     "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트"
 ]
 
-# 8대 여행사 실제 검색 결과 URL
 AGENCIES = [
     {
         "name": "하나투어",
@@ -43,7 +42,7 @@ AGENCIES = [
     },
     {
         "name": "롯데관광",
-        "url": "https://lottetour.com/search?calenderKwd=&selectKey=KEY&category=globalpackage&subcategory=&searchDate=&pageNum=1&pageSize=20&minprice=&maxprice=&topmenutype=Y&kwd=%ED%94%84%EB%9E%91%EC%8A%A4&startPrice=&endPrice=&subkwd=&subdatekwd=",
+        "url": "https://www.lottetour.com/search?calenderKwd=&selectKey=KEY&category=globalpackage&subcategory=&searchDate=&pageNum=1&pageSize=20&minprice=&maxprice=&topmenutype=Y&kwd=%ED%94%84%EB%9E%91%EC%8A%A4&startPrice=&endPrice=&subkwd=&subdatekwd=",
         "mode": "direct"
     },
     {
@@ -63,8 +62,9 @@ AGENCIES = [
     },
     {
         "name": "내일투어",
-        "url": "https://www.naeiltour.co.kr/tour/search/search_list.asp?keyword=%ED%94%84%EB%9E%91%EC%8A%A4",
-        "mode": "direct"
+        "url": "https://www.naeiltour.co.kr/tour/search/search_list.asp",
+        "mode": "search",
+        "query": "프랑스"
     },
     {
         "name": "노랑풍선",
@@ -120,7 +120,6 @@ def parse_metadata(title, full_text):
         if a in combined:
             airline = a
             break
-    # 바티칸을 칸으로 오인식하지 않도록 처리
     cleaned = combined.replace("바티칸", "")
     found_cities = [c for c in CITIES if c in cleaned]
     if re.search(r'(?:^|[\s,/·#])칸(?:[\s,/·#]|$)', cleaned) and "칸느" not in found_cities:
@@ -172,21 +171,41 @@ def scrape_agency(context, agency):
     page = context.new_page()
     try:
         page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
-        page.wait_for_timeout(6000)
+        page.wait_for_timeout(4000)
         page.keyboard.press("Escape")
+
+        # 내일투어 등 POST 검색이 필요한 사이트 처리
+        if agency.get("mode") == "search":
+            search_selectors = [
+                "input[name*='keyword' i]", "input[id*='keyword' i]", "input[name*='search' i]",
+                "input[placeholder*='검색']", "input[title*='검색']", "input[type='text']"
+            ]
+            for sel in search_selectors:
+                loc = page.locator(sel).first
+                if loc.count() > 0 and loc.is_visible():
+                    loc.fill(agency["query"], force=True)
+                    loc.press("Enter")
+                    break
+            page.wait_for_timeout(6000)
+        else:
+            page.wait_for_timeout(3000)
+
         page.mouse.wheel(0, 1000)
         page.wait_for_timeout(2500)
 
-        cards = page.locator("li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr").all()
+        # 롯데관광/내일투어는 카드 구조가 다를 수 있어 탐색 범위 확장
+        selector = "li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], div[class*='list'], div[class*='box'], article, tr"
+        cards = page.locator(selector).all()
         seen_titles = set()
 
         for card in cards:
             try:
                 text = card.inner_text().strip()
-                if len(text) < 25 or len(text) > 750:
+                if len(text) < 20 or len(text) > 900:
                     continue
 
-                price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})원?~?', text)
+                # 100만원 이상 가격 패턴 (예: 3,890,000원 또는 3,890,000)
+                price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})\s*원?~?', text)
                 if not price_match:
                     continue
 
@@ -229,6 +248,9 @@ def scrape_agency(context, agency):
                 continue
 
         print(f"[{name}] 수집 완료: {len(products)}건")
+        if len(products) == 0:
+            preview = page.locator("body").inner_text()[:250].replace("\n", " ")
+            print(f"  └ [{name} 디버그] {preview}")
     except Exception as e:
         print(f"[{name}] 오류 발생: {e}")
     finally:
@@ -272,7 +294,6 @@ if __name__ == "__main__":
                     item["is_new"] = (len(old_keys) > 0 and key not in old_keys)
                     all_products.append(item)
             elif name in old_by_agency:
-                # 일시적 수집 실패 시 기존 데이터 유지
                 print(f"[{name}] 0건 수집되어 기존 데이터 {len(old_by_agency[name])}건 유지")
                 for old_item in old_by_agency[name]:
                     old_item["is_new"] = False
