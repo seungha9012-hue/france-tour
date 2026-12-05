@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 03:41:20 (KST)",
-  "count": 82,
+  "updated_at": "2026-12-06 04:16:27 (KST)",
+  "count": 78,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -290,7 +290,7 @@
         "피렌체",
         "밀라노"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101TW0",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261223OZB",
       "is_new": false
     },
     {
@@ -386,7 +386,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.modetour.com/package/MAP261030139",
+      "url": "https://www.modetour.com/package/MAP261030137",
       "is_new": false
     },
     {
@@ -427,7 +427,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.modetour.com/package/MAT251104002",
+      "url": "https://www.modetour.com/package/MAT231124005",
       "is_new": false
     },
     {
@@ -472,20 +472,7 @@
         "파리",
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": false
-    },
-    {
-      "agency": "한진관광",
-      "title": "(27.07.09 기준 최저가)",
-      "price": "26,900,000원~",
-      "price_num": 26900000,
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/8f9fe809-271c-4eea-abc4-ec03780da7c8/original.jpg",
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWWEU0033",
       "is_new": false
     },
     {
@@ -499,20 +486,7 @@
         "파리",
         "프로방스"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=2000000006",
-      "is_new": false
-    },
-    {
-      "agency": "한진관광",
-      "title": "(27.01.22 기준 최저가)",
-      "price": "4,362,800원~",
-      "price_num": 4362800,
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/4fa3a9db-e231-4cd8-9f3f-f5ad42cc4b1a/original.jpg",
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41C10",
       "is_new": false
     },
     {
@@ -525,20 +499,7 @@
       "cities": [
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": false
-    },
-    {
-      "agency": "한진관광",
-      "title": "(27.04.15 기준 최저가)",
-      "price": "14,990,000원~",
-      "price_num": 14990000,
-      "type": "프랑스 단독",
-      "airline": "루프트한자",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/cf11e0d7-6693-4a29-b4ed-79baaa7e54a7/original.jpg",
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41A75",
       "is_new": false
     },
     {
@@ -552,20 +513,7 @@
         "니스",
         "취리히"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": false
-    },
-    {
-      "agency": "한진관광",
-      "title": "(27.07.08 기준 최저가)",
-      "price": "26,900,000원~",
-      "price_num": 26900000,
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/8f9fe809-271c-4eea-abc4-ec03780da7c8/original.jpg",
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWWEU0036",
       "is_new": false
     },
     {
@@ -578,49 +526,77 @@
       "cities": [
         "루아르"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=2000000006",
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41293",
       "is_new": false
     },
     {
       "agency": "한진관광",
-      "title": "(27.01.05 기준 최저가)",
-      "price": "8,962,800원~",
-      "price_num": 8962800,
+      "title": "프랑스 북부 일주 9일 #몽 생미셸 #루아르 #샤르트르 #옹플뢰르 #쉬농소",
+      "price": "6,362,800원~",
+      "price_num": 6362800,
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "cities": [
+        "파리",
+        "몽생미셸",
+        "옹플뢰르",
+        "루아르"
+      ],
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41A99",
+      "is_new": true
+    },
+    {
+      "agency": "한진관광",
+      "title": "[설연휴] 서부지중해 크루즈 11일  #발코니 업그레이드  #스페인, 프랑스, 이탈리아, 몰타 #바르셀로나 시내투어",
+      "price": "6,390,000원~",
+      "price_num": 6390000,
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "cities": [
+        "바르셀로나"
+      ],
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41B62",
+      "is_new": true
+    },
+    {
+      "agency": "한진관광",
+      "title": "발리 6일 #월드체인 소피텔 #누사두아 비치 중심 #프랑스 풍 럭셔리 #우붓 관광#노쇼핑 #노팁",
+      "price": "2,743,400원~",
+      "price_num": 2743400,
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/d784ee88-ef04-46ba-a6fb-5dc824ea2e55/original.jpg",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWSEA0199",
+      "is_new": true
     },
     {
       "agency": "한진관광",
-      "title": "품격플러스THE 비즈팩THE 테마팩단독SKYPASS 바우처 상품코드 KWWEU0033★출발확정★[파리IN/OUT] 2027 에비앙 챔피언십 직관&라운드+프랑스·스위스 핵심 관광 9일 (비즈니스 탑승/VIP 라운지)💎2027 아문디 에비앙 챔피언십 𝐹𝒾𝓃𝒶𝓁 𝑅𝑜𝓊𝓃𝒹 𝒱𝐼𝒫 참관💎⛳대회 직후 에비앙 G.C(𝘌𝘷𝘪𝘢𝘯 𝘙𝘦𝘴𝘰𝘳𝘵 𝘎𝘰𝘭𝘧 𝘊𝘭𝘶𝘣) 라운드 포함 총 4회 라운드⛳✨프랑스에서 가장 럭셔리한 호텔 중 하나인 로얄 에비앙 호텔(𝘏𝘰𝘵𝘦𝘭 𝘙𝘰𝘺𝘢𝘭 𝘌𝘷𝘪𝘢𝘯) 5박 숙박✨대한항공26,900,000원~(27.07.09 기준 최저가)이전26.12다음캘린더(월)보기출발확정집중예약예약가능대기예약마감이전26.12다음일월화수목금토12345678910111213141516171819202122232425262728293031선택완료이전화1수2목3금4토5일6월7화8수9목10금11토12일13월14화15수16목17금18토19일20월21화22수23목24금25토26일27월28화29수30목31다음예약가능ON/OFF출발확정ON/OFF결과없음 등록된 상품이 없습니다.  다른 날짜를 선택하고 상품을 확인해보세요. 상품 상세 보기",
-      "price": "26,900,000원~",
-      "price_num": 26900000,
+      "title": "서유럽 5개국 크루즈 10일 #발코니UP #영국 #프랑스 #독일 #벨기에 #네덜란드",
+      "price": "7,462,800원~",
+      "price_num": 7462800,
       "type": "프랑스 멀티",
       "airline": "대한항공",
       "cities": [
-        "파리",
-        "니스"
+        "파리"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KWWEU0031",
+      "is_new": true
     },
     {
       "agency": "한진관광",
-      "title": "품격플러스THE 비즈팩THE 테마팩단독SKYPASS 바우처 상품코드 KWWEU0033★출발확정★[파리IN/OUT] 2027 에비앙 챔피언십 직관&라운드+프랑스·스위스 핵심 관광 9일 (비즈니스 탑승/VIP 라운지)💎2027 아문디 에비앙 챔피언십 𝐹𝒾𝓃𝒶𝓁 𝑅𝑜𝓊𝓃𝒹 𝒱𝐼𝒫 참관💎⛳대회 직후 에비앙 G.C(𝘌𝘷𝘪𝘢𝘯 𝘙𝘦𝘴𝘰𝘳𝘵 𝘎𝘰𝘭𝘧 𝘊𝘭𝘶𝘣) 라운드 포함 총 4회 라운드⛳✨프랑스에서 가장 럭셔리한 호텔 중 하나인 로얄 에비앙 호텔(𝘏𝘰𝘵𝘦𝘭 𝘙𝘰𝘺𝘢𝘭 𝘌𝘷𝘪𝘢𝘯) 5박 숙박✨대한항공26,900,000원~(27.07.09 기준 최저가)",
-      "price": "26,900,000원~",
-      "price_num": 26900000,
-      "type": "프랑스 멀티",
+      "title": "프랑스 11일 #퍼팩트일주 #보르도와이너리 #특급5박 #호텔식4회 #국내선2회",
+      "price": "10,962,800원~",
+      "price_num": 10962800,
+      "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
-        "파리",
-        "니스"
+        "리옹",
+        "보르도"
       ],
-      "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd=KW41989",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
@@ -632,7 +608,7 @@
       "cities": [
         "베르사유"
       ],
-      "url": "https://contents.verygoodtour.com/content/210/GB/0000/LON/image/{0}",
+      "url": "https://www.verygoodtour.com/Product/PackageMaster?MasterCode=EPP316",
       "is_new": false
     },
     {
@@ -660,7 +636,7 @@
         "스트라스부르",
         "루체른"
       ],
-      "url": "https://contents.verygoodtour.com/content/210/GB/0000/LON/image/{0}",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/SXB/image/{0}",
       "is_new": false
     },
     {
@@ -787,19 +763,6 @@
     },
     {
       "agency": "교원투어",
-      "title": "북유럽 4국 10일 [오직여행이지/베스트셀러] #노쇼핑#노옵션#5대피오르드#크루즈탑승#프레이케스톨렌 #5대 필수옵션포함 HIT",
-      "price": "3,399,000원~",
-      "price_num": 3399000,
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://www.kyowontour.com/display/masterMain?goodsCode=ENP205",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
       "title": "서유럽 3국 9일(프/스/이) [THE끌림] 파리2DAY+융프라우+2대박물관(루브르/바티칸)_6대특식_아울렛",
       "price": "2,940,000원~",
       "price_num": 2940000,
@@ -808,7 +771,7 @@
       "cities": [
         "파리"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/5966",
       "is_new": false
     },
     {
@@ -821,7 +784,7 @@
       "cities": [
         "파리"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/10125",
       "is_new": false
     },
     {
@@ -834,7 +797,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/14207",
       "is_new": false
     },
     {
@@ -847,22 +810,7 @@
       "cities": [
         "파리"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
-    },
-    {
-      "agency": "교원투어",
-      "title": "*방문도시: 파리(6)",
-      "price": "2,940,000원~",
-      "price_num": 2940000,
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "몽생미셸",
-        "지베르니"
-      ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/4244",
       "is_new": false
     },
     {
@@ -880,7 +828,7 @@
         "지베르니",
         "루아르"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/35029",
       "is_new": false
     },
     {
@@ -895,7 +843,7 @@
         "콜마르",
         "루체른"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/33962",
       "is_new": false
     },
     {
@@ -910,7 +858,7 @@
         "니스",
         "로마"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/26408",
       "is_new": false
     },
     {
@@ -923,7 +871,7 @@
       "cities": [
         "베르사유"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/36503",
       "is_new": false
     },
     {
@@ -936,7 +884,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+      "url": "https://www.kyowontour.com/product/detail/38258",
       "is_new": false
     },
     {
@@ -1157,7 +1105,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/39/39e7677d8d50f7a93cae4b11457e74dc.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1171,7 +1119,7 @@
         "베르사유",
         "루체른"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/d8/d88d1411a4d0f53c21ad97c6868d4125.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1184,7 +1132,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/25/251121a753da4a6409215cc28b91b784.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1197,7 +1145,7 @@
       "cities": [
         "베르사유"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/39/39e7677d8d50f7a93cae4b11457e74dc.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/ac/ac9a932bea794b4ff34e23ad3871f0bf.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1210,7 +1158,7 @@
       "cities": [
         "체르마트"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/39/39e7677d8d50f7a93cae4b11457e74dc.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/44/444978082bc6d3037d356e57bf42acfb.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1224,7 +1172,7 @@
         "니스",
         "루체른"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/eb/eb76763490982a3e27839354d926f783.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1239,7 +1187,7 @@
         "인터라켄",
         "체르마트"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/4f/4fb7a3ca767f257abdb8863297efe726.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/bc/bcd354e2e2d627a81beda121ac893237.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1252,7 +1200,7 @@
       "cities": [
         "베르사유"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/97/9750dbe25d4d3a0c1baf81d8db22ad3e.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1265,7 +1213,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/77/77683d654502717636513430423b337f.tn.410x280.jpg",
       "is_new": false
     },
     {
@@ -1278,7 +1226,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://dimgcdn.ybtour.co.kr/TN/6a/6a70474ccb21732072a19e499d7563fd.tn.410x280.jpg",
+      "url": "https://dimgcdn.ybtour.co.kr/TN/6b/6b2669fb9902d4238ae5c4a3db05da54.tn.410x280.jpg",
       "is_new": false
     }
   ]
