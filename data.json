@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 05:26:17 (KST)",
-  "count": 198,
+  "updated_at": "2026-12-06 05:50:05 (KST)",
+  "count": 189,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -335,7 +335,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEB105261210AFA",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -792,7 +792,7 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP136270401KEP",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1010,7 +1010,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC082261213OZT",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1024,7 +1024,7 @@
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK201270422LHA",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1300,7 +1300,7 @@
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1352,20 +1352,21 @@
     },
     {
       "agency": "하나투어",
-      "title": "[우리끼리] 예술과 낭만의 나라 프랑스북부일주 9일 #4명이상단독 #프라이빗여행 #지베르니 #루앙대성당 #몽생미쉘수도원 #옹플뢰르 #에트르타",
-      "price": "8,290,000원~",
-      "price_num": 8290000,
+      "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
+      "price": "18,400,000원~",
+      "price_num": 18400000,
       "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "대한항공",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
       "cities": [
-        "파리",
-        "몽생미셸",
-        "옹플뢰르",
-        "지베르니",
-        "베르사유"
+        "니스",
+        "프로방스",
+        "아비뇽",
+        "리옹",
+        "마르세유",
+        "모나코"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP107261210KEA",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
       "is_new": false
     },
     {
@@ -1386,21 +1387,20 @@
     },
     {
       "agency": "하나투어",
-      "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
-      "price": "18,400,000원~",
-      "price_num": 18400000,
+      "title": "[우리끼리] 예술과 낭만의 나라 프랑스북부일주 9일 #4명이상단독 #프라이빗여행 #지베르니 #루앙대성당 #몽생미쉘수도원 #옹플뢰르 #에트르타",
+      "price": "8,290,000원~",
+      "price_num": 8290000,
       "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
       "cities": [
-        "니스",
-        "프로방스",
-        "아비뇽",
-        "리옹",
-        "마르세유",
-        "모나코"
+        "파리",
+        "몽생미셸",
+        "옹플뢰르",
+        "지베르니",
+        "베르사유"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP107261210KEA",
       "is_new": false
     },
     {
@@ -1503,22 +1503,6 @@
     },
     {
       "agency": "하나투어",
-      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
-      "price": "3,490,000원~",
-      "price_num": 3490000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "cities": [
-        "마르세유",
-        "로마",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
       "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
       "price": "5,572,800원~",
       "price_num": 5572800,
@@ -1532,6 +1516,22 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
+      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
+      "price": "3,490,000원~",
+      "price_num": 3490000,
+      "depart_date": "",
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "cities": [
+        "마르세유",
+        "로마",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
       "is_new": false
     },
     {
@@ -1600,7 +1600,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270426KEW",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1616,23 +1616,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC102270107OZI",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
-      "price": "3,799,000원~",
-      "price_num": 3799000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "스트라스부르",
-        "콜마르",
-        "취리히",
-        "프랑크푸르트"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
       "is_new": false
     },
     {
@@ -1656,6 +1639,23 @@
     },
     {
       "agency": "하나투어",
+      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
+      "price": "3,799,000원~",
+      "price_num": 3799000,
+      "depart_date": "",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "스트라스부르",
+        "콜마르",
+        "취리히",
+        "프랑크푸르트"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "바르셀로나와 서부지중해 3개국 크루즈 10일 #코스타 토스카나호 #아시아나항공 탑승 #성가족성당 내부입장 포함",
       "price": "4,990,000원~",
       "price_num": 4990000,
@@ -1668,7 +1668,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC082261213OZT",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1684,7 +1684,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1699,7 +1699,7 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1713,7 +1713,7 @@
         "마드리드"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK203270420EKA",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1747,7 +1747,24 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270109KEI",
-      "is_new": true
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
+      "title": "[럭셔리 스테이] 모나코 6일 #호텔 드 파리 몬테카를로 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
+      "price": "16,300,000원~",
+      "price_num": 16300000,
+      "depart_date": "",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "cities": [
+        "파리",
+        "니스",
+        "모나코",
+        "에즈"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
+      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -1776,23 +1793,6 @@
         "파리",
         "니스",
         "모나코"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[럭셔리 스테이] 모나코 6일 #호텔 드 파리 몬테카를로 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
-      "price": "16,300,000원~",
-      "price_num": 16300000,
-      "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "니스",
-        "모나코",
-        "에즈"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
       "is_new": false
@@ -1895,7 +1895,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261221OZ000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1909,7 +1909,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261222OZ000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1923,7 +1923,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270118KE000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1937,7 +1937,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270125KE000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1951,7 +1951,7 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2798?evtCd=E01A270428KE000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1966,7 +1966,7 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270414LH000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1981,7 +1981,7 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270421LH000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -1996,7 +1996,7 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270428LH000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2010,7 +2010,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5339?evtCd=E01A270427EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2024,7 +2024,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270621EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2038,7 +2038,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270623EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2052,7 +2052,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270625EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2066,7 +2066,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270626EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2080,7 +2080,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270628EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "롯데관광",
@@ -2094,7 +2094,7 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270630EK000",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -2108,8 +2108,8 @@
         "파리",
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KWWEU0033&evtNo=OP202707090046",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -2123,22 +2123,22 @@
         "파리",
         "프로방스"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KW41C10&evtNo=OP202701150197",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "한진관광",
       "title": "[선착순6명 100만원 할인] 남프랑스 일주 9일 #비즈니스 #특급3연박 #미식여행 #예술가발자취",
-      "price": "14,990,000원~",
-      "price_num": 14990000,
+      "price": "13,990,000원~",
+      "price_num": 13990000,
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "루프트한자",
       "cities": [
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KW41A75&evtNo=OP202704150240",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -2152,8 +2152,8 @@
         "니스",
         "취리히"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KWWEU0036&evtNo=OP202707080047",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -2167,8 +2167,8 @@
         "니스",
         "취리히"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KWWEU0036&evtNo=OP202707080191",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -2181,8 +2181,8 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo=KW41293&evtNo=OP202701050535",
-      "is_new": true
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "is_new": false
     },
     {
       "agency": "참좋은여행",
@@ -2551,7 +2551,7 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2567,7 +2567,7 @@
         "로마"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2586,7 +2586,7 @@
         "아를"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2600,7 +2600,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2615,7 +2615,7 @@
         "런던"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2629,7 +2629,7 @@
         "루체른"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2645,7 +2645,7 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2664,7 +2664,7 @@
         "에즈"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2678,7 +2678,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2693,7 +2693,7 @@
         "모나코"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2708,7 +2708,7 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2726,7 +2726,7 @@
         "칸"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2740,7 +2740,7 @@
         "몽생미셸"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2754,7 +2754,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2768,7 +2768,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2782,7 +2782,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -2796,7 +2796,7 @@
         "모나코"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "내일투어",
@@ -3023,133 +3023,6 @@
     {
       "agency": "노랑풍선",
       "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
-      "price": "4,090,000원~",
-      "price_num": 4090000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261208OZ01",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
-      "price": "3,890,000원~",
-      "price_num": 3890000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261211OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
-      "price": "3,690,000원~",
-      "price_num": 3690000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261213OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
-      "price": "3,790,000원~",
-      "price_num": 3790000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "파리/프랑스 주요도시"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ01",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "★100%출발확정★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
-      "price": "3,834,000원~",
-      "price_num": 3834000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
-      "price": "3,962,000원~",
-      "price_num": 3962000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261217OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "★크리스마스엔피렌체에서★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
-      "price": "4,362,000원~",
-      "price_num": 4362000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "루체른",
-        "피렌체"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261222OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "★연말엔서유럽이죠★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
-      "price": "3,862,000원~",
-      "price_num": 3862000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261229OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "★끝과시작을잇는유럽의낭만★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
-      "price": "3,762,000원~",
-      "price_num": 3762000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "직항",
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261230OZ00",
-      "is_new": false
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소\t3,890,000\t예약가능",
       "price": "3,890,000원~",
       "price_num": 3890000,
       "depart_date": "2026-12-11",
@@ -3158,12 +3031,12 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261211OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261211OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소\t3,690,000\t예약가능",
+      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
       "price": "3,690,000원~",
       "price_num": 3690000,
       "depart_date": "2026-12-13",
@@ -3172,12 +3045,12 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261213OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261213OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소\t3,790,000\t예약가능",
+      "title": "서유럽3개국9일#직항#아름다운풍경이가득한여행#융프라우#나/폼/소",
       "price": "3,790,000원~",
       "price_num": 3790000,
       "depart_date": "2026-12-15",
@@ -3186,12 +3059,12 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261215OZ01",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ01",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "★100%출발확정★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소\t3,834,000\t예약가능",
+      "title": "★100%출발확정★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
       "price": "3,834,000원~",
       "price_num": 3834000,
       "depart_date": "2026-12-15",
@@ -3200,12 +3073,12 @@
       "cities": [
         "루체른"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261215OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소\t3,962,000\t예약가능",
+      "title": "서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
       "price": "3,962,000원~",
       "price_num": 3962000,
       "depart_date": "2026-12-17",
@@ -3214,12 +3087,12 @@
       "cities": [
         "루체른"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261217OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261217OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "★크리스마스엔피렌체에서★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소\t4,362,000\t예약대기",
+      "title": "★크리스마스엔피렌체에서★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
       "price": "4,362,000원~",
       "price_num": 4362000,
       "depart_date": "2026-12-22",
@@ -3229,12 +3102,12 @@
         "루체른",
         "피렌체"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261222OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261222OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "★연말엔서유럽이죠★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소\t3,862,000\t예약가능",
+      "title": "★연말엔서유럽이죠★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
       "price": "3,862,000원~",
       "price_num": 3862000,
       "depart_date": "2026-12-29",
@@ -3243,12 +3116,12 @@
       "cities": [
         "루체른"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261229OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261229OZ00",
+      "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "★끝과시작을잇는유럽의낭만★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소\t3,762,000\t예약가능",
+      "title": "★끝과시작을잇는유럽의낭만★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
       "price": "3,762,000원~",
       "price_num": 3762000,
       "depart_date": "2026-12-30",
@@ -3257,8 +3130,8 @@
       "cities": [
         "루체른"
       ],
-      "url": "https://prdt.ybtour.co.kr/sso/link.yb?returnUrl=https%3A%2F%2Fprdt.ybtour.co.kr%2Fproduct%2FdetailPackage%3Fmenu%3DPKG%26dspSid%3DAAAAG02%26evCd%3DEWP2347-261230OZ00",
-      "is_new": false
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261230OZ00",
+      "is_new": true
     }
   ]
 }
