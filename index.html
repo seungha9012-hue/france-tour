@@ -3,65 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>프랑스 여행상품 통합 대시보드</title>
+  <title>프랑스 패키지 여행 통합 대시보드</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    * { box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 20px; }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .meta { font-size: 0.9rem; color: #64748b; }
-    button { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    button:hover { background: #1d4ed8; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .card { background: #fff; padding: 18px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-    .badge { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; margin-bottom: 8px; width: fit-content; }
-    .title { font-size: 1rem; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
-    .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 12px; }
-    .price { font-size: 1.1rem; font-weight: 700; color: #dc2626; }
-    .link { text-decoration: none; color: #2563eb; font-size: 0.85rem; font-weight: 600; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #fff; padding: 20px 24px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .meta { font-size: 0.88rem; color: #64748b; margin-top: 4px; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .btn:hover { background: #1d4ed8; }
+
+    /* 환율 섹션 */
+    .fx-card { background: #fff; padding: 20px 24px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 18px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; align-items: center; }
+    @media (max-width: 768px) { .fx-card { grid-template-columns: 1fr; } }
+    .fx-title { font-size: 0.95rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .fx-rate { font-size: 1.8rem; font-weight: 800; color: #0f172a; }
+    .fx-diff { font-size: 0.9rem; font-weight: 700; margin-left: 8px; }
+    .up { color: #dc2626; } .down { color: #2563eb; }
+    .fx-summary { font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 10px 0; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border-left: 3px solid #2563eb; }
+    .fx-stats { display: flex; gap: 14px; font-size: 0.82rem; color: #64748b; }
+    .fx-chart-box { height: 150px; width: 100%; }
+
+    /* 필터 바 */
+    .filters { background: #fff; padding: 16px 20px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill { padding: 6px 12px; border-radius: 20px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 0.83rem; font-weight: 600; cursor: pointer; }
+    .pill.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    select, input[type="text"] { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem; background: #fff; }
+    input[type="text"] { flex: 1; min-width: 180px; }
+    label.chk { display: flex; align-items: center; gap: 5px; font-size: 0.85rem; font-weight: 600; color: #dc2626; cursor: pointer; }
+
+    /* 상품 그리드 */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+    .card { background: #fff; padding: 18px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #e2e8f0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge { font-size: 0.73rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .b-agency { background: #e0e7ff; color: #3730a3; }
+    .b-solo { background: #dcfce7; color: #166534; }
+    .b-multi { background: #fef3c7; color: #92400e; }
+    .b-air { background: #f1f5f9; color: #334155; }
+    .b-new { background: #ef4444; color: #fff; }
+    .title { font-size: 1rem; font-weight: 700; line-height: 1.45; margin-bottom: 10px; color: #0f172a; }
+    .cities { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .city-tag { font-size: 0.75rem; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 5px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+    .price { font-size: 1.15rem; font-weight: 800; color: #dc2626; }
+    .link { text-decoration: none; color: #2563eb; font-size: 0.85rem; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>🇫🇷 프랑스 여행상품 모니터링</h1>
+        <h1>🇫🇷 프랑스 패키지 여행 통합 대시보드</h1>
         <div class="meta" id="updatedAt">데이터 불러오는 중...</div>
       </div>
-      <button onclick="loadData()">화면 새로고침</button>
+      <button class="btn" onclick="loadData()">화면 새로고침</button>
     </header>
+
+    <!-- 환율 카드 -->
+    <div class="fx-card" id="fxCard" style="display:none;">
+      <div>
+        <div class="fx-title">💶 최근 1개월 유로(EUR) 환율 동향</div>
+        <div>
+          <span class="fx-rate" id="fxCurrent">-</span>
+          <span class="fx-diff" id="fxDiff"></span>
+        </div>
+        <div class="fx-summary" id="fxSummary"></div>
+        <div class="fx-stats" id="fxStats"></div>
+      </div>
+      <div class="fx-chart-box">
+        <canvas id="fxChart"></canvas>
+      </div>
+    </div>
+
+    <!-- 필터 바 -->
+    <div class="filters">
+      <div class="filter-row" id="agencyPills"></div>
+      <div class="filter-row">
+        <select id="typeFilter" onchange="renderList()">
+          <option value="ALL">일정 전체 (단독/멀티)</option>
+          <option value="프랑스 단독">프랑스 단독</option>
+          <option value="프랑스 멀티">프랑스 멀티 (2~3개국+)</option>
+        </select>
+        <select id="airlineFilter" onchange="renderList()">
+          <option value="ALL">항공사 전체</option>
+        </select>
+        <select id="priceFilter" onchange="renderList()">
+          <option value="ALL">금액 전체</option>
+          <option value="UNDER300">300만 원 미만</option>
+          <option value="300TO400">300만 ~ 400만 원대</option>
+          <option value="400TO500">400만 ~ 500만 원대</option>
+          <option value="OVER500">500만 원 이상</option>
+        </select>
+        <select id="sortFilter" onchange="renderList()">
+          <option value="NEW">NEW / 기본순</option>
+          <option value="LOW">낮은 가격순</option>
+          <option value="HIGH">높은 가격순</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="newOnly" onchange="renderList()"> NEW만 보기</label>
+        <input type="text" id="keyword" placeholder="도시, 상품명 검색 (예: 몽생미셸, 니스)" oninput="renderList()" />
+      </div>
+    </div>
+
     <div class="grid" id="list"></div>
   </div>
 
   <script>
+    let allProducts = [];
+    let selectedAgency = "ALL";
+    let chartInstance = null;
+
     async function loadData() {
       try {
         const res = await fetch("data.json?t=" + new Date().getTime());
         if (!res.ok) throw new Error("아직 수집된 데이터가 없습니다.");
         const data = await res.json();
-        document.getElementById("updatedAt").innerText = `최근 업데이트: ${data.updated_at} (총 ${data.count}건)`;
-        
-        const list = document.getElementById("list");
-        if (data.products.length === 0) {
-          list.innerHTML = "<p>수집된 상품이 없습니다. (사이트 구조 변경 또는 접근 제한 확인 필요)</p>";
-          return;
-        }
-        list.innerHTML = data.products.map(p => `
-          <div class="card">
-            <div>
-              <span class="badge">${p.agency}</span>
-              <div class="title">${p.title}</div>
-            </div>
-            <div class="footer">
-              <span class="price">${p.price}</span>
-              <a class="link" href="${p.url}" target="_blank">상품 보기 →</a>
-            </div>
-          </div>
-        `).join("");
+        allProducts = data.products || [];
+        document.getElementById("updatedAt").innerText = `최근 업데이트: ${data.updated_at} (패키지 총 ${allProducts.length}건)`;
+
+        if (data.exchange_rate) renderFX(data.exchange_rate);
+        buildFilters();
+        renderList();
       } catch (err) {
         document.getElementById("updatedAt").innerText = err.message;
       }
     }
+
+    function renderFX(fx) {
+      document.getElementById("fxCard").style.display = "grid";
+      document.getElementById("fxCurrent").innerText = `${fx.current.toLocaleString()}원`;
+      const diffEl = document.getElementById("fxDiff");
+      diffEl.innerText = `${fx.diff >= 0 ? "▲" : "▼"} ${Math.abs(fx.diff).toFixed(1)}원 (${fx.diff_pct >= 0 ? "+" : ""}${fx.diff_pct}%)`;
+      diffEl.className = "fx-diff " + (fx.diff >= 0 ? "up" : "down");
+      document.getElementById("fxSummary").innerText = fx.summary;
+      document.getElementById("fxStats").innerHTML = `<span>최고: <b>${fx.high.toLocaleString()}원</b></span><span>최저: <b>${fx.low.toLocaleString()}원</b></span><span>30일 평균: <b>${fx.avg.toLocaleString()}원</b></span>`;
+
+      const ctx = document.getElementById("fxChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: fx.history.map(h => h.date.slice(5)),
+          datasets: [{
+            data: fx.history.map(h => h.rate),
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37,99,235,0.08)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false } }, y: { ticks: { callback: v => v.toLocaleString() } } }
+        }
+      });
+    }
+
+    function buildFilters() {
+      const agencies = ["ALL", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어"];
+      document.getElementById("agencyPills").innerHTML = agencies.map(a => {
+        const cnt = a === "ALL" ? allProducts.length : allProducts.filter(p => p.agency === a).length;
+        return `<button class="pill ${selectedAgency === a ? 'active' : ''}" onclick="setAgency('${a}')">${a === 'ALL' ? '전체' : a} (${cnt})</button>`;
+      }).join("");
+
+      const airlines = [...new Set(allProducts.map(p => p.airline))].sort();
+      const airSel = document.getElementById("airlineFilter");
+      airSel.innerHTML = `<option value="ALL">항공사 전체</option>` + airlines.map(a => `<option value="${a}">${a}</option>`).join("");
+    }
+
+    function setAgency(a) {
+      selectedAgency = a;
+      buildFilters();
+      renderList();
+    }
+
+    function renderList() {
+      const typeVal = document.getElementById("typeFilter").value;
+      const airVal = document.getElementById("airlineFilter").value;
+      const priceVal = document.getElementById("priceFilter").value;
+      const sortVal = document.getElementById("sortFilter").value;
+      const newOnly = document.getElementById("newOnly").checked;
+      const kw = document.getElementById("keyword").value.trim().toLowerCase();
+
+      let filtered = allProducts.filter(p => {
+        if (selectedAgency !== "ALL" && p.agency !== selectedAgency) return false;
+        if (typeVal !== "ALL" && p.type !== typeVal) return false;
+        if (airVal !== "ALL" && p.airline !== airVal) return false;
+        if (newOnly && !p.is_new) return false;
+        if (priceVal === "UNDER300" && p.price_num >= 3000000) return false;
+        if (priceVal === "300TO400" && (p.price_num < 3000000 || p.price_num >= 4000000)) return false;
+        if (priceVal === "400TO500" && (p.price_num < 4000000 || p.price_num >= 5000000)) return false;
+        if (priceVal === "OVER500" && p.price_num < 5000000) return false;
+        if (kw && !(`${p.title} ${(p.cities || []).join(" ")}`.toLowerCase().includes(kw))) return false;
+        return true;
+      });
+
+      if (sortVal === "LOW") filtered.sort((a, b) => a.price_num - b.price_num);
+      else if (sortVal === "HIGH") filtered.sort((a, b) => b.price_num - a.price_num);
+      else filtered.sort((a, b) => (b.is_new ? 1 : 0) - (a.is_new ? 1 : 0));
+
+      const list = document.getElementById("list");
+      if (filtered.length === 0) {
+        list.innerHTML = "<p style='color:#64748b;'>조건에 맞는 프랑스 패키지 상품이 없습니다.</p>";
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            <div class="badges">
+              ${p.is_new ? '<span class="badge b-new">NEW</span>' : ''}
+              <span class="badge b-agency">${p.agency}</span>
+              <span class="badge ${p.type === '프랑스 단독' ? 'b-solo' : 'b-multi'}">${p.type}</span>
+              <span class="badge b-air">✈️ ${p.airline}</span>
+            </div>
+            <div class="title">${p.title}</div>
+            <div class="cities">
+              ${(p.cities || []).map(c => `<span class="city-tag">📍 ${c}</span>`).join("")}
+            </div>
+          </div>
+          <div class="footer">
+            <span class="price">${p.price}</span>
+            <a class="link" href="${p.url}" target="_blank">상품 보기 →</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
     loadData();
   </script>
 </body>
