@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 00:29:45 (KST)",
+  "updated_at": "2026-12-06 00:36:30 (KST)",
   "count": 82,
   "exchange_rate": {
     "current": 1425.57,
@@ -112,7 +112,7 @@
         "엑상프로방스",
         "에즈"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101KE4",
       "is_new": false
     },
     {
@@ -130,7 +130,7 @@
         "인터라켄",
         "루체른"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP138261231KEL",
       "is_new": false
     },
     {
@@ -148,7 +148,7 @@
         "아비뇽",
         "마르세유"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144261218TWK",
       "is_new": false
     },
     {
@@ -166,7 +166,7 @@
         "베네치아",
         "피렌체"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP131261224TWR",
       "is_new": false
     },
     {
@@ -184,7 +184,7 @@
         "아비뇽",
         "마르세유"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101TW0",
       "is_new": false
     },
     {
@@ -202,7 +202,7 @@
         "루체른",
         "프랑크푸르트"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP130261228OZ1",
       "is_new": false
     },
     {
@@ -219,7 +219,7 @@
         "베르사유",
         "런던"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP167261224KEN",
       "is_new": false
     },
     {
@@ -237,7 +237,7 @@
         "베네치아",
         "피렌체"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261217TWR",
       "is_new": false
     },
     {
@@ -254,7 +254,7 @@
         "루체른",
         "런던"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP132270403KEZ",
       "is_new": false
     },
     {
@@ -272,7 +272,7 @@
         "피렌체",
         "밀라노"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP132261228KE7",
       "is_new": false
     },
     {
@@ -290,7 +290,7 @@
         "피렌체",
         "밀라노"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261223OZB",
       "is_new": false
     },
     {
@@ -308,7 +308,7 @@
         "엑상프로방스",
         "에즈"
       ],
-      "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174270101KEA",
       "is_new": false
     },
     {
@@ -606,7 +606,7 @@
         "니스"
       ],
       "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "한진관광",
@@ -620,7 +620,7 @@
         "니스"
       ],
       "url": "https://www.hanjintravel.com/mk/exhibition/exhibitionDetail?spexNo=4000000191",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "참좋은여행",
@@ -632,7 +632,7 @@
       "cities": [
         "베르사유"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://www.verygoodtour.com/Product/PackageMaster?MasterCode=EPP316",
       "is_new": false
     },
     {
