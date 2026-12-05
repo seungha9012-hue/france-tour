@@ -143,21 +143,16 @@ def is_valid_title(line):
 def norm(s):
     return re.sub(r'[^가-힣a-zA-Z0-9]', '', s or '').lower()
 
-def find_code_in_json(obj, norm_keys, price_num, agency_name):
+def find_code_in_json(obj, norm_keys, agency_name):
     if isinstance(obj, dict):
         matched = False
-        has_price = False
         for v in obj.values():
-            if isinstance(v, str) and len(v) >= 6:
+            if isinstance(v, str) and len(v) >= 8:
                 nv = norm(v)
                 if any(nk in nv for nk in norm_keys):
                     matched = True
-            elif isinstance(v, (int, float)) and int(v) == price_num:
-                has_price = True
-            if isinstance(v, str) and (str(price_num) in v.replace(",", "")):
-                has_price = True
-
-        if matched or (has_price and any(isinstance(v, str) and len(v) >= 10 and any(k in v for k in ("프랑스", "파리", "서유럽", "유럽")) for v in obj.values())):
+                    break
+        if matched:
             if agency_name == "하나투어":
                 code = obj.get("saleProdCd") or obj.get("rprsProdCd") or obj.get("pkgCd")
                 if code:
@@ -176,27 +171,21 @@ def find_code_in_json(obj, norm_keys, price_num, agency_name):
                     continue
                 if agency_name == "모두투어" and kl in ("pnum", "productno", "goodsno", "prodno", "id", "code", "pkgno", "mastercode"):
                     return f"https://www.modetour.com/package/{vs}"
-                if agency_name == "교원투어" and kl in ("goodscd", "goodsno", "goodsseq", "dispgoodsno", "pkgcd", "productcode", "productid", "prodcd", "prodno", "prdcd", "pdtcd", "mstcd", "evcd", "code", "id", "goodsid", "prdtcd"):
-                    return f"https://www.kyowontour.com/product/detail/{vs}"
                 if agency_name == "참좋은여행" and kl in ("pkgcode", "goodscode", "goodscd", "mastercode", "mstcode", "code", "prodcd", "procode", "pcode", "pkgno", "id"):
                     return f"https://www.verygoodtour.com/Product/PackageMaster?MasterCode={vs}"
-                if agency_name == "한진관광" and kl in ("pkgcd", "goodscd", "goodsno", "prodcd", "prdcd", "mstcd", "evcd", "pkgseq", "productid", "id", "code", "pkgno", "prdtcd"):
-                    return f"https://www.hanjintravel.com/dp/product/detail?pkgCd={vs}"
-                if agency_name == "롯데관광" and kl in ("goodscd", "pkgcd", "code", "prodcd", "id"):
-                    return f"https://lottetour.com/product/detail/{vs}"
 
         for v in obj.values():
-            res = find_code_in_json(v, norm_keys, price_num, agency_name)
+            res = find_code_in_json(v, norm_keys, agency_name)
             if res:
                 return res
     elif isinstance(obj, list):
         for item in obj:
-            res = find_code_in_json(item, norm_keys, price_num, agency_name)
+            res = find_code_in_json(item, norm_keys, agency_name)
             if res:
                 return res
     return None
 
-def extract_detail_url(card, title, price_num, agency_name, base_domain, fallback_url, api_jsons):
+def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons):
     try:
         anc = card.locator("xpath=ancestor-or-self::a[@href]").first
         if anc.count() > 0:
@@ -217,11 +206,12 @@ def extract_detail_url(card, title, price_num, agency_name, base_domain, fallbac
         pass
 
     nt = norm(title)
-    norm_keys = [k for k in [nt[:8], nt[4:12], nt[-8:]] if len(k) >= 5]
-    for data in api_jsons:
-        found = find_code_in_json(data, norm_keys, price_num, agency_name)
-        if found:
-            return found
+    norm_keys = [k for k in [nt[:10], nt[3:13], nt[-10:]] if len(k) >= 6]
+    if norm_keys:
+        for data in api_jsons:
+            found = find_code_in_json(data, norm_keys, agency_name)
+            if found:
+                return found
 
     try:
         html = card.inner_html()
@@ -229,97 +219,141 @@ def extract_detail_url(card, title, price_num, agency_name, base_domain, fallbac
             m = re.search(r'(?:MasterCode|proCode|pkgCode|goDetail|fnDetail|fnView)[^A-Z0-9]*([A-Z]{2,4}[0-9]{3,7}[A-Z0-9]*)', html, re.I)
             if m:
                 return f"https://www.verygoodtour.com/Product/PackageMaster?MasterCode={m.group(1)}"
-        elif agency_name == "교원투어":
-            m = re.search(r'(?:product/detail/|goodsCd=|goodsNo=|data-code=|[\'"])([A-Z]{2,4}[0-9]{4,12}[A-Z0-9]*)', html)
-            if m:
-                return f"https://www.kyowontour.com/product/detail/{m.group(1)}"
-        elif agency_name == "한진관광":
-            m = re.search(r'(?:pkgCd=|goodsCd=|fnDetail|goDetail)[^A-Z0-9]*([A-Z0-9]{6,16})', html, re.I)
-            if m:
-                return f"https://www.hanjintravel.com/dp/product/detail?pkgCd={m.group(1)}"
     except Exception:
         pass
 
     return fallback_url
 
-def extract_lottetour_cards(page, base_domain, fallback_url):
-    """롯데관광 전용: 가격 텍스트에서 가장 가까운 개별 상품 박스(li/div) 추출"""
-    raw_items = page.evaluate("""() => {
-        const results = [];
-        const priceRegex = /[1-9][0-9]?,[0-9]{3},[0-9]{3}/;
-        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        const used = new Set();
-        let node;
-        while ((node = walker.nextNode())) {
-            const val = (node.nodeValue || '').trim();
-            if (!priceRegex.test(val)) continue;
-            let el = node.parentElement;
-            let card = null;
-            for (let i = 0; i < 6 && el && el !== document.body; i++) {
-                const txt = (el.innerText || '').trim();
-                if (txt.length >= 30 && txt.length <= 1200) {
-                    card = el;
-                    if (['LI', 'ARTICLE', 'TR'].includes(el.tagName) || txt.length >= 80) break;
-                }
-                el = el.parentElement;
-            }
-            if (card && !used.has(card)) {
-                used.add(card);
-                const a = card.querySelector('a[href]') || card.closest('a[href]');
-                const href = a ? (a.getAttribute('href') || '') : '';
-                results.push({ text: card.innerText.trim(), href: href, html: card.innerHTML.slice(0, 800) });
-            }
-        }
-        return results;
-    }""")
+def extract_lottetour(page, base_domain):
+    """롯데관광 실제 DOM: #globalpackage_list > ul.result_list > li"""
+    try:
+        more_btn = page.locator("#globalpackage_list a.more").first
+        if more_btn.count() > 0 and more_btn.is_visible():
+            more_btn.click()
+            page.wait_for_timeout(3500)
+    except Exception:
+        pass
 
     products = []
-    seen_titles = set()
-    for item in raw_items:
-        text = item.get("text", "")
-        href = (item.get("href") or "").strip()
-        html = item.get("html", "")
+    seen = set()
+    items = page.locator("#globalpackage_list ul.result_list > li").all()
+    for li in items:
+        try:
+            a = li.locator("a[href]").first
+            href = (a.get_attribute("href") or "").strip() if a.count() > 0 else ""
+            title = li.locator("dl.txt dt").first.inner_text().strip() if li.locator("dl.txt dt").count() > 0 else ""
+            price_txt = li.locator("dl.txt dd.price").first.inner_text().strip() if li.locator("dl.txt dd.price").count() > 0 else li.inner_text()
+            full_text = li.inner_text().strip()
 
-        price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})\s*원?~?', text)
-        if not price_match:
-            continue
-        price_num = int(price_match.group(1).replace(",", ""))
-        if price_num < 1000000 or price_num > 30000000:
-            continue
+            price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+            if not price_match:
+                continue
+            price_num = int(price_match.group(1).replace(",", ""))
+            if price_num < 1000000 or price_num > 30000000:
+                continue
+            if not title or any(ex in title for ex in EXCLUDE_KEYWORDS) or title in seen:
+                continue
+            seen.add(title)
 
-        lines = [l.strip() for l in text.split('\n') if is_valid_title(l.strip())]
-        if not lines:
+            full_link = (href if href.startswith("http") else base_domain + href) if href else page.url
+            trip_type, airline, cities = parse_metadata(title, full_text)
+            products.append({
+                "agency": "롯데관광",
+                "title": title,
+                "price": f"{price_num:,}원~",
+                "price_num": price_num,
+                "type": trip_type,
+                "airline": airline,
+                "cities": cities,
+                "url": full_link
+            })
+        except Exception:
             continue
-        title = ""
-        for line in lines:
-            if any(k in line for k in ["프랑스", "파리", "서유럽", "프로방스", "몽생미셸", "일주", "유럽", "남프랑스"]):
-                title = line
+    return products
+
+def extract_kyowontour(page):
+    """교원투어 실제 DOM: div.list-item[data-master-id]"""
+    products = []
+    seen = set()
+    items = page.locator("div.list-item[data-master-id]").all()
+    for card in items:
+        try:
+            master_id = (card.get_attribute("data-master-id") or "").strip()
+            title = card.locator(".tit").first.inner_text().strip() if card.locator(".tit").count() > 0 else ""
+            price_txt = card.locator(".price").first.inner_text().strip() if card.locator(".price").count() > 0 else card.inner_text()
+            full_text = card.inner_text().strip()
+
+            price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+            if not price_match:
+                continue
+            price_num = int(price_match.group(1).replace(",", ""))
+            if price_num < 1000000 or price_num > 30000000:
+                continue
+            if not title or any(ex in title for ex in EXCLUDE_KEYWORDS) or title in seen:
+                continue
+            seen.add(title)
+
+            full_link = f"https://www.kyowontour.com/product/detail/{master_id}" if master_id else page.url
+            trip_type, airline, cities = parse_metadata(title, full_text)
+            products.append({
+                "agency": "교원투어",
+                "title": title,
+                "price": f"{price_num:,}원~",
+                "price_num": price_num,
+                "type": trip_type,
+                "airline": airline,
+                "cities": cities,
+                "url": full_link
+            })
+            if len(products) >= 12:
                 break
-        if not title:
-            title = max(lines, key=len)
-        if title in seen_titles:
+        except Exception:
             continue
-        seen_titles.add(title)
+    return products
 
-        full_link = fallback_url
-        if href and not href.startswith("#") and not href.lower().startswith("javascript"):
-            full_link = href if href.startswith("http") else base_domain + href
-        else:
-            m = re.search(r'([A-Z]{2,4}[0-9]{4,10})', html)
-            if m:
-                full_link = f"https://lottetour.com/product/detail/{m.group(1)}"
+def extract_hanjintravel(page):
+    """한진관광 실제 DOM: div.product-item"""
+    products = []
+    seen = set()
+    items = page.locator("div.product-list > div.product-item").all()
+    for card in items:
+        try:
+            title = card.locator(".product-box__title").first.inner_text().strip() if card.locator(".product-box__title").count() > 0 else ""
+            price_txt = card.locator(".product-box__price").first.inner_text().strip() if card.locator(".product-box__price").count() > 0 else card.inner_text()
+            code_txt = card.locator(".product-code").first.inner_text().strip() if card.locator(".product-code").count() > 0 else ""
+            full_text = card.inner_text().strip()
 
-        trip_type, airline, cities = parse_metadata(title, text)
-        products.append({
-            "agency": "롯데관광",
-            "title": title,
-            "price": f"{price_num:,}원~",
-            "price_num": price_num,
-            "type": trip_type,
-            "airline": airline,
-            "cities": cities,
-            "url": full_link
-        })
+            price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+            if not price_match:
+                continue
+            price_num = int(price_match.group(1).replace(",", ""))
+            if price_num < 1000000 or price_num > 30000000:
+                continue
+            if not title or any(ex in title for ex in EXCLUDE_KEYWORDS) or title in seen:
+                continue
+            seen.add(title)
+
+            code_match = re.search(r'([A-Z0-9]{6,14})', code_txt)
+            if code_match:
+                full_link = f"https://www.hanjintravel.com/gd/goods/goodsDetail?goodsCd={code_match.group(1)}"
+            else:
+                full_link = page.url
+
+            trip_type, airline, cities = parse_metadata(title, full_text)
+            products.append({
+                "agency": "한진관광",
+                "title": title,
+                "price": f"{price_num:,}원~",
+                "price_num": price_num,
+                "type": trip_type,
+                "airline": airline,
+                "cities": cities,
+                "url": full_link
+            })
+            if len(products) >= 12:
+                break
+        except Exception:
+            continue
     return products
 
 def scrape_agency(context, agency):
@@ -364,7 +398,11 @@ def scrape_agency(context, agency):
         page.wait_for_timeout(2500)
 
         if name == "롯데관광":
-            products = extract_lottetour_cards(page, base_domain, page.url)
+            products = extract_lottetour(page, base_domain)
+        elif name == "교원투어":
+            products = extract_kyowontour(page)
+        elif name == "한진관광":
+            products = extract_hanjintravel(page)
         else:
             selector = "li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr"
             cards = page.locator(selector).all()
@@ -400,7 +438,7 @@ def scrape_agency(context, agency):
                         continue
                     seen_titles.add(title)
 
-                    full_link = extract_detail_url(card, title, price_num, name, base_domain, page.url, api_jsons)
+                    full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
                     trip_type, airline, cities = parse_metadata(title, text)
 
                     products.append({
