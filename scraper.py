@@ -5,8 +5,6 @@ from playwright.sync_api import sync_playwright
 
 def scrape_hanatour():
     products = []
-    # 하나투어 '프랑스' 통합검색 페이지
-    url = "https://www.hanatour.com/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4"
     
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -17,29 +15,35 @@ def scrape_hanatour():
         )
         page = context.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(6000)  # 동적 상품 로딩 대기
+            # 1. 하나투어 메인 접속
+            page.goto("https://www.hanatour.com/", wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_timeout(3000)
 
-            print("현재 URL:", page.url)
-            print("페이지 제목:", page.title())
+            # 2. 검색창 찾아서 '프랑스' 입력 후 엔터
+            search_input = page.locator("input[title*='검색'], input[placeholder*='검색'], input[id*='search'], input[type='text']").first
+            search_input.click()
+            search_input.fill("프랑스")
+            search_input.press("Enter")
+            
+            # 3. 검색 결과 로딩 대기
+            page.wait_for_timeout(6000)
+            print("이동된 URL:", page.url)
 
-            # 페이지 내 텍스트에서 상품 카드 탐색 (가격 '원'이 포함된 li 또는 div 블록)
-            cards = page.locator("li, div[class*='prod'], div[class*='item']").all()
+            # 4. 상품 카드 탐색 (가격 '원'이 포함된 블록)
+            cards = page.locator("li, div[class*='prod'], div[class*='item'], div[class*='card']").all()
             seen_titles = set()
 
             for card in cards:
                 try:
                     text = card.inner_text().strip()
-                    # 가격 패턴(예: 3,899,000원)이 있고 적당한 길이인 카드만 선별
                     price_match = re.search(r'([0-9]{1,3}(?:,[0-9]{3})+원~?)', text)
                     if not price_match or len(text) > 500 or len(text) < 20:
                         continue
 
                     lines = [line.strip() for line in text.split('\n') if len(line.strip()) > 8]
-                    # 제목으로 추정되는 가장 긴 줄 또는 '프랑스'/'파리'/'유럽' 포함 줄 추출
                     title = ""
                     for line in lines:
-                        if any(k in line for k in ["프랑스", "파리", "유럽", "프로방스", "몽생미셸", "일주"]):
+                        if any(k in line for k in ["프랑스", "파리", "유럽", "프로방스", "몽생미셸", "일주", "서유럽"]):
                             title = line
                             break
                     if not title and lines:
@@ -56,7 +60,7 @@ def scrape_hanatour():
                     elif href and href.startswith("http"):
                         full_link = href
                     else:
-                        full_link = url
+                        full_link = page.url
 
                     products.append({
                         "agency": "하나투어",
