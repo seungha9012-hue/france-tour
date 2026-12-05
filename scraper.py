@@ -23,20 +23,54 @@ AIRLINES = [
 
 CITIES = [
     "파리", "니스", "몽생미셸", "프로방스", "아비뇽", "리옹", "마르세유", "엑상프로방스",
-    "칸", "모나코", "에즈", "옹플뢰르", "지베르니", "베르사유", "스트라스부르", "콜마르",
+    "칸느", "모나코", "에즈", "옹플뢰르", "지베르니", "베르사유", "스트라스부르", "콜마르",
     "샤모니", "안시", "보르도", "생말로", "아를", "루아르", "생폴드방스", "망통", "레보드프로방스",
     "취리히", "인터라켄", "루체른", "체르마트", "제네바", "로마", "베네치아", "피렌체",
     "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트"
 ]
 
+# 8대 여행사 실제 검색 결과 URL
 AGENCIES = [
-    {"name": "하나투어", "url": "https://www.hanatour.com/", "mode": "search", "query": "프랑스 패키지"},
-    {"name": "교원투어", "url": "https://www.kyowontour.com/", "mode": "search", "query": "프랑스"},
-    {"name": "모두투어", "url": "https://www.modetour.com/search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4", "mode": "direct"},
-    {"name": "롯데관광", "url": "https://www.lottetour.com/search/search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4", "mode": "direct"},
-    {"name": "한진관광", "url": "https://www.hanjintravel.com/search/searchList.do?searchKeyword=%ED%94%84%EB%9E%91%EC%8A%A4", "mode": "direct"},
-    {"name": "참좋은여행", "url": "https://www.verygoodtour.com/Search/SearchList?Keyword=%ED%94%84%EB%9E%91%EC%8A%A4", "mode": "direct"},
-    {"name": "내일투어", "url": "https://www.naeiltour.co.kr/search/search_list.asp?keyword=%ED%94%84%EB%9E%91%EC%8A%A4", "mode": "direct"},
+    {
+        "name": "하나투어",
+        "url": "https://www.hanatour.com/all-search?page=1&tab=package&keyword=%ED%94%84%EB%9E%91%EC%8A%A4&pageSize=20",
+        "mode": "direct"
+    },
+    {
+        "name": "모두투어",
+        "url": "https://www.modetour.com/main-page/search-result?ty=o&dm=p&an=%ED%94%84%EB%9E%91%EC%8A%A4&akn=321&tn=0&sf=2026-12-11&st=2027-11-11&f.sp=SEL&f.tn=%ED%8C%A8%ED%82%A4%EC%A7%80",
+        "mode": "direct"
+    },
+    {
+        "name": "롯데관광",
+        "url": "https://lottetour.com/search?calenderKwd=&selectKey=KEY&category=globalpackage&subcategory=&searchDate=&pageNum=1&pageSize=20&minprice=&maxprice=&topmenutype=Y&kwd=%ED%94%84%EB%9E%91%EC%8A%A4&startPrice=&endPrice=&subkwd=&subdatekwd=",
+        "mode": "direct"
+    },
+    {
+        "name": "한진관광",
+        "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+        "mode": "direct"
+    },
+    {
+        "name": "참좋은여행",
+        "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+        "mode": "direct"
+    },
+    {
+        "name": "교원투어",
+        "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
+        "mode": "direct"
+    },
+    {
+        "name": "내일투어",
+        "url": "https://www.naeiltour.co.kr/tour/search/search_list.asp?keyword=%ED%94%84%EB%9E%91%EC%8A%A4",
+        "mode": "direct"
+    },
+    {
+        "name": "노랑풍선",
+        "url": "https://pkg.ybtour.co.kr/search/searchPdt.yb?query=%ED%94%84%EB%9E%91%EC%8A%A4",
+        "mode": "direct"
+    },
 ]
 
 def fetch_eur_exchange_rate():
@@ -86,14 +120,16 @@ def parse_metadata(title, full_text):
         if a in combined:
             airline = a
             break
-    found_cities = [c for c in CITIES if c in combined]
+    # 바티칸을 칸으로 오인식하지 않도록 처리
+    cleaned = combined.replace("바티칸", "")
+    found_cities = [c for c in CITIES if c in cleaned]
+    if re.search(r'(?:^|[\s,/·#])칸(?:[\s,/·#]|$)', cleaned) and "칸느" not in found_cities:
+        found_cities.append("칸")
     if not found_cities:
         found_cities = ["파리/프랑스 주요도시"]
     return trip_type, airline, found_cities[:6]
 
 def extract_detail_url(card, agency_name, base_domain, fallback_url):
-    """카드 내부에서 실제 상품 상세 URL을 최대한 정밀하게 추출"""
-    # 1. 카드 내 모든 a 태그 중 유효한 상세 링크 탐색
     try:
         links = card.locator("a[href]").all()
         for a in links:
@@ -107,10 +143,8 @@ def extract_detail_url(card, agency_name, base_domain, fallback_url):
     except Exception:
         pass
 
-    # 2. HTML 속성/코드에서 상품코드 추출 후 상세 URL 조립
     try:
         html = card.inner_html()
-        # 하나투어 상품코드 패턴 (예: pkgCd=EWP200... 또는 EW[A-Z0-9]{6,})
         if agency_name == "하나투어":
             m = re.search(r'(?:pkgCd|goodsCd|prodCd)["\'\s:=]+([A-Z0-9]{6,20})', html)
             if m:
@@ -118,13 +152,11 @@ def extract_detail_url(card, agency_name, base_domain, fallback_url):
             m2 = re.search(r'\b(EW[A-Z][0-9]{3}[A-Z0-9]{0,10})\b', html)
             if m2:
                 return f"https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd={m2.group(1)}"
-        # 교원투어 상품코드 패턴
         elif agency_name == "교원투어":
             m = re.search(r'(?:goodsCd|pkgCd|code)["\'\s:=]+([A-Z0-9_-]{6,20})', html)
             if m:
                 return f"https://www.kyowontour.com/product/detail/{m.group(1)}"
-        # 일반 상세 URL 패턴
-        m_url = re.search(r'(https?://[^\s"\'<>]+(?:detail|pkg|product|goods)[^\s"\'<>]*)', html)
+        m_url = re.search(r'(https?://[^\s"\'<>]+(?:detail|pkg|product|goods|pdt)[^\s"\'<>]*)', html)
         if m_url:
             return m_url.group(1)
     except Exception:
@@ -139,48 +171,19 @@ def scrape_agency(context, agency):
     products = []
     page = context.new_page()
     try:
-        page.goto(target_url, wait_until="domcontentloaded", timeout=25000)
-        page.wait_for_timeout(3000)
+        page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(6000)
         page.keyboard.press("Escape")
+        page.mouse.wheel(0, 1000)
+        page.wait_for_timeout(2500)
 
-        if agency["mode"] == "search":
-            search_selectors = [
-                "input[title*='검색']", "input[placeholder*='검색']", "input[placeholder*='어디로']",
-                "input[id*='search']", "input[name*='search']", "input[name*='keyword']", "input[type='search']"
-            ]
-            searched = False
-            for sel in search_selectors:
-                loc = page.locator(sel).first
-                if loc.count() > 0 and loc.is_visible():
-                    loc.click(timeout=3000)
-                    loc.fill(agency["query"])
-                    loc.press("Enter")
-                    searched = True
-                    break
-            if not searched:
-                print(f"[{name}] 검색창을 찾지 못했습니다.")
-                return []
-            page.wait_for_timeout(5500)
-        else:
-            page.wait_for_timeout(5000)
-            page.mouse.wheel(0, 800)
-            page.wait_for_timeout(2000)
-
-        try:
-            pkg_tab = page.locator("a:has-text('패키지'), button:has-text('패키지'), li:has-text('해외패키지')").first
-            if pkg_tab.count() > 0 and pkg_tab.is_visible():
-                pkg_tab.click(timeout=2000)
-                page.wait_for_timeout(3000)
-        except Exception:
-            pass
-
-        cards = page.locator("li, div[class*='prod'], div[class*='item'], div[class*='card'], article, tr").all()
+        cards = page.locator("li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr").all()
         seen_titles = set()
 
         for card in cards:
             try:
                 text = card.inner_text().strip()
-                if len(text) < 25 or len(text) > 700:
+                if len(text) < 25 or len(text) > 750:
                     continue
 
                 price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})원?~?', text)
@@ -194,7 +197,7 @@ def scrape_agency(context, agency):
                 lines = [l.strip() for l in text.split('\n') if len(l.strip()) >= 8]
                 title = ""
                 for line in lines:
-                    if any(k in line for k in ["프랑스", "파리", "서유럽", "프로방스", "몽생미셸", "일주", "유럽"]):
+                    if any(k in line for k in ["프랑스", "파리", "서유럽", "프로방스", "몽생미셸", "일주", "유럽", "남프랑스"]):
                         title = line
                         break
                 if not title and lines:
@@ -237,13 +240,16 @@ if __name__ == "__main__":
     kst = timezone(timedelta(hours=9))
     now_str = datetime.now(kst).strftime("%Y-%m-%d %H:%M:%S (KST)")
 
+    old_by_agency = {}
     old_keys = set()
     if os.path.exists("data.json"):
         try:
             with open("data.json", "r", encoding="utf-8") as f:
                 old_data = json.load(f)
                 for p in old_data.get("products", []):
-                    old_keys.add(f"{p.get('agency')}|{p.get('title')}")
+                    ag = p.get("agency")
+                    old_by_agency.setdefault(ag, []).append(p)
+                    old_keys.add(f"{ag}|{p.get('title')}")
         except Exception:
             pass
 
@@ -258,11 +264,19 @@ if __name__ == "__main__":
             viewport={"width": 1920, "height": 1080}
         )
         for agency in AGENCIES:
+            name = agency["name"]
             items = scrape_agency(context, agency)
-            for item in items:
-                key = f"{item['agency']}|{item['title']}"
-                item["is_new"] = (len(old_keys) > 0 and key not in old_keys)
-                all_products.append(item)
+            if len(items) > 0:
+                for item in items:
+                    key = f"{name}|{item['title']}"
+                    item["is_new"] = (len(old_keys) > 0 and key not in old_keys)
+                    all_products.append(item)
+            elif name in old_by_agency:
+                # 일시적 수집 실패 시 기존 데이터 유지
+                print(f"[{name}] 0건 수집되어 기존 데이터 {len(old_by_agency[name])}건 유지")
+                for old_item in old_by_agency[name]:
+                    old_item["is_new"] = False
+                    all_products.append(old_item)
         browser.close()
 
     result = {
