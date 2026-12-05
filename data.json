@@ -1,5 +1,24 @@
 {
-  "updated_at": "2026-12-05 23:33:47 (KST)",
-  "count": 0,
-  "products": []
+  "updated_at": "2026-12-05 23:38:12 (KST)",
+  "count": 3,
+  "products": [
+    {
+      "agency": "하나투어",
+      "title": "[즉시확정][파리] 뮤지엄패스 2일권 #e티켓 #교환X #바로사용",
+      "price": "139,081원",
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+    },
+    {
+      "agency": "하나투어",
+      "title": "[즉시확정][파리] 뮤지엄패스 4일권 #e티켓 #교환X #바로사용",
+      "price": "170,558원",
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+    },
+    {
+      "agency": "하나투어",
+      "title": "[파리] 루브르박물관 투어 #공인가이드",
+      "price": "31,108원",
+      "url": "https://www.hanatour.com/all-search?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&keywordCateg=DS"
+    }
+  ]
 }
