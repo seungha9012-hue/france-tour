@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 01:22:26 (KST)",
+  "updated_at": "2026-12-06 03:41:20 (KST)",
   "count": 82,
   "exchange_rate": {
     "current": 1425.57,
@@ -485,7 +485,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/8f9fe809-271c-4eea-abc4-ec03780da7c8/original.jpg",
       "is_new": false
     },
     {
@@ -512,7 +512,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/4fa3a9db-e231-4cd8-9f3f-f5ad42cc4b1a/original.jpg",
       "is_new": false
     },
     {
@@ -538,7 +538,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/cf11e0d7-6693-4a29-b4ed-79baaa7e54a7/original.jpg",
       "is_new": false
     },
     {
@@ -565,7 +565,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/8f9fe809-271c-4eea-abc4-ec03780da7c8/original.jpg",
       "is_new": false
     },
     {
@@ -591,7 +591,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://cdn.hanjintravel.com/contents/gd/goods/goodsinfo/d784ee88-ef04-46ba-a6fb-5dc824ea2e55/original.jpg",
       "is_new": false
     },
     {
@@ -881,7 +881,7 @@
         "루아르"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -896,7 +896,7 @@
         "루체른"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -911,7 +911,7 @@
         "로마"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -924,7 +924,7 @@
         "베르사유"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "교원투어",
@@ -937,7 +937,7 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": true
+      "is_new": false
     },
     {
       "agency": "내일투어",
