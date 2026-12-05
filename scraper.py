@@ -225,37 +225,33 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
     return fallback_url
 
 def extract_lottetour(page, base_domain):
-    """롯데관광 실제 DOM: #globalpackage_list > ul.result_list > li"""
-    try:
-        more_btn = page.locator("#globalpackage_list a.more").first
-        if more_btn.count() > 0 and more_btn.is_visible():
-            more_btn.click()
-            page.wait_for_timeout(3500)
-    except Exception:
-        pass
-
+    """롯데관광 실제 DOM: /evtList/ 링크가 포함된 상품 li 직접 추출"""
     products = []
     seen = set()
-    items = page.locator("#globalpackage_list ul.result_list > li").all()
+    items = page.locator("li:has(a[href*='evtList'])").all()
     for li in items:
         try:
-            a = li.locator("a[href]").first
-            href = (a.get_attribute("href") or "").strip() if a.count() > 0 else ""
-            title = li.locator("dl.txt dt").first.inner_text().strip() if li.locator("dl.txt dt").count() > 0 else ""
-            price_txt = li.locator("dl.txt dd.price").first.inner_text().strip() if li.locator("dl.txt dd.price").count() > 0 else li.inner_text()
+            a = li.locator("a[href*='evtList']").first
+            href = (a.get_attribute("href") or "").strip()
             full_text = li.inner_text().strip()
 
-            price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+            price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', full_text)
             if not price_match:
                 continue
             price_num = int(price_match.group(1).replace(",", ""))
             if price_num < 1000000 or price_num > 30000000:
                 continue
+
+            title = li.locator("dt").first.inner_text().strip() if li.locator("dt").count() > 0 else ""
+            if not title:
+                lines = [l.strip() for l in full_text.split('\n') if is_valid_title(l.strip())]
+                title = max(lines, key=len) if lines else ""
+
             if not title or any(ex in title for ex in EXCLUDE_KEYWORDS) or title in seen:
                 continue
             seen.add(title)
 
-            full_link = (href if href.startswith("http") else base_domain + href) if href else page.url
+            full_link = href if href.startswith("http") else base_domain + href
             trip_type, airline, cities = parse_metadata(title, full_text)
             products.append({
                 "agency": "롯데관광",
