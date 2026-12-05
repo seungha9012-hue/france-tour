@@ -143,7 +143,7 @@ def is_valid_title(line):
 def norm(s):
     return re.sub(r'[^가-힣a-zA-Z0-9]', '', s or '').lower()
 
-def find_code_in_json(obj, norm_key, agency_name, debug_samples):
+def find_code_in_json(obj, norm_key, agency_name):
     if isinstance(obj, dict):
         matched = False
         for v in obj.values():
@@ -151,16 +151,15 @@ def find_code_in_json(obj, norm_key, agency_name, debug_samples):
                 matched = True
                 break
         if matched:
-            if len(debug_samples) < 1:
-                sample = {k: str(v)[:35] for k, v in obj.items() if isinstance(v, (str, int))}
-                debug_samples.append(sample)
+            if agency_name == "하나투어":
+                code = obj.get("saleProdCd") or obj.get("rprsProdCd") or obj.get("pkgCd")
+                if code:
+                    return f"https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd={code}"
 
-            # 1) 직접 URL 필드가 있는 경우
             for k, v in obj.items():
                 if isinstance(v, str) and v.startswith("http") and any(w in k.lower() for w in ("url", "link", "href")):
                     return v
 
-            # 2) 여행사별 상품코드 필드 매칭
             for k, v in obj.items():
                 if not isinstance(v, (str, int)):
                     continue
@@ -168,31 +167,29 @@ def find_code_in_json(obj, norm_key, agency_name, debug_samples):
                 vs = str(v).strip()
                 if not vs or len(vs) < 4:
                     continue
-                if agency_name == "하나투어" and kl in ("pkgcd", "rprspkgcd", "pkgmstcd", "goodscd", "prodcd", "id", "code", "pkgcode"):
-                    return f"https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd={vs}"
                 if agency_name == "모두투어" and kl in ("pnum", "productno", "goodsno", "prodno", "id", "code", "pkgno", "mastercode"):
                     return f"https://www.modetour.com/package/{vs}"
-                if agency_name == "교원투어" and kl in ("goodscd", "pkgcd", "productcode", "prodcd", "code", "id", "goodsid"):
+                if agency_name == "교원투어" and kl in ("goodscd", "pkgcd", "productcode", "prodcd", "code", "id", "goodsid", "prdtcd"):
                     return f"https://www.kyowontour.com/product/detail/{vs}"
-                if agency_name == "참좋은여행" and kl in ("pkgcode", "goodscode", "mastercode", "mstcode", "code", "prodcd", "id"):
+                if agency_name == "참좋은여행" and kl in ("pkgcode", "goodscode", "mastercode", "mstcode", "code", "prodcd", "id", "procode"):
                     return f"https://www.verygoodtour.com/Product/PackageMaster?MasterCode={vs}"
-                if agency_name == "한진관광" and kl in ("pkgcd", "goodscd", "prodcd", "id", "code", "pkgno"):
+                if agency_name == "한진관광" and kl in ("pkgcd", "goodscd", "prodcd", "id", "code", "pkgno", "prdtcd"):
                     return f"https://www.hanjintravel.com/dp/product/detail?pkgCd={vs}"
                 if agency_name == "롯데관광" and kl in ("goodscd", "pkgcd", "code", "prodcd", "id"):
                     return f"https://lottetour.com/product/detail/{vs}"
 
         for v in obj.values():
-            res = find_code_in_json(v, norm_key, agency_name, debug_samples)
+            res = find_code_in_json(v, norm_key, agency_name)
             if res:
                 return res
     elif isinstance(obj, list):
         for item in obj:
-            res = find_code_in_json(item, norm_key, agency_name, debug_samples)
+            res = find_code_in_json(item, norm_key, agency_name)
             if res:
                 return res
     return None
 
-def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons, debug_samples):
+def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons):
     try:
         anc = card.locator("xpath=ancestor-or-self::a[@href]").first
         if anc.count() > 0:
@@ -215,9 +212,22 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
     norm_key = norm(title)[:10]
     if len(norm_key) >= 5:
         for data in api_jsons:
-            found = find_code_in_json(data, norm_key, agency_name, debug_samples)
+            found = find_code_in_json(data, norm_key, agency_name)
             if found:
                 return found
+
+    try:
+        html = card.inner_html()
+        if agency_name == "참좋은여행":
+            m = re.search(r'(?:MasterCode|proCode|pkgCode|[\'"])([E][A-Z]{2}[0-9]{3,6}[A-Z0-9]*)', html)
+            if m:
+                return f"https://www.verygoodtour.com/Product/PackageMaster?MasterCode={m.group(1)}"
+        elif agency_name == "교원투어":
+            m = re.search(r'(?:product/detail/|goodsCd=|[\'"])([A-Z]{2,4}[0-9]{4,10}[A-Z0-9]*)', html)
+            if m:
+                return f"https://www.kyowontour.com/product/detail/{m.group(1)}"
+    except Exception:
+        pass
 
     return fallback_url
 
@@ -227,7 +237,6 @@ def scrape_agency(context, agency):
     base_domain = "/".join(target_url.split("/")[:3])
     products = []
     api_jsons = []
-    debug_samples = []
     page = context.new_page()
 
     def handle_response(res):
@@ -263,8 +272,17 @@ def scrape_agency(context, agency):
         page.mouse.wheel(0, 1200)
         page.wait_for_timeout(2500)
 
-        selector = "li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr"
+        if name == "롯데관광":
+            selector = "li, dl, div[class*='box'], div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='list'] > div"
+        else:
+            selector = "li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr"
+
         cards = page.locator(selector).all()
+
+        if name == "롯데관광":
+            all_prices = re.findall(r'[1-9][0-9]?,[0-9]{3},[0-9]{3}', page.locator("body").inner_text())
+            print(f"  └ [롯데관광 디버그] 화면 내 100만원 이상 가격 개수: {len(all_prices)}개 / 탐색 카드: {len(cards)}개")
+
         seen_titles = set()
 
         for card in cards:
@@ -297,7 +315,7 @@ def scrape_agency(context, agency):
                     continue
                 seen_titles.add(title)
 
-                full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons, debug_samples)
+                full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
                 trip_type, airline, cities = parse_metadata(title, text)
 
                 products.append({
@@ -318,8 +336,6 @@ def scrape_agency(context, agency):
 
         linked_cnt = sum(1 for p in products if p["url"] != page.url)
         print(f"[{name}] 수집 완료: {len(products)}건 (개별링크 성공: {linked_cnt}건 / JSON: {len(api_jsons)}개)")
-        if len(products) > 0 and linked_cnt == 0 and debug_samples:
-            print(f"  └ [{name} JSON 키 확인] {list(debug_samples[0].keys())[:15]}")
     except Exception as e:
         print(f"[{name}] 오류 발생: {e}")
     finally:
