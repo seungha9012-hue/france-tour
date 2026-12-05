@@ -166,7 +166,7 @@
     }
 
     function buildFilters() {
-      const agencies = ["ALL", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어"];
+      const agencies = ["ALL", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어", "노랑풍선"];
       document.getElementById("agencyPills").innerHTML = agencies.map(a => {
         const cnt = a === "ALL" ? allProducts.length : allProducts.filter(p => p.agency === a).length;
         return `<button class="pill ${selectedAgency === a ? 'active' : ''}" onclick="setAgency('${a}')">${a === 'ALL' ? '전체' : a} (${cnt})</button>`;
