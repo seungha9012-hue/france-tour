@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 00:36:30 (KST)",
+  "updated_at": "2026-12-06 00:42:00 (KST)",
   "count": 82,
   "exchange_rate": {
     "current": 1425.57,
@@ -646,7 +646,7 @@
         "파리",
         "베르사유"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/GB/0000/LON/image/{0}",
       "is_new": false
     },
     {
@@ -660,7 +660,7 @@
         "스트라스부르",
         "루체른"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/SXB/image/{0}",
       "is_new": false
     },
     {
@@ -673,7 +673,7 @@
       "cities": [
         "모나코"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/NCE/image/{0}",
       "is_new": false
     },
     {
@@ -687,7 +687,7 @@
         "스트라스부르",
         "암스테르담"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/NL/0000/AMS/image/{0}",
       "is_new": false
     },
     {
@@ -700,7 +700,7 @@
       "cities": [
         "몽생미셸"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/F09/image/{0}",
       "is_new": false
     },
     {
@@ -713,7 +713,7 @@
       "cities": [
         "몽생미셸"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/F15/image/{0}",
       "is_new": false
     },
     {
@@ -728,7 +728,7 @@
         "프로방스",
         "엑상프로방스"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/PAR/image/{0}",
       "is_new": false
     },
     {
@@ -742,7 +742,7 @@
         "파리",
         "베르사유"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/F09/image/{0}",
       "is_new": false
     },
     {
@@ -756,7 +756,7 @@
         "베르사유",
         "밀라노"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/PAR/image/{0}",
       "is_new": false
     },
     {
@@ -769,7 +769,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/FR/0000/NCE/image/{0}",
       "is_new": false
     },
     {
@@ -782,7 +782,7 @@
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.verygoodtour.com/Search/SearchList?OrderBy=4&BaseOrderBy=4&MenuCode=&SearchTitle=&depdate=&Keyword=%ED%94%84%EB%9E%91%EC%8A%A4#orderby=4&CfmYN=&depdate=&weekday=&day=&price=&airlineType=&pageIndex=1&branchCodes=&type=",
+      "url": "https://contents.verygoodtour.com/content/210/MC/0000/MO3/image/{0}",
       "is_new": false
     },
     {
