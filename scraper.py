@@ -2,6 +2,7 @@ import json
 import os
 import re
 import urllib.request
+from urllib.parse import urlparse, parse_qs, unquote
 from datetime import datetime, timezone, timedelta
 from playwright.sync_api import sync_playwright
 
@@ -320,117 +321,65 @@ def extract_modetour(page, api_jsons, seen):
 
     return products
 
-def collect_kyowontour_events_from_json(obj, out_list):
-    """필드명 무관하게 교원투어 tourCode 패턴(예: EWP300261214TW01)을 값에서 직접 탐색"""
-    if isinstance(obj, dict):
-        tour_code = ""
-        title = ""
-        price_num = 0
-        depart_date = ""
-        airline_raw = ""
-
-        for k, v in obj.items():
-            if isinstance(v, str):
-                vs = v.strip()
-                if not tour_code and re.fullmatch(r'[A-Z]{2,4}[0-9]{8,12}[A-Z0-9]{2,4}', vs):
-                    tour_code = vs
-                elif not title and len(vs) >= 12 and len(re.findall(r'[가-힣]', vs)) >= 4 and not vs.startswith("#") and not any(ex in vs for ex in EXCLUDE_KEYWORDS):
-                    if any(w in k.lower() for w in ("name", "nm", "title", "tit")):
-                        title = vs
-                elif not depart_date and re.fullmatch(r'202[5-9]-?[01][0-9]-?[0-3][0-9]', vs):
-                    d = re.sub(r'[^0-9]', '', vs)
-                    depart_date = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
-                elif not airline_raw and any(a in vs for a in AIRLINES):
-                    airline_raw = vs
-            elif isinstance(v, (int, float)):
-                iv = int(v)
-                if 1000000 <= iv <= 30000000 and (price_num == 0 or any(w in k.lower() for w in ("price", "amt", "adt", "sale"))):
-                    price_num = iv
-
-        if tour_code and title and price_num:
-            out_list.append({
-                "tour_code": tour_code,
-                "title": title,
-                "price_num": price_num,
-                "depart_date": depart_date,
-                "airline_raw": airline_raw,
-                "url": f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tour_code}&menuCode=&brandId=0"
-            })
-
-        for v in obj.values():
-            collect_kyowontour_events_from_json(v, out_list)
-    elif isinstance(obj, list):
-        for item in obj:
-            collect_kyowontour_events_from_json(item, out_list)
-
-def extract_kyowontour(page, api_jsons, seen):
+def extract_kyowontour(page, seen):
+    """교원투어 전용: .dtl-view 펼친 후 button.btn-view-schedule-detail의 data-tour-code 직접 추출"""
     products = []
     cards = page.locator("div.list-item[data-master-id]").all()
 
     for card in cards:
         try:
-            master_id = (card.get_attribute("data-master-id") or "").strip()
             master_title = card.locator(".tit").first.inner_text().strip() if card.locator(".tit").count() > 0 else ""
-            master_price_txt = card.locator(".price").first.inner_text().strip() if card.locator(".price").count() > 0 else ""
             toggle_btn = card.locator(".dtl-view button, .dtl-view a, .dtl-view").first
-
-            prev_len = len(api_jsons)
             if toggle_btn.count() > 0:
                 toggle_btn.scroll_into_view_if_needed()
                 toggle_btn.click(force=True)
-                page.wait_for_timeout(1800)
+                page.wait_for_timeout(1500)
 
-            new_jsons = api_jsons[prev_len:]
-            ev_items = []
-            for data in new_jsons:
-                collect_kyowontour_events_from_json(data, ev_items)
+            detail_btns = card.locator("button.btn-view-schedule-detail").all()
+            for dbtn in detail_btns:
+                try:
+                    tcode = (dbtn.get_attribute("data-tour-code") or "").strip()
+                    if not tcode:
+                        parent_li = dbtn.locator("xpath=ancestor::li[1]")
+                        if parent_li.count() > 0:
+                            tcode = (parent_li.get_attribute("data-tour-code") or "").strip()
+                    if not tcode or tcode in seen:
+                        continue
 
-            added = 0
-            for ev in ev_items:
-                key = ev["tour_code"]
-                if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
-                    continue
-                seen.add(key)
-                trip_type, airline, cities = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
-                products.append({
-                    "agency": "교원투어",
-                    "title": ev["title"],
-                    "price": f"{ev['price_num']:,}원~",
-                    "price_num": ev["price_num"],
-                    "depart_date": ev["depart_date"],
-                    "type": trip_type,
-                    "airline": airline,
-                    "cities": cities,
-                    "url": ev["url"]
-                })
-                added += 1
+                    row_box = dbtn.locator("xpath=ancestor::*[contains(@class,'dtl-list') or contains(@class,'item') or self::li][1]")
+                    rtxt = row_box.inner_text().strip() if row_box.count() > 0 else card.inner_text()
 
-            # JSON에서 못 잡은 경우 펼쳐진 detail 영역에서 tourCode 패턴 직접 추출
-            if added == 0:
-                detail_box = card.locator(f"#detail{master_id}") if master_id else card.locator(".dtl-list")
-                d_html = detail_box.inner_html() if detail_box.count() > 0 else card.inner_html()
-                codes = list(dict.fromkeys(re.findall(r'([A-Z]{2,4}[0-9]{8,12}[A-Z0-9]{2,4})', d_html)))
-                pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', master_price_txt or card.inner_text())
-                if pm and master_title and not any(ex in master_title for ex in EXCLUDE_KEYWORDS):
+                    pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', rtxt)
+                    if not pm:
+                        continue
                     pnum = int(pm.group(1).replace(",", ""))
-                    if 1000000 <= pnum <= 30000000:
-                        tcode = codes[0] if codes else ""
-                        full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0" if tcode else page.url
-                        key = tcode or master_title
-                        if key not in seen:
-                            seen.add(key)
-                            trip_type, airline, cities = parse_metadata(master_title, card.inner_text())
-                            products.append({
-                                "agency": "교원투어",
-                                "title": master_title,
-                                "price": f"{pnum:,}원~",
-                                "price_num": pnum,
-                                "depart_date": "",
-                                "type": trip_type,
-                                "airline": airline,
-                                "cities": cities,
-                                "url": full_link
-                            })
+                    if pnum < 1000000 or pnum > 30000000:
+                        continue
+
+                    lines = [l.strip() for l in rtxt.split('\n') if is_valid_title(l.strip())]
+                    title = lines[0] if lines else master_title
+                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                        continue
+
+                    dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9]|[01][0-9][.-][0-3][0-9])', rtxt)
+                    dep_date = dm.group(1).replace(".", "-") if dm else ""
+
+                    seen.add(tcode)
+                    full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
+                    trip_type, airline, cities = parse_metadata(title, rtxt)
+                    products.append({
+                        "agency": "교원투어",
+                        "title": title,
+                        "price": f"{pnum:,}원~",
+                        "price_num": pnum,
+                        "depart_date": dep_date,
+                        "type": trip_type,
+                        "airline": airline,
+                        "cities": cities,
+                        "url": full_link
+                    })
+                except Exception:
+                    continue
 
             if toggle_btn.count() > 0:
                 try:
@@ -443,192 +392,187 @@ def extract_kyowontour(page, api_jsons, seen):
 
     return products
 
-def collect_hanjin_events_from_json(obj, default_gds_no, out_list):
-    """필드명 무관하게 한진관광 evtNo 패턴(예: OP202704150240)을 값에서 직접 탐색"""
-    if isinstance(obj, dict):
-        evt_no = ""
-        gds_no = default_gds_no
-        title = ""
-        price_num = 0
-        depart_date = ""
-        airline_raw = ""
-
-        for k, v in obj.items():
-            if isinstance(v, str):
-                vs = v.strip()
-                if not evt_no and re.fullmatch(r'[A-Z]{2}202[5-9][0-9]{6,}', vs):
-                    evt_no = vs
-                elif re.fullmatch(r'[A-Z]{2,3}[0-9A-Z]{4,8}', vs) and any(w in k.lower() for w in ("gds", "good", "prod")):
-                    gds_no = vs
-                elif not title and len(vs) >= 12 and len(re.findall(r'[가-힣]', vs)) >= 4 and not any(ex in vs for ex in EXCLUDE_KEYWORDS):
-                    if any(w in k.lower() for w in ("nm", "name", "title")):
-                        title = vs
-                elif not depart_date and re.fullmatch(r'202[5-9]-?[01][0-9]-?[0-3][0-9]', vs):
-                    d = re.sub(r'[^0-9]', '', vs)
-                    depart_date = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
-                elif not airline_raw and any(a in vs for a in AIRLINES):
-                    airline_raw = vs
-            elif isinstance(v, (int, float)):
-                iv = int(v)
-                if 1000000 <= iv <= 30000000 and (price_num == 0 or any(w in k.lower() for w in ("amt", "price", "adt", "sale"))):
-                    price_num = iv
-
-        if evt_no and gds_no and title and price_num:
-            out_list.append({
-                "evt_no": evt_no,
-                "title": title,
-                "price_num": price_num,
-                "depart_date": depart_date,
-                "airline_raw": airline_raw,
-                "url": f"https://www.hanjintravel.com/dp/display/displayDetail?dspCtgNo&gdsNo={gds_no}&evtNo={evt_no}"
-            })
-
-        for v in obj.values():
-            collect_hanjin_events_from_json(v, default_gds_no, out_list)
-    elif isinstance(obj, list):
-        for item in obj:
-            collect_hanjin_events_from_json(item, default_gds_no, out_list)
-
-def extract_hanjintravel(page, api_jsons, seen):
+def extract_hanjintravel(context, page, seen):
+    """한진관광 전용: .product-item에서 '일정 자세히보기' 버튼 클릭 시 이동하는 실제 상세 URL 수집"""
     products = []
     items = page.locator("div.product-list > div.product-item").all()
+    detail_page = context.new_page()
 
-    for card in items:
-        try:
-            code_txt = card.locator(".product-code").first.inner_text().strip() if card.locator(".product-code").count() > 0 else ""
-            code_match = re.search(r'([A-Z0-9]{6,14})', code_txt)
-            gds_no = code_match.group(1) if code_match else ""
-
-            toggle_btn = card.locator("button.btn-more").first
-            is_already_open = "is-active" in (card.get_attribute("class") or "")
-            prev_len = len(api_jsons)
-
-            if not is_already_open and toggle_btn.count() > 0:
-                toggle_btn.scroll_into_view_if_needed()
-                toggle_btn.click(force=True)
-                page.wait_for_timeout(1800)
-
-            new_jsons = api_jsons[prev_len:] if not is_already_open else api_jsons
-            ev_items = []
-            for data in new_jsons:
-                collect_hanjin_events_from_json(data, gds_no, ev_items)
-
-            for ev in ev_items:
-                key = ev["evt_no"]
-                if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
-                    continue
-                seen.add(key)
-                trip_type, airline, cities = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
-                products.append({
-                    "agency": "한진관광",
-                    "title": ev["title"],
-                    "price": f"{ev['price_num']:,}원~",
-                    "price_num": ev["price_num"],
-                    "depart_date": ev["depart_date"],
-                    "type": trip_type,
-                    "airline": airline,
-                    "cities": cities,
-                    "url": ev["url"]
-                })
-
-            if not is_already_open and toggle_btn.count() > 0:
-                try:
+    try:
+        for card in items:
+            try:
+                master_title = card.locator(".product-box__title").first.inner_text().strip() if card.locator(".product-box__title").count() > 0 else ""
+                toggle_btn = card.locator("button.btn-more").first
+                is_already_open = "is-active" in (card.get_attribute("class") or "")
+                if not is_already_open and toggle_btn.count() > 0:
+                    toggle_btn.scroll_into_view_if_needed()
                     toggle_btn.click(force=True)
-                    page.wait_for_timeout(300)
-                except Exception:
-                    pass
-        except Exception:
-            continue
+                    page.wait_for_timeout(1500)
+
+                ev_items = card.locator(".product-event__item").all()
+                for ev in ev_items:
+                    try:
+                        ev_txt = ev.inner_text().strip()
+                        title = ev.locator(".product-event__title").first.inner_text().strip() if ev.locator(".product-event__title").count() > 0 else master_title
+                        price_txt = ev.locator(".product-event__price-current").first.inner_text().strip() if ev.locator(".product-event__price-current").count() > 0 else ev_txt
+                        pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+                        if not pm or not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                            continue
+                        pnum = int(pm.group(1).replace(",", ""))
+                        if pnum < 1000000 or pnum > 30000000:
+                            continue
+
+                        dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9])', ev_txt)
+                        dep_date = dm.group(1).replace(".", "-") if dm else ""
+
+                        detail_btn = ev.locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
+                        full_link = page.url
+                        if detail_btn.count() > 0:
+                            href_attr = (detail_btn.get_attribute("href") or "").strip()
+                            if href_attr and not is_bad_href(href_attr):
+                                full_link = href_attr if href_attr.startswith("http") else "https://www.hanjintravel.com" + href_attr
+                            else:
+                                # 실제 클릭으로 이동하는 URL 확보
+                                try:
+                                    detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
+                                    detail_page.wait_for_timeout(2500)
+                                    c_idx = items.index(card)
+                                    c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
+                                    t_loc = c_loc.locator("button.btn-more").first
+                                    if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
+                                        t_loc.click(force=True)
+                                        detail_page.wait_for_timeout(1200)
+                                    e_idx = ev_items.index(ev)
+                                    b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button:has-text('일정 자세히보기')").first
+                                    if b_loc.count() > 0:
+                                        with detail_page.expect_navigation(wait_until="domcontentloaded", timeout=8000):
+                                            b_loc.click(force=True)
+                                        if "displayDetail" in detail_page.url or "hanjintravel.com" in detail_page.url:
+                                            full_link = detail_page.url
+                                except Exception:
+                                    pass
+
+                        key = f"{title}|{dep_date}|{pnum}|{full_link}"
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        trip_type, airline, cities = parse_metadata(title, ev_txt)
+                        products.append({
+                            "agency": "한진관광",
+                            "title": title,
+                            "price": f"{pnum:,}원~",
+                            "price_num": pnum,
+                            "depart_date": dep_date,
+                            "type": trip_type,
+                            "airline": airline,
+                            "cities": cities,
+                            "url": full_link
+                        })
+                    except Exception:
+                        continue
+
+                if not is_already_open and toggle_btn.count() > 0:
+                    try:
+                        toggle_btn.click(force=True)
+                        page.wait_for_timeout(300)
+                    except Exception:
+                        pass
+            except Exception:
+                continue
+    finally:
+        detail_page.close()
 
     return products
 
-def collect_ybtour_events_from_json(obj, out_list):
-    """필드명 무관하게 노랑풍선 evCd 패턴(예: EWP2347-261211OZ00)을 값에서 직접 탐색"""
-    if isinstance(obj, dict):
-        ev_cd = ""
-        dsp_sid = "AAAAG02"
-        title = ""
-        price_num = 0
-        depart_date = ""
-        airline_raw = ""
+def decode_ybtour_href(raw_href):
+    if not raw_href:
+        return ""
+    h = raw_href.strip()
+    if "returnUrl=" in h:
+        try:
+            parsed = urlparse(h if h.startswith("http") else "https://pkg.ybtour.co.kr" + h)
+            qs = parse_qs(parsed.query)
+            if "returnUrl" in qs and qs["returnUrl"]:
+                decoded = unquote(qs["returnUrl"][0]).strip()
+                if decoded.startswith("http"):
+                    return decoded
+        except Exception:
+            pass
+        m = re.search(r'returnUrl=([^&]+)', h)
+        if m:
+            decoded = unquote(m.group(1)).strip()
+            if decoded.startswith("http"):
+                return decoded
+    if is_bad_href(h):
+        return ""
+    return h if h.startswith("http") else "https://pkg.ybtour.co.kr" + h
 
-        for k, v in obj.items():
-            if isinstance(v, str):
-                vs = v.strip()
-                if not ev_cd and re.fullmatch(r'[A-Z]{2,4}[0-9]{3,5}-[0-9]{6}[A-Z0-9]{2,4}', vs):
-                    ev_cd = vs
-                elif k.lower().replace("_", "") == "dspsid" and vs:
-                    dsp_sid = vs
-                elif not title and len(vs) >= 12 and len(re.findall(r'[가-힣]', vs)) >= 4 and not any(ex in vs for ex in EXCLUDE_KEYWORDS):
-                    if any(w in k.lower() for w in ("nm", "name", "title")):
-                        title = vs
-                elif not depart_date and re.fullmatch(r'202[5-9]-?[01][0-9]-?[0-3][0-9]', vs):
-                    d = re.sub(r'[^0-9]', '', vs)
-                    depart_date = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
-                elif not airline_raw and any(a in vs for a in AIRLINES):
-                    airline_raw = vs
-            elif isinstance(v, (int, float)):
-                iv = int(v)
-                if 1000000 <= iv <= 30000000 and (price_num == 0 or any(w in k.lower() for w in ("price", "amt", "adt", "sale"))):
-                    price_num = iv
-
-        if ev_cd and title and price_num:
-            out_list.append({
-                "ev_cd": ev_cd,
-                "title": title,
-                "price_num": price_num,
-                "depart_date": depart_date,
-                "airline_raw": airline_raw,
-                "url": f"https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid={dsp_sid}&evCd={ev_cd}"
-            })
-
-        for v in obj.values():
-            collect_ybtour_events_from_json(v, out_list)
-    elif isinstance(obj, list):
-        for item in obj:
-            collect_ybtour_events_from_json(item, out_list)
-
-def extract_ybtour(page, api_jsons, seen):
+def extract_ybtour(page, seen):
+    """노랑풍선 전용: ul#prdtList의 button.btn_day 클릭 후 tbody#prtdEventList 행 전체 수집"""
     products = []
-    btns = page.locator("button:has-text('출발일 보기'), a:has-text('출발일 보기')").all()
+    btns = page.locator("ul#prdtList button.btn_day, button.btn_day").all()
 
     for idx in range(len(btns)):
         try:
-            btn = page.locator("button:has-text('출발일 보기'), a:has-text('출발일 보기')").nth(idx)
+            btn = page.locator("ul#prdtList button.btn_day, button.btn_day").nth(idx)
             if not btn.is_visible():
                 continue
-            prev_len = len(api_jsons)
             btn.scroll_into_view_if_needed()
             btn.click(force=True)
-            page.wait_for_timeout(1800)
+            page.wait_for_timeout(1600)
 
-            new_jsons = api_jsons[prev_len:]
-            ev_items = []
-            for data in new_jsons:
-                collect_ybtour_events_from_json(data, ev_items)
+            rows = page.locator("tbody#prtdEventList tr").all()
+            for row in rows:
+                try:
+                    a_loc = row.locator("td.pdt_name a[href]").first
+                    if a_loc.count() == 0:
+                        continue
+                    raw_href = (a_loc.get_attribute("href") or "").strip()
+                    full_link = decode_ybtour_href(raw_href)
+                    if not full_link or is_bad_href(full_link):
+                        continue
 
-            for ev in ev_items:
-                key = ev["ev_cd"]
-                if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                    title = a_loc.inner_text().strip()
+                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                        continue
+
+                    rtxt = row.inner_text().strip()
+                    price_txt = row.locator("td.price").first.inner_text().strip() if row.locator("td.price").count() > 0 else rtxt
+                    pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+                    if not pm:
+                        continue
+                    pnum = int(pm.group(1).replace(",", ""))
+                    if pnum < 1000000 or pnum > 30000000:
+                        continue
+
+                    dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9])', rtxt)
+                    dep_date = dm.group(1).replace(".", "-") if dm else ""
+
+                    key = f"{full_link}|{dep_date}|{pnum}"
+                    if key in seen:
+                        continue
+                    seen.add(key)
+
+                    trip_type, airline, cities = parse_metadata(title, rtxt)
+                    products.append({
+                        "agency": "노랑풍선",
+                        "title": title,
+                        "price": f"{pnum:,}원~",
+                        "price_num": pnum,
+                        "depart_date": dep_date,
+                        "type": trip_type,
+                        "airline": airline,
+                        "cities": cities,
+                        "url": full_link
+                    })
+                except Exception:
                     continue
-                seen.add(key)
-                trip_type, airline, cities = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
-                products.append({
-                    "agency": "노랑풍선",
-                    "title": ev["title"],
-                    "price": f"{ev['price_num']:,}원~",
-                    "price_num": ev["price_num"],
-                    "depart_date": ev["depart_date"],
-                    "type": trip_type,
-                    "airline": airline,
-                    "cities": cities,
-                    "url": ev["url"]
-                })
 
-            page.keyboard.press("Escape")
-            close_btn = page.locator("button[class*='close' i], a[class*='close' i], .btn_close, .pop_close").first
+            close_btn = page.locator("div.popup_wrap:visible button[class*='close' i], div.popup_wrap:visible a[class*='close' i], .popup_top button").first
             if close_btn.count() > 0 and close_btn.is_visible():
                 close_btn.click(force=True)
+            else:
+                page.keyboard.press("Escape")
             page.wait_for_timeout(400)
         except Exception:
             page.keyboard.press("Escape")
@@ -909,11 +853,11 @@ def scrape_agency(context, agency):
             if name == "모두투어":
                 products = extract_modetour(page, api_jsons, seen)
             elif name == "교원투어":
-                products = extract_kyowontour(page, api_jsons, seen)
+                products = extract_kyowontour(page, seen)
             elif name == "한진관광":
-                products = extract_hanjintravel(page, api_jsons, seen)
+                products = extract_hanjintravel(context, page, seen)
             elif name == "노랑풍선":
-                products = extract_ybtour(page, api_jsons, seen)
+                products = extract_ybtour(page, seen)
             else:
                 products = extract_generic(page, name, base_domain, api_jsons, seen)
 
