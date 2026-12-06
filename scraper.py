@@ -1229,7 +1229,6 @@ def update_daily_history(all_products, exchange_rate, today_str):
     history_list = [h for h in history_list if h.get("date") != today_str]
     history_list.append(snapshot)
     history_list.sort(key=lambda x: x.get("date", ""))
-    history_list = history_list[-400:]
 
     with open("history.json", "w", encoding="utf-8") as f:
         json.dump(history_list, f, ensure_ascii=False, indent=2)
