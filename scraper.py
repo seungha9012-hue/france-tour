@@ -10,12 +10,25 @@ EXCLUDE_KEYWORDS = [
     "입장권", "뮤지엄패스", "티켓", "데이투어", "현지투어", "워킹투어",
     "픽업", "샌딩", "유심", "이심", "eSIM", "와이파이", "스냅", "패스권",
     "교통패스", "셔틀", "출발일자 기준", "최저 금액", "최고 금액", "검색결과",
-    "회원만", "적립", "마일리지", "쿠폰할인"
+    "회원만", "적립", "마일리지", "쿠폰할인",
+    "오사카", "도쿄", "교토", "후쿠오카", "삿포로", "오키나와", "일본",
+    "다낭", "나트랑", "푸꾸옥", "방콕", "치앙마이", "대만", "타이베이",
+    "싱가포르", "홍콩", "마카오", "하와이", "괌", "사이판", "발리", "세부"
+]
+
+FRANCE_KEYWORDS = [
+    "프랑스", "파리", "남프랑스", "프로방스", "몽생미셸", "알자스", "스트라스부르",
+    "콜마르", "리옹", "마르세유", "아비뇽", "엑상프로방스", "보르도", "샤모니",
+    "안시", "옹플뢰르", "지베르니", "베르사유", "생말로", "아를", "루아르",
+    "에즈", "모나코", "생폴드방스", "망통", "서유럽", "프랑스길"
 ]
 
 OTHER_COUNTRIES = [
     "스위스", "이탈리아", "이태리", "영국", "스페인", "독일", "벨기에",
-    "네덜란드", "오스트리아", "체코", "포르투갈", "서유럽", "2개국", "3개국", "4개국", "5개국"
+    "네덜란드", "오스트리아", "체코", "포르투갈", "서유럽", "2개국", "3개국", "4개국", "5개국",
+    "프라하", "로마", "베네치아", "피렌체", "밀라노", "런던", "바르셀로나", "마드리드",
+    "취리히", "인터라켄", "루체른", "체르마트", "제네바", "브뤼셀", "암스테르담", "프랑크푸르트",
+    "부다페스트", "비엔나", "빈", "리스본", "산티아고"
 ]
 
 AIRLINES = [
@@ -24,12 +37,26 @@ AIRLINES = [
     "스위스항공", "폴란드항공", "국적기", "직항"
 ]
 
+DOMESTIC_AIRLINES = {"대한항공", "아시아나", "티웨이", "국적기"}
+
 CITIES = [
     "파리", "니스", "몽생미셸", "프로방스", "아비뇽", "리옹", "마르세유", "엑상프로방스",
     "칸느", "모나코", "에즈", "옹플뢰르", "지베르니", "베르사유", "스트라스부르", "콜마르",
     "샤모니", "안시", "보르도", "생말로", "아를", "루아르", "생폴드방스", "망통", "레보드프로방스",
     "취리히", "인터라켄", "루체른", "체르마트", "제네바", "로마", "베네치아", "피렌체",
-    "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트", "산티아고"
+    "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트", "프라하", "산티아고"
+]
+
+REGION_RULES = {
+    "파리·일드프랑스": ["파리", "베르사유", "지베르니"],
+    "남프랑스·프로방스": ["남프랑스", "프로방스", "니스", "아비뇽", "마르세유", "엑상프로방스", "칸느", "칸", "모나코", "에즈", "아를", "생폴드방스", "망통", "레보드프로방스", "코트다쥐르"],
+    "노르망디·북부": ["몽생미셸", "옹플뢰르", "생말로", "루아르", "노르망디", "브르타뉴", "프랑스북부", "루앙"],
+    "알자스·동부": ["스트라스부르", "콜마르", "알자스"],
+    "알프스·리옹·기타": ["리옹", "샤모니", "안시", "보르도", "프랑스길", "산티아고", "피레네"]
+}
+
+FREE_STYLE_KEYWORDS = [
+    "세미팩", "세미패키지", "자유일정", "자유시간", "자유여행", "에어텔", "1일 자유", "하루 자유", "반일 자유", "자유포함"
 ]
 
 AGENCIES = [
@@ -89,6 +116,36 @@ AGENCIES = [
         "max_scrolls": 6
     },
 ]
+
+def is_france_product(title, full_text=""):
+    if any(ex in (title or "") for ex in EXCLUDE_KEYWORDS):
+        return False
+    cleaned = f"{title} {full_text}"
+    for trap in ("에어프랑스", "비즈니스", "베니스", "테니스", "바티칸", "프리미엄"):
+        cleaned = cleaned.replace(trap, "")
+    if any(k in cleaned for k in FRANCE_KEYWORDS):
+        return True
+    if re.search(r'(?:^|[\s,/·#\[])니스(?:[\s,/·#\]]|$)', cleaned):
+        return True
+    return False
+
+def classify_regions(title, full_text="", cities=None):
+    cleaned = f"{title} {full_text} {' '.join(cities or [])}"
+    for trap in ("바티칸", "비즈니스", "베니스", "테니스"):
+        cleaned = cleaned.replace(trap, "")
+    matched = []
+    for region_name, keywords in REGION_RULES.items():
+        if any(kw in cleaned for kw in keywords):
+            matched.append(region_name)
+    if not matched:
+        matched.append("파리·일드프랑스")
+    return matched
+
+def parse_travel_style(title, full_text=""):
+    combined = f"{title} {full_text}"
+    if any(k in combined for k in FREE_STYLE_KEYWORDS):
+        return "자유 포함(세미팩)"
+    return "풀패키지"
 
 def fetch_eur_exchange_rate():
     try:
@@ -177,14 +234,16 @@ def parse_metadata(title, full_text):
         if a in combined:
             airline = a
             break
-    cleaned = combined.replace("바티칸", "")
+    cleaned = combined
+    for trap in ("바티칸", "비즈니스", "베니스", "테니스"):
+        cleaned = cleaned.replace(trap, "")
     found_cities = [c for c in CITIES if c in cleaned]
     if re.search(r'(?:^|[\s,/·#])칸(?:[\s,/·#]|$)', cleaned) and "칸느" not in found_cities:
         found_cities.append("칸")
-    if not found_cities:
-        found_cities = ["파리/프랑스 주요도시"]
     hotel_grade = parse_hotel_grade(combined)
-    return trip_type, airline, found_cities[:6], hotel_grade
+    regions = classify_regions(title, full_text, found_cities)
+    travel_style = parse_travel_style(title, full_text)
+    return trip_type, airline, found_cities[:6], hotel_grade, regions, travel_style
 
 def is_valid_title(line):
     if len(line) < 10:
@@ -301,6 +360,23 @@ def collect_modetour_events_from_json(obj, out_list):
         for item in obj:
             collect_modetour_events_from_json(item, out_list)
 
+def build_product(agency, title, price_num, depart_date, url, full_text=""):
+    trip_type, airline, cities, hotel_grade, regions, travel_style = parse_metadata(title, full_text)
+    return {
+        "agency": agency,
+        "title": title,
+        "price": f"{price_num:,}원~",
+        "price_num": price_num,
+        "depart_date": depart_date,
+        "type": trip_type,
+        "airline": airline,
+        "hotel_grade": hotel_grade,
+        "regions": regions,
+        "travel_style": travel_style,
+        "cities": cities,
+        "url": url
+    }
+
 def extract_modetour(page, api_jsons, seen):
     products = []
     btns = page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").all()
@@ -315,29 +391,20 @@ def extract_modetour(page, api_jsons, seen):
             btn.click(force=True)
             page.wait_for_timeout(1800)
 
-            new_jsons = api_jsons[prev_len:]
             ev_items = []
-            for data in new_jsons:
+            for data in api_jsons[prev_len:]:
                 collect_modetour_events_from_json(data, ev_items)
 
             for ev in ev_items:
                 key = ev["pnum"]
-                if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                if key in seen or not is_france_product(ev["title"]):
                     continue
                 seen.add(key)
-                trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
-                products.append({
-                    "agency": "모두투어",
-                    "title": ev["title"],
-                    "price": f"{ev['price_num']:,}원~",
-                    "price_num": ev["price_num"],
-                    "depart_date": normalize_date(ev["depart_date"], ev["url"]),
-                    "type": trip_type,
-                    "airline": airline,
-                    "hotel_grade": hotel_grade,
-                    "cities": cities,
-                    "url": ev["url"]
-                })
+                products.append(build_product(
+                    "모두투어", ev["title"], ev["price_num"],
+                    normalize_date(ev["depart_date"], ev["url"]),
+                    ev["url"], f"{ev['title']} {ev['airline_raw']}"
+                ))
 
             close_btn = page.locator("button:has-text('상품 상세 닫기'), a:has-text('상품 상세 닫기')").first
             if close_btn.count() > 0 and close_btn.is_visible():
@@ -351,22 +418,14 @@ def extract_modetour(page, api_jsons, seen):
         for data in api_jsons:
             collect_modetour_events_from_json(data, ev_items)
         for ev in ev_items:
-            if ev["pnum"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+            if ev["pnum"] in seen or not is_france_product(ev["title"]):
                 continue
             seen.add(ev["pnum"])
-            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
-            products.append({
-                "agency": "모두투어",
-                "title": ev["title"],
-                "price": f"{ev['price_num']:,}원~",
-                "price_num": ev["price_num"],
-                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
-                "type": trip_type,
-                "airline": airline,
-                "hotel_grade": hotel_grade,
-                "cities": cities,
-                "url": ev["url"]
-            })
+            products.append(build_product(
+                "모두투어", ev["title"], ev["price_num"],
+                normalize_date(ev["depart_date"], ev["url"]),
+                ev["url"], f"{ev['title']} {ev['airline_raw']}"
+            ))
 
     return products
 
@@ -416,10 +475,8 @@ def collect_kyowon_from_json(obj, out_list):
             collect_kyowon_from_json(item, out_list)
 
 def extract_kyowontour(page, api_jsons, seen):
-    """교원투어 전용: '출발일 선택' 버튼을 직접 클릭 -> DOM(data-tour-code) 및 클릭 직후 JSON 동시 추출"""
     products = []
     toggle_btns = page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").all()
-    print(f"[교원투어 디버그] 출발일 선택 버튼 수: {len(toggle_btns)}")
 
     for idx in range(min(len(toggle_btns), 25)):
         try:
@@ -431,29 +488,19 @@ def extract_kyowontour(page, api_jsons, seen):
             btn.click(force=True)
             page.wait_for_timeout(1800)
 
-            # 1) 클릭 직후 들어온 JSON에서 tourCode 추출
             new_ev = []
             for data in api_jsons[prev_json_len:]:
                 collect_kyowon_from_json(data, new_ev)
             for ev in new_ev:
-                if ev["tcode"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                if ev["tcode"] in seen or not is_france_product(ev["title"]):
                     continue
                 seen.add(ev["tcode"])
-                trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
-                products.append({
-                    "agency": "교원투어",
-                    "title": ev["title"],
-                    "price": f"{ev['price_num']:,}원~",
-                    "price_num": ev["price_num"],
-                    "depart_date": normalize_date(ev["depart_date"], ev["url"]),
-                    "type": trip_type,
-                    "airline": airline,
-                    "hotel_grade": hotel_grade,
-                    "cities": cities,
-                    "url": ev["url"]
-                })
+                products.append(build_product(
+                    "교원투어", ev["title"], ev["price_num"],
+                    normalize_date(ev["depart_date"], ev["url"]),
+                    ev["url"], ev["title"]
+                ))
 
-            # 2) DOM에 열린 button.btn-view-schedule-detail / [data-tour-code] 직접 추출
             detail_els = page.locator("button.btn-view-schedule-detail:visible, [data-tour-code]:visible").all()
             for el in detail_els:
                 try:
@@ -470,28 +517,15 @@ def extract_kyowontour(page, api_jsons, seen):
                         continue
                     lines = [l.strip() for l in rtxt.split('\n') if is_valid_title(l.strip())]
                     title = lines[0] if lines else ""
-                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                    if not title or not is_france_product(title, rtxt):
                         continue
                     full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
                     dep_date = normalize_date("", full_link, rtxt)
                     seen.add(tcode)
-                    trip_type, airline, cities, hotel_grade = parse_metadata(title, rtxt)
-                    products.append({
-                        "agency": "교원투어",
-                        "title": title,
-                        "price": f"{pnum:,}원~",
-                        "price_num": pnum,
-                        "depart_date": dep_date,
-                        "type": trip_type,
-                        "airline": airline,
-                        "hotel_grade": hotel_grade,
-                        "cities": cities,
-                        "url": full_link
-                    })
+                    products.append(build_product("교원투어", title, pnum, dep_date, full_link, rtxt))
                 except Exception:
                     continue
 
-            # 닫기
             try:
                 btn.click(force=True)
                 page.wait_for_timeout(300)
@@ -505,22 +539,14 @@ def extract_kyowontour(page, api_jsons, seen):
         for data in api_jsons:
             collect_kyowon_from_json(data, ev_items)
         for ev in ev_items:
-            if ev["tcode"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+            if ev["tcode"] in seen or not is_france_product(ev["title"]):
                 continue
             seen.add(ev["tcode"])
-            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
-            products.append({
-                "agency": "교원투어",
-                "title": ev["title"],
-                "price": f"{ev['price_num']:,}원~",
-                "price_num": ev["price_num"],
-                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
-                "type": trip_type,
-                "airline": airline,
-                "hotel_grade": hotel_grade,
-                "cities": cities,
-                "url": ev["url"]
-            })
+            products.append(build_product(
+                "교원투어", ev["title"], ev["price_num"],
+                normalize_date(ev["depart_date"], ev["url"]),
+                ev["url"], ev["title"]
+            ))
 
     return products
 
@@ -553,7 +579,7 @@ def extract_hanjintravel(context, page, seen):
                         title = ev.locator(".product-event__title").first.inner_text().strip() if ev.locator(".product-event__title").count() > 0 else master_title
                         price_txt = ev.locator(".product-event__price-current").first.inner_text().strip() if ev.locator(".product-event__price-current").count() > 0 else ev_txt
                         pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
-                        if not pm or not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                        if not pm or not title or not is_france_product(title, ev_txt):
                             continue
                         pnum = int(pm.group(1).replace(",", ""))
                         if pnum < 1000000 or pnum > 30000000:
@@ -604,19 +630,7 @@ def extract_hanjintravel(context, page, seen):
                         if key in seen:
                             continue
                         seen.add(key)
-                        trip_type, airline, cities, hotel_grade = parse_metadata(title, ev_txt)
-                        products.append({
-                            "agency": "한진관광",
-                            "title": title,
-                            "price": f"{pnum:,}원~",
-                            "price_num": pnum,
-                            "depart_date": dep_date,
-                            "type": trip_type,
-                            "airline": airline,
-                            "hotel_grade": hotel_grade,
-                            "cities": cities,
-                            "url": full_link
-                        })
+                        products.append(build_product("한진관광", title, pnum, dep_date, full_link, ev_txt))
                     except Exception:
                         continue
 
@@ -681,10 +695,10 @@ def extract_ybtour(page, seen):
                         continue
 
                     title = a_loc.inner_text().strip()
-                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                    rtxt = row.inner_text().strip()
+                    if not title or not is_france_product(title, rtxt):
                         continue
 
-                    rtxt = row.inner_text().strip()
                     price_txt = row.locator("td.price").first.inner_text().strip() if row.locator("td.price").count() > 0 else rtxt
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
                     if not pm:
@@ -699,19 +713,7 @@ def extract_ybtour(page, seen):
                         continue
                     seen.add(key)
 
-                    trip_type, airline, cities, hotel_grade = parse_metadata(title, rtxt)
-                    products.append({
-                        "agency": "노랑풍선",
-                        "title": title,
-                        "price": f"{pnum:,}원~",
-                        "price_num": pnum,
-                        "depart_date": dep_date,
-                        "type": trip_type,
-                        "airline": airline,
-                        "hotel_grade": hotel_grade,
-                        "cities": cities,
-                        "url": full_link
-                    })
+                    products.append(build_product("노랑풍선", title, pnum, dep_date, full_link, rtxt))
                 except Exception:
                     continue
 
@@ -770,7 +772,6 @@ def collect_hyecho_from_json(obj, out_list):
             collect_hyecho_from_json(item, out_list)
 
 def extract_hyecho(page, api_jsons, seen):
-    """혜초여행 전용: calendarPop 요소 직접 클릭 -> #other_day_popup 수집 + JSON 보조"""
     products = []
     try:
         page.wait_for_selector("a[onclick*='calendarPop']", timeout=10000)
@@ -778,7 +779,6 @@ def extract_hyecho(page, api_jsons, seen):
         pass
 
     cards = page.locator("a[onclick*='calendarPop']").all()
-    print(f"[혜초여행 디버그] calendarPop 카드 수: {len(cards)}")
 
     for idx in range(len(cards)):
         try:
@@ -824,10 +824,10 @@ def extract_hyecho(page, api_jsons, seen):
                     dep_date = normalize_date(date_txt, full_link, li.inner_text()) or fallback_date
 
                     title = li.locator("p.date_name_para").first.inner_text().strip() if li.locator("p.date_name_para").count() > 0 else master_title
-                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                    ltxt = li.inner_text().strip()
+                    if not title or not is_france_product(title, f"{card_txt} {ltxt}"):
                         continue
 
-                    ltxt = li.inner_text().strip()
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', ltxt)
                     pnum = int(pm.group(1).replace(",", "")) if pm else master_price
                     if pnum < 500000 or pnum > 30000000:
@@ -838,19 +838,7 @@ def extract_hyecho(page, api_jsons, seen):
                         continue
                     seen.add(key)
 
-                    trip_type, airline, cities, hotel_grade = parse_metadata(title, f"{card_txt} {ltxt}")
-                    products.append({
-                        "agency": "혜초여행",
-                        "title": title,
-                        "price": f"{pnum:,}원~",
-                        "price_num": pnum,
-                        "depart_date": dep_date,
-                        "type": trip_type,
-                        "airline": airline,
-                        "hotel_grade": hotel_grade,
-                        "cities": cities,
-                        "url": full_link
-                    })
+                    products.append(build_product("혜초여행", title, pnum, dep_date, full_link, f"{card_txt} {ltxt}"))
                     sub_added += 1
                 except Exception:
                     continue
@@ -858,21 +846,9 @@ def extract_hyecho(page, api_jsons, seen):
             if sub_added == 0 and master_title and master_price >= 500000 and good_seq:
                 fallback_url = f"https://www.hyecho.com/goods/goods_view?goodSeq={good_seq}"
                 key = f"{fallback_url}|{fallback_date}|{master_price}"
-                if key not in seen and not any(ex in master_title for ex in EXCLUDE_KEYWORDS):
+                if key not in seen and is_france_product(master_title, card_txt):
                     seen.add(key)
-                    trip_type, airline, cities, hotel_grade = parse_metadata(master_title, card_txt)
-                    products.append({
-                        "agency": "혜초여행",
-                        "title": master_title,
-                        "price": f"{master_price:,}원~",
-                        "price_num": master_price,
-                        "depart_date": fallback_date,
-                        "type": trip_type,
-                        "airline": airline,
-                        "hotel_grade": hotel_grade,
-                        "cities": cities,
-                        "url": fallback_url
-                    })
+                    products.append(build_product("혜초여행", master_title, master_price, fallback_date, fallback_url, card_txt))
 
             close_btn = page.locator("#other_day_popup a.btn_popup_close").first
             if close_btn.count() > 0 and close_btn.is_visible():
@@ -890,22 +866,14 @@ def extract_hyecho(page, api_jsons, seen):
             collect_hyecho_from_json(data, ev_items)
         for ev in ev_items:
             key = f"{ev['url']}|{ev['depart_date']}|{ev['price_num']}"
-            if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+            if key in seen or not is_france_product(ev["title"]):
                 continue
             seen.add(key)
-            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
-            products.append({
-                "agency": "혜초여행",
-                "title": ev["title"],
-                "price": f"{ev['price_num']:,}원~",
-                "price_num": ev["price_num"],
-                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
-                "type": trip_type,
-                "airline": airline,
-                "hotel_grade": hotel_grade,
-                "cities": cities,
-                "url": ev["url"]
-            })
+            products.append(build_product(
+                "혜초여행", ev["title"], ev["price_num"],
+                normalize_date(ev["depart_date"], ev["url"]),
+                ev["url"], ev["title"]
+            ))
 
     return products
 
@@ -932,7 +900,7 @@ def extract_lottetour(context, page, base_domain, seen):
             if not title:
                 lines = [l.strip() for l in full_text.split('\n') if is_valid_title(l.strip())]
                 title = max(lines, key=len) if lines else ""
-            if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+            if not title or not is_france_product(title, full_text):
                 continue
             masters.append((full_link, title, price_num, full_text))
         except Exception:
@@ -958,6 +926,8 @@ def extract_lottetour(context, page, base_domain, seen):
                             continue
                         lines = [l.strip() for l in rtxt.split('\n') if is_valid_title(l.strip())]
                         sub_title = max(lines, key=len) if lines else m_title
+                        if not is_france_product(sub_title, rtxt):
+                            continue
 
                         sub_link = m_url
                         a_loc = row.locator("a[href]").first
@@ -971,19 +941,7 @@ def extract_lottetour(context, page, base_domain, seen):
                         if key in seen:
                             continue
                         seen.add(key)
-                        trip_type, airline, cities, hotel_grade = parse_metadata(sub_title, rtxt)
-                        products.append({
-                            "agency": "롯데관광",
-                            "title": sub_title,
-                            "price": f"{pnum:,}원~",
-                            "price_num": pnum,
-                            "depart_date": dep_date,
-                            "type": trip_type,
-                            "airline": airline,
-                            "hotel_grade": hotel_grade,
-                            "cities": cities,
-                            "url": sub_link
-                        })
+                        products.append(build_product("롯데관광", sub_title, pnum, dep_date, sub_link, rtxt))
                         sub_found += 1
                     except Exception:
                         continue
@@ -992,19 +950,10 @@ def extract_lottetour(context, page, base_domain, seen):
 
             if sub_found == 0 and m_title not in seen:
                 seen.add(m_title)
-                trip_type, airline, cities, hotel_grade = parse_metadata(m_title, m_text)
-                products.append({
-                    "agency": "롯데관광",
-                    "title": m_title,
-                    "price": f"{m_price:,}원~",
-                    "price_num": m_price,
-                    "depart_date": normalize_date("", m_url, m_text),
-                    "type": trip_type,
-                    "airline": airline,
-                    "hotel_grade": hotel_grade,
-                    "cities": cities,
-                    "url": m_url
-                })
+                products.append(build_product(
+                    "롯데관광", m_title, m_price,
+                    normalize_date("", m_url, m_text), m_url, m_text
+                ))
     finally:
         detail_page.close()
 
@@ -1087,26 +1036,13 @@ def extract_generic(page, name, base_domain, api_jsons, seen):
                 if not title:
                     title = max(lines, key=len)
 
-            if title in seen:
+            if title in seen or not is_france_product(title, text):
                 continue
             seen.add(title)
 
             full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
             dep_date = normalize_date("", full_link, text)
-            trip_type, airline, cities, hotel_grade = parse_metadata(title, text)
-
-            products.append({
-                "agency": name,
-                "title": title,
-                "price": f"{price_num:,}원~",
-                "price_num": price_num,
-                "depart_date": dep_date,
-                "type": trip_type,
-                "airline": airline,
-                "hotel_grade": hotel_grade,
-                "cities": cities,
-                "url": full_link
-            })
+            products.append(build_product(name, title, price_num, dep_date, full_link, text))
         except Exception:
             continue
     return products
@@ -1212,9 +1148,97 @@ def is_within_7_days(first_seen_iso, now_dt):
     except Exception:
         return False
 
+def update_daily_history(all_products, exchange_rate, today_str):
+    """매일 1건씩 트렌드 분석용 요약 스냅샷을 history.json에 누적"""
+    history_list = []
+    if os.path.exists("history.json"):
+        try:
+            with open("history.json", "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    history_list = loaded
+        except Exception:
+            history_list = []
+
+    prices = [p["price_num"] for p in all_products if p.get("price_num", 0) > 0]
+    avg_price = round(sum(prices) / len(prices)) if prices else 0
+    min_price = min(prices) if prices else 0
+
+    region_counts = {r: 0 for r in REGION_RULES.keys()}
+    new_region_counts = {r: 0 for r in REGION_RULES.keys()}
+    region_price_sum = {r: [] for r in REGION_RULES.keys()}
+    type_counts = {"프랑스 단독": 0, "프랑스 멀티": 0}
+    hotel_counts = {"5성급/특급": 0, "4성급": 0, "3성급": 0, "산장/알베르게": 0, "등급 미표기": 0}
+    airline_groups = {"국적기": 0, "외항사": 0, "미표기": 0}
+    style_counts = {"자유 포함(세미팩)": 0, "풀패키지": 0}
+    today_new_count = 0
+
+    for p in all_products:
+        is_today = (p.get("first_seen") or "")[:10] == today_str
+        if is_today:
+            today_new_count += 1
+
+        regs = p.get("regions") or classify_regions(p.get("title", ""), "", p.get("cities"))
+        for r in regs:
+            if r in region_counts:
+                region_counts[r] += 1
+                if p.get("price_num", 0) > 0:
+                    region_price_sum[r].append(p["price_num"])
+                if is_today:
+                    new_region_counts[r] += 1
+
+        t = p.get("type", "프랑스 단독")
+        type_counts[t] = type_counts.get(t, 0) + 1
+
+        h = p.get("hotel_grade", "등급 미표기")
+        hotel_counts[h] = hotel_counts.get(h, 0) + 1
+
+        a = p.get("airline", "항공사 미표기")
+        if a in DOMESTIC_AIRLINES:
+            airline_groups["국적기"] += 1
+        elif a == "항공사 미표기":
+            airline_groups["미표기"] += 1
+        else:
+            airline_groups["외항사"] += 1
+
+        st = p.get("travel_style") or parse_travel_style(p.get("title", ""))
+        style_counts[st] = style_counts.get(st, 0) + 1
+
+    avg_price_by_region = {
+        r: (round(sum(vals) / len(vals)) if vals else 0)
+        for r, vals in region_price_sum.items()
+    }
+
+    snapshot = {
+        "date": today_str,
+        "total_count": len(all_products),
+        "new_count": today_new_count,
+        "eur_rate": exchange_rate.get("current") if exchange_rate else None,
+        "avg_price": avg_price,
+        "min_price": min_price,
+        "region_counts": region_counts,
+        "new_region_counts": new_region_counts,
+        "avg_price_by_region": avg_price_by_region,
+        "type_counts": type_counts,
+        "hotel_counts": hotel_counts,
+        "airline_groups": airline_groups,
+        "style_counts": style_counts
+    }
+
+    # 같은 날짜 기록이 이미 있으면 최신 값으로 덮어쓰기
+    history_list = [h for h in history_list if h.get("date") != today_str]
+    history_list.append(snapshot)
+    history_list.sort(key=lambda x: x.get("date", ""))
+    history_list = history_list[-400:]
+
+    with open("history.json", "w", encoding="utf-8") as f:
+        json.dump(history_list, f, ensure_ascii=False, indent=2)
+    print(f"[히스토리 저장] {today_str} 스냅샷 반영 (총 {len(history_list)}일 누적)")
+
 if __name__ == "__main__":
     kst = timezone(timedelta(hours=9))
     now_dt = datetime.now(kst)
+    today_str = now_dt.strftime("%Y-%m-%d")
     now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S (KST)")
     now_iso = now_dt.isoformat()
     expired_iso = (now_dt - timedelta(days=8)).isoformat()
@@ -1258,13 +1282,19 @@ if __name__ == "__main__":
                     item["is_new"] = is_within_7_days(fs, now_dt)
                     all_products.append(item)
             elif name in old_by_agency:
-                print(f"[{name}] 0건 수집되어 기존 데이터 {len(old_by_agency[name])}건 유지")
+                print(f"[{name}] 0건 수집되어 기존 데이터 유지 (프랑스 검증 적용)")
                 for old_item in old_by_agency[name]:
+                    if not is_france_product(old_item.get("title", "")):
+                        continue
                     fs = old_item.get("first_seen") or expired_iso
                     old_item["first_seen"] = fs
                     old_item["is_new"] = is_within_7_days(fs, now_dt)
                     if not old_item.get("hotel_grade"):
                         old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
+                    if not old_item.get("regions"):
+                        old_item["regions"] = classify_regions(old_item.get("title", ""), "", old_item.get("cities"))
+                    if not old_item.get("travel_style"):
+                        old_item["travel_style"] = parse_travel_style(old_item.get("title", ""))
                     all_products.append(old_item)
         browser.close()
 
@@ -1277,4 +1307,6 @@ if __name__ == "__main__":
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
+
+    update_daily_history(all_products, exchange_rate, today_str)
     print(f"전체 수집 완료: 총 {len(all_products)}건")
