@@ -321,8 +321,41 @@ def extract_modetour(page, api_jsons, seen):
 
     return products
 
-def extract_kyowontour(page, seen):
-    """교원투어 전용: '출발일 선택' 클릭 후 button.btn-view-schedule-detail의 data-tour-code 추출"""
+def collect_kyowon_from_json(obj, out_list):
+    if isinstance(obj, dict):
+        tcode = str(obj.get("tourCode") or obj.get("tourCd") or "").strip()
+        if tcode and re.match(r'^[A-Z]{2,4}[0-9]{6,}', tcode):
+            title = str(
+                obj.get("tourName") or obj.get("goodsName") or obj.get("title")
+                or obj.get("masterName") or obj.get("productName") or ""
+            ).strip()
+            price_raw = (
+                obj.get("adultPrice") or obj.get("salePrice") or obj.get("minPrice")
+                or obj.get("price") or 0
+            )
+            try:
+                price_num = int(re.sub(r'[^0-9]', '', str(price_raw)))
+            except Exception:
+                price_num = 0
+            dep_raw = str(obj.get("departDate") or obj.get("departDateYmd") or obj.get("startDate") or "")
+            dep_digits = re.sub(r'[^0-9]', '', dep_raw)
+            depart_date = f"{dep_digits[:4]}-{dep_digits[4:6]}-{dep_digits[6:8]}" if len(dep_digits) >= 8 else ""
+            if title and 1000000 <= price_num <= 30000000:
+                out_list.append({
+                    "tcode": tcode,
+                    "title": title,
+                    "price_num": price_num,
+                    "depart_date": depart_date,
+                    "url": f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
+                })
+        for v in obj.values():
+            collect_kyowon_from_json(v, out_list)
+    elif isinstance(obj, list):
+        for item in obj:
+            collect_kyowon_from_json(item, out_list)
+
+def extract_kyowontour(page, api_jsons, seen):
+    """교원투어 전용: '출발일 선택' 클릭 후 div.dtl-list 및 button.btn-view-schedule-detail에서 data-tour-code 추출 + JSON 보조"""
     products = []
     cards = page.locator("div.list-item[data-master-id]").all()
 
@@ -330,7 +363,7 @@ def extract_kyowontour(page, seen):
         try:
             master_id = (card.get_attribute("data-master-id") or "").strip()
             master_title = card.locator(".tit").first.inner_text().strip() if card.locator(".tit").count() > 0 else ""
-            toggle_btn = card.locator("button:has-text('출발일 선택'), .dtl-view button, .dtl-view a, .dtl-view").first
+            toggle_btn = card.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택'), .dtl-view button, .dtl-view").first
             if toggle_btn.count() > 0:
                 toggle_btn.scroll_into_view_if_needed()
                 toggle_btn.click(force=True)
@@ -343,17 +376,16 @@ def extract_kyowontour(page, seen):
             for dbtn in detail_btns:
                 try:
                     tcode = (dbtn.get_attribute("data-tour-code") or "").strip()
-                    if not tcode:
-                        parent_li = dbtn.locator("xpath=ancestor::li[1]")
-                        if parent_li.count() > 0:
-                            tcode = (parent_li.get_attribute("data-tour-code") or "").strip()
+                    row_box = dbtn.locator("xpath=ancestor::div[contains(@class,'dtl-list')][1]")
+                    if not tcode and row_box.count() > 0:
+                        tcode = (row_box.get_attribute("data-tour") or row_box.get_attribute("data-tour-code") or "").strip()
                     if not tcode or tcode in seen:
                         continue
 
-                    row_box = dbtn.locator("xpath=ancestor::li[1]")
                     rtxt = row_box.inner_text().strip() if row_box.count() > 0 else card.inner_text()
-
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', rtxt)
+                    if not pm:
+                        pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', card.inner_text())
                     if not pm:
                         continue
                     pnum = int(pm.group(1).replace(",", ""))
@@ -394,15 +426,42 @@ def extract_kyowontour(page, seen):
         except Exception:
             continue
 
+    if not products:
+        ev_items = []
+        for data in api_jsons:
+            collect_kyowon_from_json(data, ev_items)
+        for ev in ev_items:
+            if ev["tcode"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                continue
+            seen.add(ev["tcode"])
+            trip_type, airline, cities = parse_metadata(ev["title"], ev["title"])
+            products.append({
+                "agency": "교원투어",
+                "title": ev["title"],
+                "price": f"{ev['price_num']:,}원~",
+                "price_num": ev["price_num"],
+                "depart_date": ev["depart_date"],
+                "type": trip_type,
+                "airline": airline,
+                "cities": cities,
+                "url": ev["url"]
+            })
+
     return products
 
 def extract_hanjintravel(context, page, seen):
-    """한진관광 전용: SPA 라우팅/새 탭 전환을 모두 감지해 실제 상세 URL 확보"""
+    """한진관광 전용: detail_page를 한 번만 열어 스크롤 후 '일정 자세히보기' 클릭 이동 URL 확보"""
     products = []
     items = page.locator("div.product-list > div.product-item").all()
     detail_page = context.new_page()
 
     try:
+        detail_page.goto(page.url, wait_until="domcontentloaded", timeout=30000)
+        detail_page.wait_for_timeout(3500)
+        for _ in range(5):
+            detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            detail_page.wait_for_timeout(1000)
+
         for c_idx, card in enumerate(items):
             try:
                 master_title = card.locator(".product-box__title").first.inner_text().strip() if card.locator(".product-box__title").count() > 0 else ""
@@ -433,30 +492,41 @@ def extract_hanjintravel(context, page, seen):
 
                         full_link = page.url
                         try:
-                            detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
-                            detail_page.wait_for_timeout(2500)
-                            c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
-                            t_loc = c_loc.locator("button.btn-more, button:has-text('상품 상세 보기')").first
-                            if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
-                                t_loc.click(force=True)
-                                detail_page.wait_for_timeout(1500)
+                            if "searchList" not in detail_page.url:
+                                detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
+                                detail_page.wait_for_timeout(2500)
+                                for _ in range(3):
+                                    detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                    detail_page.wait_for_timeout(800)
 
-                            b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
-                            if b_loc.count() > 0:
-                                before_pages = len(context.pages)
-                                before_url = detail_page.url
-                                b_loc.click(force=True)
-                                for _ in range(10):
-                                    detail_page.wait_for_timeout(400)
-                                    if len(context.pages) > before_pages:
-                                        new_tab = context.pages[-1]
-                                        new_tab.wait_for_load_state("domcontentloaded", timeout=5000)
-                                        full_link = new_tab.url
-                                        new_tab.close()
-                                        break
-                                    if detail_page.url != before_url:
-                                        full_link = detail_page.url
-                                        break
+                            c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
+                            if c_loc.count() > 0:
+                                c_loc.scroll_into_view_if_needed()
+                                t_loc = c_loc.locator("button.btn-more, button:has-text('상품 상세 보기')").first
+                                if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
+                                    t_loc.scroll_into_view_if_needed()
+                                    t_loc.click(force=True)
+                                    detail_page.wait_for_timeout(1500)
+
+                                b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
+                                if b_loc.count() > 0:
+                                    b_loc.scroll_into_view_if_needed()
+                                    before_pages = len(context.pages)
+                                    before_url = detail_page.url
+                                    b_loc.click(force=True)
+                                    for _ in range(15):
+                                        detail_page.wait_for_timeout(400)
+                                        if len(context.pages) > before_pages:
+                                            new_tab = context.pages[-1]
+                                            new_tab.wait_for_load_state("domcontentloaded", timeout=6000)
+                                            full_link = new_tab.url
+                                            new_tab.close()
+                                            break
+                                        if detail_page.url != before_url:
+                                            full_link = detail_page.url
+                                            detail_page.go_back(wait_until="domcontentloaded", timeout=15000)
+                                            detail_page.wait_for_timeout(1500)
+                                            break
                         except Exception:
                             pass
 
@@ -861,7 +931,7 @@ def scrape_agency(context, agency):
             if name == "모두투어":
                 products = extract_modetour(page, api_jsons, seen)
             elif name == "교원투어":
-                products = extract_kyowontour(page, seen)
+                products = extract_kyowontour(page, api_jsons, seen)
             elif name == "한진관광":
                 products = extract_hanjintravel(context, page, seen)
             elif name == "노랑풍선":
@@ -878,12 +948,22 @@ def scrape_agency(context, agency):
 
     return products
 
+def is_within_7_days(first_seen_iso, now_dt):
+    try:
+        dt = datetime.fromisoformat(first_seen_iso)
+        return (now_dt - dt) < timedelta(days=7)
+    except Exception:
+        return False
+
 if __name__ == "__main__":
     kst = timezone(timedelta(hours=9))
-    now_str = datetime.now(kst).strftime("%Y-%m-%d %H:%M:%S (KST)")
+    now_dt = datetime.now(kst)
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S (KST)")
+    now_iso = now_dt.isoformat()
+    expired_iso = (now_dt - timedelta(days=8)).isoformat()
 
     old_by_agency = {}
-    old_keys = set()
+    old_items_map = {}
     if os.path.exists("data.json"):
         try:
             with open("data.json", "r", encoding="utf-8") as f:
@@ -891,7 +971,8 @@ if __name__ == "__main__":
                 for p in old_data.get("products", []):
                     ag = p.get("agency")
                     old_by_agency.setdefault(ag, []).append(p)
-                    old_keys.add(f"{ag}|{p.get('title')}|{p.get('depart_date', '')}")
+                    key = f"{ag}|{p.get('title')}|{p.get('depart_date', '')}"
+                    old_items_map[key] = p
         except Exception:
             pass
 
@@ -911,12 +992,24 @@ if __name__ == "__main__":
             if len(items) > 0:
                 for item in items:
                     key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
-                    item["is_new"] = (len(old_keys) > 0 and key not in old_keys)
+                    if key in old_items_map:
+                        prev = old_items_map[key]
+                        if prev.get("first_seen"):
+                            fs = prev["first_seen"]
+                        else:
+                            fs = now_iso if prev.get("is_new") else expired_iso
+                    else:
+                        fs = now_iso if len(old_items_map) > 0 else expired_iso
+
+                    item["first_seen"] = fs
+                    item["is_new"] = is_within_7_days(fs, now_dt)
                     all_products.append(item)
             elif name in old_by_agency:
                 print(f"[{name}] 0건 수집되어 기존 데이터 {len(old_by_agency[name])}건 유지")
                 for old_item in old_by_agency[name]:
-                    old_item["is_new"] = False
+                    fs = old_item.get("first_seen") or expired_iso
+                    old_item["first_seen"] = fs
+                    old_item["is_new"] = is_within_7_days(fs, now_dt)
                     all_products.append(old_item)
         browser.close()
 
