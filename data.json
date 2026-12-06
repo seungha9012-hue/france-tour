@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 14:06:23 (KST)",
-  "count": 182,
+  "updated_at": "2026-12-06 14:26:59 (KST)",
+  "count": 248,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -1518,6 +1518,24 @@
     },
     {
       "agency": "하나투어",
+      "title": "인천,프라하,파리,인천",
+      "price": "4,452,800원~",
+      "price_num": 4452800,
+      "depart_date": "2026-12-14",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리",
+        "니스",
+        "로마"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEW147261214KEC",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
       "price": "18,400,000원~",
       "price_num": 18400000,
@@ -1534,24 +1552,6 @@
         "모나코"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "인천,프라하,파리,인천",
-      "price": "4,452,800원~",
-      "price_num": 4452800,
-      "depart_date": "2026-12-14",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "파리",
-        "니스",
-        "로마"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEW147261214KEC",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1667,19 +1667,21 @@
     },
     {
       "agency": "하나투어",
-      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
-      "price": "3,490,000원~",
-      "price_num": 3490000,
-      "depart_date": "2027-04-13",
+      "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
+      "price": "8,899,000원~",
+      "price_num": 8899000,
+      "depart_date": "2026-12-14",
       "type": "프랑스 멀티",
-      "airline": "아시아나",
+      "airline": "대한항공",
       "hotel_grade": "등급 미표기",
       "cities": [
-        "마르세유",
-        "로마",
-        "바르셀로나"
+        "파리",
+        "취리히",
+        "인터라켄",
+        "루체른",
+        "로마"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU122261214KEP",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1704,39 +1706,19 @@
     },
     {
       "agency": "하나투어",
-      "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
-      "price": "8,899,000원~",
-      "price_num": 8899000,
-      "depart_date": "2026-12-14",
+      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
+      "price": "3,490,000원~",
+      "price_num": 3490000,
+      "depart_date": "2027-04-13",
       "type": "프랑스 멀티",
-      "airline": "대한항공",
+      "airline": "아시아나",
       "hotel_grade": "등급 미표기",
       "cities": [
-        "파리",
-        "취리히",
-        "인터라켄",
-        "루체른",
-        "로마"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU122261214KEP",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[화제의 크루즈][비지니스탑승] 바르셀로나와 서부 지중해 3개국 10일 #신규취항 ＃로얄 캐리비안 레전드호 ＃발코니 선실 ＃스페인·프랑스·이탈리아 ＃바르셀로나 관광",
-      "price": "15,972,800원~",
-      "price_num": 15972800,
-      "depart_date": "2027-05-15",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "니스",
         "마르세유",
+        "로마",
         "바르셀로나"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1757,6 +1739,24 @@
         "제네바"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EZZ120270708KE2",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[화제의 크루즈][비지니스탑승] 바르셀로나와 서부 지중해 3개국 10일 #신규취항 ＃로얄 캐리비안 레전드호 ＃발코니 선실 ＃스페인·프랑스·이탈리아 ＃바르셀로나 관광",
+      "price": "15,972,800원~",
+      "price_num": 15972800,
+      "depart_date": "2027-05-15",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "마르세유",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1798,6 +1798,25 @@
     },
     {
       "agency": "하나투어",
+      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
+      "price": "3,799,000원~",
+      "price_num": 3799000,
+      "depart_date": "2026-12-22",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "스트라스부르",
+        "콜마르",
+        "취리히",
+        "프랑크푸르트"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 스위스완전일주 9일 #4명이상단독 #프랑크푸르트왕복 #시내호텔6박(인터라켄2연박) #알프스2대전망대(융프라우요흐&고르너그라트) #시옹성내부관광",
       "price": "8,399,000원~",
       "price_num": 8399000,
@@ -1814,25 +1833,6 @@
         "체르마트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU142261213KEF",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
-      "price": "3,799,000원~",
-      "price_num": 3799000,
-      "depart_date": "2026-12-22",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "스트라스부르",
-        "콜마르",
-        "취리히",
-        "프랑크푸르트"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1856,6 +1856,23 @@
     },
     {
       "agency": "하나투어",
+      "title": "[크루즈 세이버] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC SEAVIEW ＃내측 선실 #가우디 투어 #몬세라트 #몰타 #팔레르모",
+      "price": "5,672,800원~",
+      "price_num": 5672800,
+      "depart_date": "2027-05-15",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "마르세유",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "밀라노와 서부지중해 3개국 크루즈 11일 #코스타 토스카나호 #아시아나항공 탑승 #밀라노/제노바/코모 관광 포함",
       "price": "4,590,000원~",
       "price_num": 4590000,
@@ -1869,23 +1886,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[크루즈 세이버] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC SEAVIEW ＃내측 선실 #가우디 투어 #몬세라트 #몰타 #팔레르모",
-      "price": "5,672,800원~",
-      "price_num": 5672800,
-      "depart_date": "2027-05-15",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "마르세유",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1908,6 +1908,24 @@
     },
     {
       "agency": "하나투어",
+      "title": "[신규런칭] [NEW SHIP] 로마와 서부 지중해 크루즈 11일 #MSC 월드아시아호 #내측선실 ＃선내팁포함",
+      "price": "6,872,800원~",
+      "price_num": 6872800,
+      "depart_date": "2027-01-09",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "마르세유",
+        "로마",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270109KEI",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
       "price": "27,900,000원~",
       "price_num": 27900000,
@@ -1923,24 +1941,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[신규런칭] [NEW SHIP] 로마와 서부 지중해 크루즈 11일 #MSC 월드아시아호 #내측선실 ＃선내팁포함",
-      "price": "6,872,800원~",
-      "price_num": 6872800,
-      "depart_date": "2027-01-09",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "마르세유",
-        "로마",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270109KEI",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -2178,56 +2178,165 @@
     },
     {
       "agency": "롯데관광",
-      "title": "[유럽/아프리카/중동/인도]\n[품격][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』 남프랑스 일주 8일",
-      "price": "11,290,000원~",
-      "price_num": 11290000,
-      "depart_date": "",
+      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "12,990,000원~",
+      "price_num": 12990000,
+      "depart_date": "2027-04-14",
       "type": "프랑스 멀티",
       "airline": "루프트한자",
       "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
-        "프로방스",
-        "마르세유",
-        "모나코",
-        "칸"
+        "프로방스"
       ],
-      "url": "https://lottetour.com/evtList/826/854/1493/5399?godId=58653",
-      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270414LH000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
       "is_new": true
     },
     {
       "agency": "롯데관광",
-      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
-      "price": "12,990,000원~",
-      "price_num": 12990000,
-      "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "항공사 미표기",
+      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "13,390,000원~",
+      "price_num": 13390000,
+      "depart_date": "2027-04-21",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
       "hotel_grade": "등급 미표기",
       "cities": [
-        "파리",
         "니스",
-        "몽생미셸"
+        "프로방스"
       ],
-      "url": "https://lottetour.com/evtList/826/854/1493/5339?godId=62978",
-      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270421LH000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
       "is_new": true
     },
     {
       "agency": "롯데관광",
-      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』 남프랑스+돌로미티 10일",
+      "title": "★출발확정★ [2027년/황금연휴][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "13,990,000원~",
+      "price_num": 13990000,
+      "depart_date": "2027-04-28",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270428LH000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★마감임박★[잔여③석][2027년/황금연휴][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
       "price": "13,890,000원~",
       "price_num": 13890000,
-      "depart_date": "",
+      "depart_date": "2027-04-27",
       "type": "프랑스 단독",
       "airline": "에미레이트",
       "hotel_grade": "등급 미표기",
       "cities": [
         "니스"
       ],
-      "url": "https://lottetour.com/evtList/826/854/1000/2792?godId=64994",
-      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5339?evtCd=E01A270427EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "depart_date": "2027-06-21",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270621EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★판매마감★[분당점/단독행사][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,290,000원~",
+      "price_num": 14290000,
+      "depart_date": "2027-06-23",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270623EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,090,000원~",
+      "price_num": 14090000,
+      "depart_date": "2027-06-25",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270625EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,090,000원~",
+      "price_num": 14090000,
+      "depart_date": "2027-06-26",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270626EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "depart_date": "2027-06-28",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270628EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "depart_date": "2027-06-30",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270630EK000",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
       "is_new": true
     },
     {
@@ -2335,248 +2444,248 @@
       "title": "패키지 > 서울/인천출발 > 유럽",
       "price": "3,490,000원~",
       "price_num": 3490000,
-      "depart_date": "",
+      "depart_date": "2026-12-15",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP316-261215FL&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/09 토요일 [유럽의 정석] 서유럽 4개국 10일 / 스위스 융프라우 + 파리 베르사유궁전",
       "price": "4,262,000원~",
       "price_num": 4262000,
-      "depart_date": "",
+      "depart_date": "2026-12-12",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP316-261212OZ&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/21 월요일 [서유럽 베스트셀러] 서유럽 3국 10일 #스트라스부르 #루체른#융프라우#프스이",
       "price": "4,262,000원~",
       "price_num": 4262000,
-      "depart_date": "",
+      "depart_date": "2026-12-07",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "루체른"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3441-261207OZ2&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/29 화요일 [예쁜것만 골라 담은] 스페인/포르투갈/남프랑스+모나코 4국 12일 #대도시 자유시간",
       "price": "3,090,000원~",
       "price_num": 3090000,
-      "depart_date": "",
+      "depart_date": "2026-12-08",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "모나코"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP5578-261208EK&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/18 월요일 [노옵션/노쇼핑] 베네룩스+독일(쾰른/몬샤우/트리어) 7일 #스트라스부르 #암스테르담 자유시간",
       "price": "3,530,000원~",
       "price_num": 3530000,
-      "depart_date": "",
+      "depart_date": "2026-12-07",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "암스테르담"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3950-261207&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/13 일요일 [깊이있는 여행] 영국 X 프랑스 2개국 9일 #몽생미셸 #코츠월드 #고흐마을 #옥스퍼드",
       "price": "3,849,000원~",
       "price_num": 3849000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3097-261210EK&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "03/10 수요일 [프랑스완전일주] 북부 노르망디에서 남부 코트다쥐르까지 11일 ＃몽생미셸＃고르드 ＃무스티에생트마리",
       "price": "5,362,000원~",
       "price_num": 5362000,
-      "depart_date": "",
+      "depart_date": "2026-12-16",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3116-261216CM11&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/13 수요일 ●파리 왕복직항! 노옵션/노쇼핑●남프랑스일주 10일 #엑상프로방스, 와이너리투어, 카르카손",
       "price": "3,890,000원~",
       "price_num": 3890000,
-      "depart_date": "",
+      "depart_date": "2026-12-15",
       "type": "프랑스 단독",
       "airline": "직항",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "프로방스",
         "엑상프로방스"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3823-261215AF2&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/27 일요일 [Romantic Paris] 파리와 노르망디 일주 7일 #베르사유 궁전 #에트르타 #샤르트르",
       "price": "3,030,000원~",
       "price_num": 3030000,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3822-261213OZ&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/15 금요일 [유럽이 처음이라면] 서유럽 3국 9일 #융프라우#베르사유#밀라노#프스이",
       "price": "4,392,000원~",
       "price_num": 4392000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "베르사유",
         "밀라노"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3411-261211&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/24 목요일 [노쇼핑/노옵션] 예술과 함께 남프랑스 일주 8일＃아트투어(샤갈/피카소미술관)",
       "price": "2,990,000원~",
       "price_num": 2990000,
-      "depart_date": "",
+      "depart_date": "2026-12-08",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3480-261208KLKL&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/24 목요일 [노팁/노옵션/노쇼핑] 예술과 함께 남프랑스 일주 8일＃아트투어(샤갈/피카소미술관)＃무스띠에생뜨마리",
       "price": "3,290,000원~",
       "price_num": 3290000,
-      "depart_date": "",
+      "depart_date": "2026-12-08",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3827-261208KLKL&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/13 수요일 [부담없이 떠나는] 서유럽 3국 9일 #파리, 베니스 자유시간 #융프라우 #프스이",
       "price": "3,485,000원~",
       "price_num": 3485000,
-      "depart_date": "",
+      "depart_date": "2026-12-16",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP340-261216TW&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "12/25 금요일 [포시타노까지 보는] 서유럽 3국 10일 #융프라우 #로마자유시간 #아말피 #프스이",
       "price": "3,590,000원~",
       "price_num": 3590000,
-      "depart_date": "",
+      "depart_date": "2026-12-09",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "로마"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3401-261209EK&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
       "title": "01/19 화요일 [패키지 속 자유] 베네룩스3국 + 프랑스까지 4개국 10일 #몽생미셸 #미술관투어",
       "price": "4,830,000원~",
       "price_num": 4830000,
-      "depart_date": "",
+      "depart_date": "2026-12-08",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3778-261208&PriceSeq=0",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     },
     {
       "agency": "교원투어",
@@ -3405,6 +3514,951 @@
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261230OZ00",
       "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-04-05",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30002436",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-04-13",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30002722",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-04-19",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30001676",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-05-06",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30002438",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-05-10",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30003030",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-05-17",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30003031",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 핵심 16일",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-09-08",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3325&eventSeq=30004294",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 완주 800KM 42일",
+      "price": "6,200,000원~",
+      "price_num": 6200000,
+      "depart_date": "2027-04-14",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3350&eventSeq=30002413",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 완주 800KM 42일",
+      "price": "6,200,000원~",
+      "price_num": 6200000,
+      "depart_date": "2027-04-29",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3350&eventSeq=30002414",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 완주 800KM 42일",
+      "price": "6,200,000원~",
+      "price_num": 6200000,
+      "depart_date": "2027-05-06",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3350&eventSeq=30002415",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 완주 800KM 42일",
+      "price": "6,200,000원~",
+      "price_num": 6200000,
+      "depart_date": "2027-09-08",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3350&eventSeq=30003774",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 전용밴 완주 800KM 43일",
+      "price": "9,600,000원~",
+      "price_num": 9600000,
+      "depart_date": "2027-04-07",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3361&eventSeq=30002419",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 프랑스길 전용밴 완주 800KM 43일",
+      "price": "9,600,000원~",
+      "price_num": 9600000,
+      "depart_date": "2027-04-21",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3361&eventSeq=30002418",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 윤익희 동행 프랑스길+피니스떼레/무씨아 완주 925KM 44일",
+      "price": "7,600,000원~",
+      "price_num": 7600000,
+      "depart_date": "2027-04-01",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "니스",
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3356&eventSeq=30001636",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 한필석 동행 프랑스길 핵심 17일",
+      "price": "7,400,000원~",
+      "price_num": 7400000,
+      "depart_date": "2027-04-21",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3347&eventSeq=30002192",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 한필석 동행 프랑스길 핵심 17일",
+      "price": "7,400,000원~",
+      "price_num": 7400000,
+      "depart_date": "2027-09-29",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3347&eventSeq=30004452",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[겨울기획] 북서프랑스 9일(OZ)",
+      "price": "8,200,000원~",
+      "price_num": 8200000,
+      "depart_date": "2027-01-25",
+      "type": "프랑스 단독",
+      "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=1993&eventSeq=30002672",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[겨울기획] 북서프랑스 9일(OZ)",
+      "price": "7,200,000원~",
+      "price_num": 7200000,
+      "depart_date": "2027-02-22",
+      "type": "프랑스 단독",
+      "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=1993&eventSeq=30003864",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 윤익희 동행 겨울특선 프랑스길 핵심 14일",
+      "price": "6,500,000원~",
+      "price_num": 6500000,
+      "depart_date": "2027-01-28",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3323&eventSeq=30001630",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 포르투갈길 포르투 출발 220KM 17일",
+      "price": "7,400,000원~",
+      "price_num": 7400000,
+      "depart_date": "2027-04-28",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3360&eventSeq=30002416",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[산티아고순례길] 포르투갈길 포르투 출발 220KM 17일",
+      "price": "7,400,000원~",
+      "price_num": 7400000,
+      "depart_date": "2027-05-11",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "산티아고"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3360&eventSeq=30002417",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-06-19",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30003691",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-06-26",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004333",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-06-29",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004334",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-07-03",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004335",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-07-06",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004336",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,300,000원~",
+      "price_num": 8300000,
+      "depart_date": "2027-07-10",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004337",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,300,000원~",
+      "price_num": 8300000,
+      "depart_date": "2027-07-13",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004338",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,300,000원~",
+      "price_num": 8300000,
+      "depart_date": "2027-07-17",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004339",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,400,000원~",
+      "price_num": 8400000,
+      "depart_date": "2027-07-24",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004341",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,400,000원~",
+      "price_num": 8400000,
+      "depart_date": "2027-07-27",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004342",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,400,000원~",
+      "price_num": 8400000,
+      "depart_date": "2027-07-31",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004343",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,300,000원~",
+      "price_num": 8300000,
+      "depart_date": "2027-08-03",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004344",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,300,000원~",
+      "price_num": 8300000,
+      "depart_date": "2027-08-07",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004345",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-08-14",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004347",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 뚜르 드 몽블랑(TMB)트레킹 12일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-09-04",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "아를"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3029&eventSeq=30004348",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-07-01",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30003374",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-07-08",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004130",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,200,000원~",
+      "price_num": 8200000,
+      "depart_date": "2027-07-15",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004131",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,200,000원~",
+      "price_num": 8200000,
+      "depart_date": "2027-07-22",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004132",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,500,000원~",
+      "price_num": 8500000,
+      "depart_date": "2027-07-29",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004133",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-08-05",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004134",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "8,100,000원~",
+      "price_num": 8100000,
+      "depart_date": "2027-08-12",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004135",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] TMB 하이라이트 트레킹 9일",
+      "price": "7,800,000원~",
+      "price_num": 7800000,
+      "depart_date": "2027-08-18",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
+      "cities": [
+        "샤모니"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3101&eventSeq=30004136",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,700,000원~",
+      "price_num": 9700000,
+      "depart_date": "2027-06-17",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004507",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,900,000원~",
+      "price_num": 9900000,
+      "depart_date": "2027-06-24",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004518",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,900,000원~",
+      "price_num": 9900000,
+      "depart_date": "2027-07-01",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004519",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,900,000원~",
+      "price_num": 9900000,
+      "depart_date": "2027-07-08",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004520",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,900,000원~",
+      "price_num": 9900000,
+      "depart_date": "2027-07-15",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004521",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "10,200,000원~",
+      "price_num": 10200000,
+      "depart_date": "2027-07-22",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004524",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,900,000원~",
+      "price_num": 9900000,
+      "depart_date": "2027-08-05",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004522",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 3대 미봉 트레킹 9일",
+      "price": "9,600,000원~",
+      "price_num": 9600000,
+      "depart_date": "2027-08-26",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004523",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[추석기획] 3대 미봉 트레킹 9일",
+      "price": "10,300,000원~",
+      "price_num": 10300000,
+      "depart_date": "2027-09-14",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3028&eventSeq=30004525",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[기획] 유럽 알프스 대장정 트레킹 18일",
+      "price": "19,500,000원~",
+      "price_num": 19500000,
+      "depart_date": "2027-07-02",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3059&eventSeq=30004535",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[기획] 유럽 알프스 대장정 트레킹 18일",
+      "price": "19,500,000원~",
+      "price_num": 19500000,
+      "depart_date": "2027-07-09",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3059&eventSeq=30004537",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[기획] 유럽 알프스 대장정 트레킹 18일",
+      "price": "19,300,000원~",
+      "price_num": 19300000,
+      "depart_date": "2027-07-30",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3059&eventSeq=30004539",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[기획] 유럽 알프스 대장정 트레킹 18일",
+      "price": "18,900,000원~",
+      "price_num": 18900000,
+      "depart_date": "2027-08-06",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3059&eventSeq=30004540",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 오뜨루트 트레킹 11일",
+      "price": "8,700,000원~",
+      "price_num": 8700000,
+      "depart_date": "2027-07-13",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3083&eventSeq=30003370",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "혜초여행",
+      "title": "[알프스] 오뜨루트 트레킹 11일",
+      "price": "8,900,000원~",
+      "price_num": 8900000,
+      "depart_date": "2027-08-10",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "파리/프랑스 주요도시"
+      ],
+      "url": "https://www.hyecho.com/goods/goods_view?goodSeq=3083&eventSeq=30004004",
+      "first_seen": "2026-12-06T14:26:59.000732+09:00",
+      "is_new": true
     }
   ]
 }
