@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 14:26:59 (KST)",
+  "updated_at": "2026-12-06 14:54:50 (KST)",
   "count": 248,
   "exchange_rate": {
     "current": 1425.57,
@@ -1498,6 +1498,27 @@
     },
     {
       "agency": "하나투어",
+      "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
+      "price": "18,400,000원~",
+      "price_num": 18400000,
+      "depart_date": "2027-04-16",
+      "type": "프랑스 멀티",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "프로방스",
+        "아비뇽",
+        "리옹",
+        "마르세유",
+        "모나코"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 예술과 낭만의 나라 프랑스북부일주 9일 #4명이상단독 #프라이빗여행 #지베르니 #루앙대성당 #몽생미쉘수도원 #옹플뢰르 #에트르타",
       "price": "8,290,000원~",
       "price_num": 8290000,
@@ -1531,27 +1552,6 @@
         "로마"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEW147261214KEC",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
-      "price": "18,400,000원~",
-      "price_num": 18400000,
-      "depart_date": "2027-04-16",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "니스",
-        "프로방스",
-        "아비뇽",
-        "리옹",
-        "마르세유",
-        "모나코"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1667,6 +1667,24 @@
     },
     {
       "agency": "하나투어",
+      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
+      "price": "3,490,000원~",
+      "price_num": 3490000,
+      "depart_date": "2027-04-13",
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "마르세유",
+        "로마",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
       "price": "8,899,000원~",
       "price_num": 8899000,
@@ -1706,19 +1724,19 @@
     },
     {
       "agency": "하나투어",
-      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
-      "price": "3,490,000원~",
-      "price_num": 3490000,
-      "depart_date": "2027-04-13",
+      "title": "[화제의 크루즈][비지니스탑승] 바르셀로나와 서부 지중해 3개국 10일 #신규취항 ＃로얄 캐리비안 레전드호 ＃발코니 선실 ＃스페인·프랑스·이탈리아 ＃바르셀로나 관광",
+      "price": "15,972,800원~",
+      "price_num": 15972800,
+      "depart_date": "2027-05-15",
       "type": "프랑스 멀티",
-      "airline": "아시아나",
+      "airline": "대한항공",
       "hotel_grade": "등급 미표기",
       "cities": [
+        "니스",
         "마르세유",
-        "로마",
         "바르셀로나"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1739,24 +1757,6 @@
         "제네바"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EZZ120270708KE2",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[화제의 크루즈][비지니스탑승] 바르셀로나와 서부 지중해 3개국 10일 #신규취항 ＃로얄 캐리비안 레전드호 ＃발코니 선실 ＃스페인·프랑스·이탈리아 ＃바르셀로나 관광",
-      "price": "15,972,800원~",
-      "price_num": 15972800,
-      "depart_date": "2027-05-15",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "니스",
-        "마르세유",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1891,6 +1891,26 @@
     },
     {
       "agency": "하나투어",
+      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
+      "price": "27,900,000원~",
+      "price_num": 27900000,
+      "depart_date": "2027-04-11",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "로마",
+        "베네치아",
+        "밀라노",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "스페인 산티아고 순례길 길라잡이 7일#개별완주도움#순례길첫3구간동행#현지설명회#개별자유일정",
       "price": "1,690,000원~",
       "price_num": 1690000,
@@ -1921,43 +1941,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270109KEI",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
-      "price": "27,900,000원~",
-      "price_num": 27900000,
-      "depart_date": "2027-04-11",
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "니스",
-        "로마",
-        "베네치아",
-        "밀라노",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
-      "price": "5,490,000원~",
-      "price_num": 5490000,
-      "depart_date": "2027-06-03",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "cities": [
-        "니스",
-        "베네치아"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
@@ -1995,6 +1978,23 @@
         "에즈"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
+      "price": "5,490,000원~",
+      "price_num": 5490000,
+      "depart_date": "2027-06-03",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "베네치아"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
