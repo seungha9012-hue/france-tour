@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 13:02:40 (KST)",
+  "updated_at": "2026-12-06 13:44:44 (KST)",
   "count": 189,
   "exchange_rate": {
     "current": 1425.57,
@@ -102,9 +102,10 @@
       "title": "남프랑스 9일#미모사로드[ 봄레미모사~망들리우라나풀르] #황금일정 #시내호텔1박 #프로방스부터 코트다쥐르까지 #소도시투어#역사문화 예술기행#맛10",
       "price": "4,899,000원~",
       "price_num": 4899000,
-      "depart_date": "",
+      "depart_date": "2027-01-01",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -114,16 +115,18 @@
         "에즈"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101KE4",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스&스위스 +런던 12일#전일정4성호텔 #시내호텔1박 #2대전망대(융프라우&리기산) #몽생미쉘 #베르사유 #파리1일자유 #리기LOK7전망대식사 #파리뷰프렌치3코스#세느강유람선",
       "price": "6,931,600원~",
       "price_num": 6931600,
-      "depart_date": "",
+      "depart_date": "2026-12-31",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "몽생미셸",
@@ -133,16 +136,18 @@
         "루체른"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP138261231KEL",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스 일주 10일 #시내호텔1박 #에펠탑2층전망대 #몽생미셸 #샤갈&오르세미술관 #세느강유람선 #보르도와이너리 #초고속열차T.G.V.탑승 #맛8",
       "price": "5,199,000원~",
       "price_num": 5199000,
-      "depart_date": "",
+      "depart_date": "2026-12-18",
       "type": "프랑스 단독",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -152,16 +157,18 @@
         "마르세유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144261218TWK",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] 서유럽 3국* 10일 #전 일정 4성 호텔 #시내호텔 1박 #스위스 2박 #융프라우 #3대특전(세느강유람선,베네치아 대운하투어,로마벤츠투어) #에펠탑프렌치3코스 #시에나",
       "price": "5,899,000원~",
       "price_num": 5899000,
-      "depart_date": "",
+      "depart_date": "2026-12-24",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -171,16 +178,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP131261224TWR",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[겨울여행페스타]프랑스 일주 10일 #파리와 남프랑스 #몽생미쉘 #시내호텔1박#노르망디에서~프로방스까지#보르도와이너리#샤갈미술관#초고속열차T.G.V.탑승#맛9",
       "price": "4,999,000원~",
       "price_num": 4999000,
-      "depart_date": "",
+      "depart_date": "2027-01-01",
       "type": "프랑스 단독",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -190,16 +199,18 @@
         "마르세유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101TW0",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "서유럽 3국 (독일,프랑스,스위스) 9일 #아기자기 소도시 #시내호텔 1박 #융프라우 요흐 #힐링 온천 체험 #루체른 #스트라스부르 #콜마르 #퓌센",
       "price": "5,399,000원~",
       "price_num": 5399000,
-      "depart_date": "",
+      "depart_date": "2026-12-28",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "콜마르",
@@ -209,16 +220,18 @@
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP130261228OZ1",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[크리스마스마켓] 영국/프랑스 2국 9일 #세계문화유산_몽생미셸 #고흐마을_오베르 #화가들의도시_옹플뢰르 #베르사유궁전 #옥스포드&코츠월즈 #박물관투어 #4성호텔_2박UP",
       "price": "3,999,000원~",
       "price_num": 3999000,
-      "depart_date": "",
+      "depart_date": "2026-12-24",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "몽생미셸",
@@ -227,16 +240,18 @@
         "런던"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP167261224KEN",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [홈쇼핑에디션][스마트초이스] 서유럽 3국 10일#노쇼핑#4성급 호텔 5박업그레이드#몽마르뜨 #융프라우등정 #베네치아 대운하투어 #이탈리아 남부투어(폼페이/소렌토) #파리뷰3코스요리#맛6",
       "price": "3,699,000원~",
       "price_num": 3699000,
-      "depart_date": "",
+      "depart_date": "2026-12-17",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -246,16 +261,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261217TWR",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[좌석확보] 서유럽 3국 (영국/프랑스/스위스) 9일 #시내호텔2박 #전 일정 4성 #알프스 2대 명산(융프라우 요흐+리기산 등정) #에펠탑/세느강 유람선 #런던 #파리&인터라켄 자유시간",
       "price": "6,449,000원~",
       "price_num": 6449000,
-      "depart_date": "",
+      "depart_date": "2027-04-03",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "취리히",
@@ -264,16 +281,18 @@
         "런던"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP132270403KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] 서유럽 4국 9일 #런던 #시내호텔1박 #전일정 4성 #융프라우 요흐 #3대특전(에펠탑/세느강 유람선 + 베네치아 대운하투어 + 벤츠투어)",
       "price": "6,349,000원~",
       "price_num": 6349000,
-      "depart_date": "",
+      "depart_date": "2026-12-28",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -283,16 +302,18 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP132261228KE7",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [스마트초이스]서유럽 4국* 10일#노쇼핑#4성 4박 업그레이드 # 융프라우요흐 # 베네치아 수상택시 #폼페이유적지# 맛 6",
       "price": "4,999,000원~",
       "price_num": 4999000,
-      "depart_date": "",
+      "depart_date": "2026-12-23",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -302,16 +323,18 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261223OZB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[스마트초이스]남프랑스 9일#노쇼핑#전일정 4성급호텔 #프로방스에서코트 다 쥐르까지#샤갈미술관 #빛의채석장 #소도시투어",
       "price": "4,099,000원~",
       "price_num": 4099000,
-      "depart_date": "",
+      "depart_date": "2027-01-01",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "니스",
         "프로방스",
@@ -321,30 +344,34 @@
         "에즈"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174270101KEA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프라하 자유여행 6일 #프라하 패스 48시간권 포함",
       "price": "2,595,800원~",
       "price_num": 2595800,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEB105261210AFA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[밍글링20+] 서유럽3국 10일#노쇼핑#노투어매니저/기사경비#4성호텔 5박업그레이드#티타임#스위스2박# 융프라우 VIP패스 2일권 # 파리 세느강 #나만의 자유시간",
       "price": "3,799,000원~",
       "price_num": 3799000,
-      "depart_date": "",
+      "depart_date": "2026-12-29",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -353,16 +380,18 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261229TWM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[세미팩]북부프랑스+파리#인상주의 화가의 여정을 따라 10일 #파리 시내호텔 3박#여유로운 몽생미쉘 투어(야경투어포함) #옹플뢰르 #베르사유 #파리에서 보내는 나만의 자유시간 (2일)",
       "price": "3,499,000원~",
       "price_num": 3499000,
-      "depart_date": "",
+      "depart_date": "2026-12-18",
       "type": "프랑스 단독",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "몽생미셸",
@@ -371,31 +400,35 @@
         "생말로"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174261218TWS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] 튀니지 일주 10일 #전일정 5성호텔 #지중해뷰 레스토랑&5대 미식체험 #사하라사막 투어와 별빛캠프 #카르타고&로마 유적지 #스타워즈 촬영지",
       "price": "4,190,000원~",
       "price_num": 4190000,
-      "depart_date": "",
+      "depart_date": "2027-01-15",
       "type": "프랑스 단독",
       "airline": "에미레이트",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "니스",
         "로마"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=FCP140270115EKL",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [스마트 초이스]서유럽 4국 11일#노쇼핑#4성 5박 업그레이드 # 융프라우# 베네치아 수상택시#시에나&피사 # 맛 6",
       "price": "5,339,000원~",
       "price_num": 5339000,
-      "depart_date": "",
+      "depart_date": "2026-12-23",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -405,16 +438,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261223OZB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[2030전용]북부프랑스+파리#인상주의 화가의 여정을 따라 10일 #파리 시내호텔 3박#여유로운 몽생미쉘 투어(야경투어포함) #나만의 향수만들기 #오랑주리&오르세 #베르사유 #파리에서 보내는 나만의 자유시간",
       "price": "3,699,000원~",
       "price_num": 3699000,
-      "depart_date": "",
+      "depart_date": "2026-12-18",
       "type": "프랑스 단독",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "몽생미셸",
@@ -423,16 +458,18 @@
         "생말로"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174261218TWS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "남프랑스 일주(파리)& 북부스페인 11일#시내호텔1박포함 전일정 4성호텔#연박숙박#남프랑스 소도시#프로방스#가우디투어 #고성투어 #인상주의 미술관투어#맛8",
       "price": "5,699,000원~",
       "price_num": 5699000,
-      "depart_date": "",
+      "depart_date": "2026-12-30",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "니스",
@@ -442,32 +479,36 @@
         "엑상프로방스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP182261230TW1",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "미식의 도시 볼로냐와 서부지중해 3개국 크루즈 11일 #코스타 토스카나호 #에미레이트항공 탑승 #친퀘테레 관광 #선내 유료 레스토랑 1회 포함",
       "price": "4,590,000원~",
       "price_num": 4590000,
-      "depart_date": "",
+      "depart_date": "2027-06-03",
       "type": "프랑스 멀티",
       "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "밀라노",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "남프랑스&스위스 2개국 9일#시내호텔1박 #체르마트고르너그라트등정 #베르동협곡 #무스띠에생뜨마리 #니스자유시간 #모나코 #하이라이트식사(미슐랭.오션뷰레스토랑)",
       "price": "4,599,000원~",
       "price_num": 4599000,
-      "depart_date": "",
+      "depart_date": "2027-01-27",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -477,16 +518,18 @@
         "모나코"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP138270127KEY",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[로마공항미팅]서유럽 3국 9일#시내호텔 2박#전 일정 4성 호텔 #스위스2박 #융프라우 #에펠탑/세느강유람선 #베네치아 대운하투어 #로마벤츠투어 #9대특식",
       "price": "5,490,000원~",
       "price_num": 5490000,
-      "depart_date": "",
+      "depart_date": "2027-01-01",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -496,16 +539,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX73127010100A",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[임승휘 교수와 함께 하는] 남프랑스 인문기행 9일 #벌거벗은세계사#깊이있는해설#중세기행#전문가동반",
       "price": "8,900,000원~",
       "price_num": 8900000,
-      "depart_date": "",
+      "depart_date": "2026-12-18",
       "type": "프랑스 단독",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -513,32 +558,36 @@
         "마르세유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP149261218OZY",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스/영국 9일 #파리시내호텔2박 #1일자유일정 #고흐마을_오베르 #에펠탑/세느강유람선 #베르사유궁VS윈저성 #옥스포드&코츠월즈 #맛5",
       "price": "4,000,000원~",
       "price_num": 4000000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유",
         "런던"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX73926121100R",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[4명출발가능] 예술과 낭만의 나라 프랑스북부일주 9일#지베르니 #루앙대성당 #몽생미쉘수도원 #옹플뢰르 #에트르타",
       "price": "8,290,000원~",
       "price_num": 8290000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "몽생미셸",
@@ -547,16 +596,18 @@
         "베르사유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP107261210KEA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "남프랑스와 이탈리아 소도시 9일 #5성호텔2박 #시내호텔1박 #니스2연박 #웰니스스파호텔1박 #마르세유뷰레스토랑 #마그재단미술관 #마르세유꼬마열차 #에즈열대정원 #토스카나와이너리",
       "price": "6,499,000원~",
       "price_num": 6499000,
-      "depart_date": "",
+      "depart_date": "2026-12-30",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "니스",
         "마르세유",
@@ -566,16 +617,18 @@
         "망통"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP119261230KEM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "작지만 아름다운 소공국과 유럽 소도시여행(남프랑스/북이탈리아/스위스소도시/파리근교) 11일 #안도라/모나코/리히텐슈타인 #2연박2회(니스/파리) #고성투어(카르카손콩탈성/퐁텐블로성/샹티이성) #맛10",
       "price": "4,799,000원~",
       "price_num": 4799000,
-      "depart_date": "",
+      "depart_date": "2026-12-30",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -585,16 +638,18 @@
         "취리히"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP159261230TWB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스(파리+남프랑스)/이탈리아 2개국 10일#비스트로파리지앵 #베르사유궁전 #아비뇽교황청 #토스카나와이너리 #3대특전(에펠탑&세느강유람선&베네치아대운하투어&로마벤츠투어) #피렌체자유",
       "price": "5,399,000원~",
       "price_num": 5399000,
-      "depart_date": "",
+      "depart_date": "2026-12-28",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -604,16 +659,18 @@
         "아를"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP139261228TWC",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[좌석확보] [추석연휴] 남프랑스&스위스 2개국 9일#시내호텔1박 #체르마트고르너그라트등정 #베르동협곡 #무스띠에생뜨마리 #니스자유시간 #모나코 #하이라이트식사(미슐랭.오션뷰레스토랑)",
       "price": "5,999,000원~",
       "price_num": 5999000,
-      "depart_date": "",
+      "depart_date": "2027-01-27",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -623,16 +680,18 @@
         "모나코"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP138270127KEY",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[밀라노공항 미팅]남프랑스 일주 8일#황금일정 #시내호텔1박 #프로방스부터 코트다쥐르까지 #교황의와인 #소도시투어#역사문화 예술기행#맛10",
       "price": "4,290,000원~",
       "price_num": 4290000,
-      "depart_date": "",
+      "depart_date": "2027-01-01",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -642,16 +701,18 @@
         "모나코"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP144270101KE4",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "스페인/포르투갈/남프랑스 일주 12일#태양의 이베리아 #낭만의 남프랑스 #안도라관광 #니스해변 #리스본/밀라노/바르셀로나 자유시간 #몬세라트수도원 #세고비아 수도교 #고속열차",
       "price": "7,939,000원~",
       "price_num": 7939000,
-      "depart_date": "",
+      "depart_date": "2027-02-21",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -661,16 +722,18 @@
         "아를"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESP137270221KEF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[비즈니스석 탑승]남프랑스 일주 9일#전 일정 시내 5성호텔 #여유로운 자유시간#프라이빗 보트&와이너리투어 #프로방스 소도시투어 #역사문화예술미식기행",
       "price": "14,999,000원~",
       "price_num": 14999000,
-      "depart_date": "",
+      "depart_date": "2027-04-16",
       "type": "프랑스 단독",
       "airline": "에미레이트",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "니스",
         "프로방스",
@@ -680,16 +743,18 @@
         "아를"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP124270416EKP",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[마침표] 프랑스&스위스 9일#파리5성급3연박UP #스위스2연박#스파체험 #융프라우 #블라우제 #라보와이너리투어 #베르사유 #미슐랭식사#루체른런치크루즈",
       "price": "9,720,800원~",
       "price_num": 9720800,
-      "depart_date": "",
+      "depart_date": "2026-12-16",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리",
         "베르사유",
@@ -697,16 +762,18 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP118261216KEM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "남프랑스 일주& 바르셀로나 & 안도라 9일#시내호텔1박포함 전일정 4성호텔#남프랑스 소도시#프로방스#가우디투어 #맛8",
       "price": "5,339,000원~",
       "price_num": 5339000,
-      "depart_date": "",
+      "depart_date": "2027-01-06",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "니스",
         "프로방스",
@@ -716,16 +783,18 @@
         "아를"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESP137270106TWA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[랜드팩] 프랑스&스위스 2개국 8일 #전일정4성호텔 #시내호텔1박 #융프라우 #그뤼에르치즈공장 #베르사유 #고흐마을 #노르망디 #몽생미쉘 #파리뷰프렌치3코스#세느강유람선#맛",
       "price": "4,590,000원~",
       "price_num": 4590000,
-      "depart_date": "",
+      "depart_date": "2026-12-16",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "몽생미셸",
@@ -735,16 +804,18 @@
         "루체른"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX73826121600M",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] 스위스일주 9일 #알프스2대절경(융프라우요흐&고르너그라트) #골든패스라인 #전일정4성호텔(시내호텔2박) #루체른유람선&호수뷰레스토랑 #시옹성내부",
       "price": "5,499,000원~",
       "price_num": 5499000,
-      "depart_date": "",
+      "depart_date": "2026-12-14",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "4성급",
       "cities": [
         "스트라스부르",
         "콜마르",
@@ -754,16 +825,18 @@
         "체르마트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP142261214OZF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[NEW]서유럽 3국 10일 #5성급호텔2박 #시내호텔4박 #여유로운 스위스일정 #TGV1등석 #융프라우요흐 #5가지특별체험 #콜로세움내부관람 #특별한미식",
       "price": "9,099,000원~",
       "price_num": 9099000,
-      "depart_date": "",
+      "depart_date": "2027-01-29",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리",
         "인터라켄",
@@ -773,16 +846,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP111270129OZS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "이탈리아 스위스 + 스트라스부르 10일 #시내호텔 1박 #리기산+융프라우 등정 #2대 특전 포함(로마벤츠투어+베네치아 대운하) #베른 #토스카나 와이너리",
       "price": "6,349,000원~",
       "price_num": 6349000,
-      "depart_date": "",
+      "depart_date": "2027-04-01",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "인터라켄",
@@ -792,16 +867,18 @@
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP136270401KEP",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[힐링in유럽] 스위스일주 9일 #5성호텔3박 #스파호텔2연박2회 #융프라우요흐&고르너그라트 #골든패스라인&루체른유람선1등석 #라보와이너리 #라인폭포보트 #맛8",
       "price": "6,199,000원~",
       "price_num": 6199000,
-      "depart_date": "",
+      "depart_date": "2026-12-28",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "스트라스부르",
         "인터라켄",
@@ -810,16 +887,18 @@
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP122261228OZF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[프랑크푸르트공항미팅] 스위스일주 8일 #알프스2대절경(융프라우요흐&고르너그라트) #골든패스라인 #루체른유람선 #시옹성 #콜마르&스트라스부르 #시내호텔2박 #호수뷰레스토랑",
       "price": "4,199,000원~",
       "price_num": 4199000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "콜마르",
@@ -829,48 +908,54 @@
         "체르마트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX74226121100F",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "스페인/포르투갈 & 파리 11일 ＃직항/중간항공2회 #전일정4성호텔/시내호텔1박 #몬세랏&포르투케이블카/플라멩고 #바르셀로나자유시간 #에벨탑전망대F/세느강유람선 #맛10/루프탑",
       "price": "5,669,000원~",
       "price_num": 5669000,
-      "depart_date": "",
+      "depart_date": "2027-01-13",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "바르셀로나",
         "마드리드"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESP132270113TWB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "베네룩스3국(벨기에/네덜란드/룩셈부르크) +프랑스 10일 #2대미술관(반고흐/오르세) #몽생미쉘수도원 #세느강유람선 #시내호텔1박",
       "price": "5,599,000원~",
       "price_num": 5599000,
-      "depart_date": "",
+      "depart_date": "2027-03-30",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "브뤼셀",
         "암스테르담"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP104270330KE0",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "서유럽 4국 8일 #시내호텔 2박 #융프라우 요흐 #3대특전(에펠탑/세느강 유람선+베네치아 대운하투어+벤츠투어) #런던",
       "price": "4,990,000원~",
       "price_num": 4990000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "인터라켄",
@@ -880,30 +965,34 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX732261210009",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "인천,리스본,포르투,파리,인천",
       "price": "4,762,800원~",
       "price_num": 4762800,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESW173261213KEA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [스마트 초이스] 서유럽 3국 9일#노쇼핑 # 4성급 호텔 5박업그레이드 #융프라우 #바티칸 #베네치아 대운하투어 #폼페이,소렌토",
       "price": "3,590,000원~",
       "price_num": 3590000,
-      "depart_date": "",
+      "depart_date": "2026-12-23",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -913,31 +1002,35 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP161261223OZB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "MWC 바르셀로나 참관 8일 파리 & 바르셀로나",
       "price": "4,000,000원~",
       "price_num": 4000000,
-      "depart_date": "",
+      "depart_date": "2027-02-24",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESZ141270224KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[랜드팩] 서유럽 4국 11일#시내호텔1박 #전일정4성급 호텔 #융프라우등정#3대특전(세느강유람선,베네치아 대운하투어,로마벤츠투어) #파리뷰프렌치3코스 #피사",
       "price": "6,090,000원~",
       "price_num": 6090000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "인터라켄",
@@ -947,16 +1040,18 @@
         "베네치아"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX73526121000L",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[스위스2대전망대] 스위스일주 9일#융프라우요흐전망대 #리기산전망대&LOK7전망대레스토랑 #그뤼에르치즈공장&레스토랑 #베른3연박+루체른2연박",
       "price": "4,099,000원~",
       "price_num": 4099000,
-      "depart_date": "",
+      "depart_date": "2026-12-27",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "취리히",
         "인터라켄",
@@ -965,91 +1060,105 @@
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261227KEC",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "스페인/포르투갈 & 파리 11일 #직항/중간항공1회 #리스본/파티마/톨레도/론다 #가우디투어/몬세라트케이블카 #파리시내관광 #맛5",
       "price": "4,049,000원~",
       "price_num": 4049000,
-      "depart_date": "",
+      "depart_date": "2027-01-13",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "바르셀로나",
         "마드리드"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESP132270113TWB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발가능] 스페인 산티아고 순례길 15일#프랑스길#하이라이트구간 #포르투방문#파티마촛불행사 #피니스테레#무시아#전일정전용차량",
       "price": "7,290,000원~",
       "price_num": 7290000,
-      "depart_date": "",
+      "depart_date": "2027-04-20",
       "type": "프랑스 멀티",
       "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
-        "니스"
+        "니스",
+        "산티아고"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK203270420EKA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [자유여행] 바르셀로나와 서부지중해 3개국 크루즈 10일 #코스타 토스카나호 #항공+크루즈+호텔+보험 #허니문 추천",
       "price": "3,690,000원~",
       "price_num": 3690000,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC082261213OZT",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[연합상품]스페인 산티아고 순례길 트레킹[800km완주] 42일#산티아고 데 콤포스텔라2박 #무시아방문 #포르투2박#전문인솔자동행",
       "price": "4,190,000원~",
       "price_num": 4190000,
-      "depart_date": "",
+      "depart_date": "2027-04-22",
       "type": "프랑스 멀티",
       "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
       "cities": [
-        "니스"
+        "니스",
+        "산티아고"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK201270422LHA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "파리/피렌체/로마 자유여행 9일 #시내호텔 # 도시간 이동",
       "price": "3,041,000원~",
       "price_num": 3041000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "로마",
         "피렌체"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWB141261210AFS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[우리끼리] [세미팩]북부프랑스+파리#인상주의 화가의 여정을 따라 10일 #4명이상단독 #프라이빗여행 #파리 시내호텔 3박#여유로운 몽생미쉘 투어(야경투어포함) #옹플뢰르 #베르사유 #파리에서 보내는 나만의 자유시간 (2일)",
       "price": "6,399,000원~",
       "price_num": 6399000,
-      "depart_date": "",
+      "depart_date": "2026-12-18",
       "type": "프랑스 단독",
       "airline": "티웨이",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "몽생미셸",
@@ -1058,16 +1167,18 @@
         "생말로"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174261218TWS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "남프랑스/모나코 8일 #프로방스 #지중해 #베르동",
       "price": "28,500,000원~",
       "price_num": 28500000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -1077,16 +1188,18 @@
         "엑상프로방스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ120261211KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "인천,파리,인터라켄,베네치아,로마,인천",
       "price": "5,482,800원~",
       "price_num": 5482800,
-      "depart_date": "",
+      "depart_date": "2027-01-11",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -1095,16 +1208,18 @@
         "베네치아"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWW153270111KE9",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "파리,아비뇽,니스,산레모,친퀘 테레,피사,로마",
       "price": "3,999,000원~",
       "price_num": 3999000,
-      "depart_date": "",
+      "depart_date": "2026-12-28",
       "type": "프랑스 멀티",
       "airline": "티웨이",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "니스",
@@ -1112,109 +1227,123 @@
         "로마"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP169261228TW2",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "인천,파리,바르셀로나,인천",
       "price": "4,782,200원~",
       "price_num": 4782200,
-      "depart_date": "",
+      "depart_date": "2026-12-12",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWW152261212OZ8",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[크루즈 HOT PICK] 서부 지중해 스페인·프랑스·이탈리아 3개국 크루즈 10일 #선 프린세스 ＃내측 선실 #바르셀로나 관광 #로마 벤츠투어",
       "price": "7,972,800원~",
       "price_num": 7972800,
-      "depart_date": "",
+      "depart_date": "2027-04-10",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC112270410KEI",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[종교개혁] 체코 독일 스위스 프랑스 10일 #얀후스 #루터 #칼뱅 #유럽종교사 #성경과신앙",
       "price": "5,790,000원~",
       "price_num": 5790000,
-      "depart_date": "",
+      "depart_date": "2027-01-04",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "취리히",
         "제네바"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEJ101270104KEA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] 로마와 서부지중해 3개국 크루즈 11일 #COSTA 스메랄다호 #이탈리아/프랑스/스페인 #로마 벤츠투어 포함",
       "price": "5,790,000원~",
       "price_num": 5790000,
-      "depart_date": "",
+      "depart_date": "2027-04-13",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC001270413OZM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 스테이] 파리 6일 #불가리 파리 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄 에어텔",
       "price": "20,000,000원~",
       "price_num": 20000000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 스테이] 파리 6일#슈발블랑 #디럭스룸 #커넥팅룸 #키즈클럽 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄 에어텔",
       "price": "25,000,000원~",
       "price_num": 25000000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "파리/스위스 8일 #고메크루즈 #베르사유 #그린델발트 #아이거뷰",
       "price": "26,700,000원~",
       "price_num": 26700000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유",
@@ -1222,30 +1351,34 @@
         "루체른"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ141261211KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프라하 / 파리 자유여행 7일 #프라하 패스 48시간권 포함",
       "price": "2,544,300원~",
       "price_num": 2544300,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEB105261210AFA",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "스위스 힐링 기차여행 7일 #세미팩 #노팁/노옵션/노쇼핑 #스위스트래블패스3일권 #취리히3연박 #리기산악열차or케이블카 #루체른호수유람선 #스트라스부르자유시간",
       "price": "3,599,000원~",
       "price_num": 3599000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "취리히",
@@ -1254,93 +1387,105 @@
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261210OZ7",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "독일 핵심일주 11일#베를린 #하이델베르크 #콜마르 #스트라스부르 #퓌센 #드레스덴 #뮌헨 #라이프치히 #포츠담 #뉘른베르크 #프랑크푸르트",
       "price": "25,500,000원~",
       "price_num": 25500000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "콜마르",
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EDZ102261211KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "런던/파리 7일 #애프터눈티 #고메크루즈 #루이비통파운데이션",
       "price": "24,000,000원~",
       "price_num": 24000000,
-      "depart_date": "",
+      "depart_date": "2026-12-14",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유",
         "런던"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ111261214KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 스테이] 오사카 3일 #세인트레지스 #그랜드디럭스 #비즈니스항공 #공항-호텔 간 왕복 차량서비스제공 #프리미엄에어텔",
       "price": "4,600,000원~",
       "price_num": 4600000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 스테이] 파리 6일 #래플스 #가족여행 #커넥팅룸 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄 에어텔",
       "price": "17,000,000원~",
       "price_num": 17000000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스 파리와 북부 노르망디 일주 7일 #몽생미쉘수도원 #고흐마을 #옹플뢰르 #베르사유 #오르셰미술관",
       "price": "3,199,000원~",
       "price_num": 3199000,
-      "depart_date": "",
+      "depart_date": "2026-12-20",
       "type": "프랑스 단독",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "옹플뢰르",
         "베르사유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP174261220OZ7",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "인천,프랑크푸르트,루체른,인터라켄,파리,인천",
       "price": "4,732,800원~",
       "price_num": 4732800,
-      "depart_date": "",
+      "depart_date": "2027-01-10",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "인터라켄",
@@ -1348,16 +1493,18 @@
         "프랑크푸르트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWW152270110KEB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[우리끼리] 예술과 낭만의 나라 프랑스북부일주 9일 #4명이상단독 #프라이빗여행 #지베르니 #루앙대성당 #몽생미쉘수도원 #옹플뢰르 #에트르타",
       "price": "8,290,000원~",
       "price_num": 8290000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "몽생미셸",
@@ -1366,32 +1513,18 @@
         "베르사유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP107261210KEA",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "인천,프라하,파리,인천",
-      "price": "4,452,800원~",
-      "price_num": 4452800,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "니스",
-        "로마"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEW147261214KEC",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 시그니처] 남프랑스 일주 9일 #비즈니스특가 #니스 #모나코 #베르동 #마르세유 #아비뇽 #리옹",
       "price": "18,400,000원~",
       "price_num": 18400000,
-      "depart_date": "",
+      "depart_date": "2027-04-16",
       "type": "프랑스 멀티",
       "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -1401,31 +1534,53 @@
         "모나코"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ200270416EK8",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "인천,프라하,파리,인천",
+      "price": "4,452,800원~",
+      "price_num": 4452800,
+      "depart_date": "2026-12-14",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리",
+        "니스",
+        "로마"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EEW147261214KEC",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스 파리 빵 투어 7일 #르꼬르동블루 #쿠킹클래스 #베이커리투어 #자유일정포함 #베르사유궁전 #루브르박물관",
       "price": "5,190,000원~",
       "price_num": 5190000,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 단독",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "베르사유"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP149261213OZM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "프랑스/스위스 9일 #동화마을 #알자스 #알프스 #쉴트호른 #슈토스",
       "price": "26,000,000원~",
       "price_num": 26000000,
-      "depart_date": "",
+      "depart_date": "2027-04-01",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "콜마르",
@@ -1433,16 +1588,18 @@
         "루체른"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ151270401KEZ",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[스마트초이스] 프랑스&스위스 2국 9일 #노쇼핑 #4성급호텔 5박 업그레이드 #파리1일자유 #융프라우등정 #TGV탑승 #베르사유 #프렌치3코스 #맛4",
       "price": "5,269,400원~",
       "price_num": 5269400,
-      "depart_date": "",
+      "depart_date": "2027-01-02",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "베르사유",
@@ -1452,16 +1609,18 @@
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP168270102OZM",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "가우디 서거 100주년 바르셀로나, 남프랑스 건축투어 11일 #몽펠리에 #현대건축 #가우디",
       "price": "28,300,000원~",
       "price_num": 28300000,
-      "depart_date": "",
+      "depart_date": "2026-12-15",
       "type": "프랑스 단독",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "아비뇽",
@@ -1469,46 +1628,70 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ200261215OZ4",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "포르투갈·모로코·스페인·남프랑스 이베리아 크루즈 11일 ＃셀레스티얼 ＃선상팁,WIFI포함 ＃탕헤르 ＃발렌시아 ＃마요르카 ＃세트 ＃리스본·바르셀로나 관광 포함",
       "price": "4,684,000원~",
       "price_num": 4684000,
-      "depart_date": "",
+      "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC108261211EKC",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[출발확정] [자유여행] 로마와 서부지중해크루즈 11일 #코스타 스메랄다호 #이탈리아/프랑스/스페인 #로마 4성급호텔 1박 포함",
       "price": "4,390,000원~",
       "price_num": 4390000,
-      "depart_date": "",
+      "depart_date": "2027-04-13",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
+      "price": "3,490,000원~",
+      "price_num": 3490000,
+      "depart_date": "2027-04-13",
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "마르세유",
+        "로마",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
       "price": "5,572,800원~",
       "price_num": 5572800,
-      "depart_date": "",
+      "depart_date": "2027-05-29",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
@@ -1516,16 +1699,18 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
       "price": "8,899,000원~",
       "price_num": 8899000,
-      "depart_date": "",
+      "depart_date": "2026-12-14",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "취리히",
@@ -1534,48 +1719,36 @@
         "로마"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU122261214KEP",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[출발확정] [자유여행] 로마와 서부지중해 3국 (이탈리아/프랑스/스페인) 크루즈 10일 #코스타 토스카나호 #내측 선실 #항공+호텔+크루즈+보험",
-      "price": "3,490,000원~",
-      "price_num": 3490000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "cities": [
-        "마르세유",
-        "로마",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[화제의 크루즈][비지니스탑승] 바르셀로나와 서부 지중해 3개국 10일 #신규취항 ＃로얄 캐리비안 레전드호 ＃발코니 선실 ＃스페인·프랑스·이탈리아 ＃바르셀로나 관광",
       "price": "15,972,800원~",
       "price_num": 15972800,
-      "depart_date": "",
+      "depart_date": "2027-05-15",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "마르세유",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[2027 에비앙 챔피언쉽 참관] 스위스 / 프랑스 골프 9일#세계100대코스전문가동반 #에비앙5thRound라운드 #메이저대회VIP관람 #알프스명문코스3회라운드 #초특급호텔 #비즈니스석",
       "price": "26,900,000원~",
       "price_num": 26900000,
-      "depart_date": "",
+      "depart_date": "2027-07-08",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "니스",
         "샤모니",
@@ -1584,65 +1757,54 @@
         "제네바"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EZZ120270708KE2",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[크루즈 SIGNATURE] 로마와 서부 지중해 3개국 크루즈 11일 #MSC 월드유로파 ＃발코니캐빈 ＃음,주류 포함 ＃선상팁 포함 #가우디투어 #몬세라트 #바르셀로나 기항",
       "price": "7,972,800원~",
       "price_num": 7972800,
-      "depart_date": "",
+      "depart_date": "2027-04-26",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270426KEW",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[크루즈 Light] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC 월드 아시아 #가우디 투어 #몬세라트 #몰타 #로마 ＃유료 레스토랑 특전",
       "price": "5,522,800원~",
       "price_num": 5522800,
-      "depart_date": "",
+      "depart_date": "2027-01-07",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC102270107OZI",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
-      "price": "3,799,000원~",
-      "price_num": 3799000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "스트라스부르",
-        "콜마르",
-        "취리히",
-        "프랑크푸르트"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[우리끼리] 스위스완전일주 9일 #4명이상단독 #프랑크푸르트왕복 #시내호텔6박(인터라켄2연박) #알프스2대전망대(융프라우요흐&고르너그라트) #시옹성내부관광",
       "price": "8,399,000원~",
       "price_num": 8399000,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "스트라스부르",
         "콜마르",
@@ -1652,63 +1814,107 @@
         "체르마트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU142261213KEF",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
+      "price": "3,799,000원~",
+      "price_num": 3799000,
+      "depart_date": "2026-12-22",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "스트라스부르",
+        "콜마르",
+        "취리히",
+        "프랑크푸르트"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "바르셀로나와 서부지중해 3개국 크루즈 10일 #코스타 토스카나호 #아시아나항공 탑승 #성가족성당 내부입장 포함",
       "price": "4,990,000원~",
       "price_num": 4990000,
-      "depart_date": "",
+      "depart_date": "2026-12-13",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC082261213OZT",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "밀라노와 서부지중해 3개국 크루즈 11일 #코스타 토스카나호 #아시아나항공 탑승 #밀라노/제노바/코모 관광 포함",
       "price": "4,590,000원~",
       "price_num": 4590000,
-      "depart_date": "",
+      "depart_date": "2027-06-03",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "밀라노",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[크루즈 세이버] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC SEAVIEW ＃내측 선실 #가우디 투어 #몬세라트 #몰타 #팔레르모",
       "price": "5,672,800원~",
       "price_num": 5672800,
-      "depart_date": "",
+      "depart_date": "2027-05-15",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "스페인 산티아고 순례길 길라잡이 7일#개별완주도움#순례길첫3구간동행#현지설명회#개별자유일정",
+      "price": "1,690,000원~",
+      "price_num": 1690000,
+      "depart_date": "2027-04-20",
+      "type": "프랑스 멀티",
+      "airline": "항공사 미표기",
+      "hotel_grade": "산장/알베르게",
+      "cities": [
+        "마드리드",
+        "산티아고"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK203270420EKA",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
       "price": "27,900,000원~",
       "price_num": 27900000,
-      "depart_date": "",
+      "depart_date": "2027-04-11",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "로마",
@@ -1717,46 +1923,71 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[신규런칭] [NEW SHIP] 로마와 서부 지중해 크루즈 11일 #MSC 월드아시아호 #내측선실 ＃선내팁포함",
       "price": "6,872,800원~",
       "price_num": 6872800,
-      "depart_date": "",
+      "depart_date": "2027-01-09",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "마르세유",
         "로마",
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC101270109KEI",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
-      "title": "스페인 산티아고 순례길 길라잡이 7일#개별완주도움#순례길첫3구간동행#현지설명회#개별자유일정",
-      "price": "1,690,000원~",
-      "price_num": 1690000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "항공사 미표기",
+      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
+      "price": "5,490,000원~",
+      "price_num": 5490000,
+      "depart_date": "2027-06-03",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
-        "마드리드"
+        "니스",
+        "베네치아"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=ESK203270420EKA",
-      "is_new": false
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
+      "title": "[럭셔리 스테이] 모나코 에르미타주 6일#에르미타주 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
+      "price": "14,300,000원~",
+      "price_num": 14300000,
+      "depart_date": "2026-12-10",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "파리",
+        "니스",
+        "모나코"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "하나투어",
       "title": "[럭셔리 스테이] 모나코 6일 #호텔 드 파리 몬테카를로 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
       "price": "16,300,000원~",
       "price_num": 16300000,
-      "depart_date": "",
+      "depart_date": "2026-12-10",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -1764,38 +1995,8 @@
         "에즈"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[럭셔리 스테이] 모나코 에르미타주 6일#에르미타주 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
-      "price": "14,300,000원~",
-      "price_num": 14300000,
-      "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "대한항공",
-      "cities": [
-        "파리",
-        "니스",
-        "모나코"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
-      "price": "5,490,000원~",
-      "price_num": 5490000,
-      "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스",
-        "베네치아"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "is_new": false
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": true
     },
     {
       "agency": "모두투어",
@@ -1809,7 +2010,9 @@
         "베르사유"
       ],
       "url": "https://www.modetour.com/package/114818830",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "모두투어",
@@ -1823,7 +2026,9 @@
         "베르사유"
       ],
       "url": "https://www.modetour.com/package/114818830",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "모두투어",
@@ -1837,7 +2042,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.modetour.com/main-page/search-result?ty=o&dm=p&an=%ED%94%84%EB%9E%91%EC%8A%A4&akn=321&tn=0&sf=2026-12-11&st=2027-11-11&f.sp=SEL&f.tn=%ED%8C%A8%ED%82%A4%EC%A7%80",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "모두투어",
@@ -1852,7 +2059,9 @@
         "로마"
       ],
       "url": "https://www.modetour.com/package/114819086",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "모두투어",
@@ -1867,7 +2076,9 @@
         "로마"
       ],
       "url": "https://www.modetour.com/package/114819086",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "모두투어",
@@ -1881,7 +2092,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.modetour.com/main-page/search-result?ty=o&dm=p&an=%ED%94%84%EB%9E%91%EC%8A%A4&akn=321&tn=0&sf=2026-12-11&st=2027-11-11&f.sp=SEL&f.tn=%ED%8C%A8%ED%82%A4%EC%A7%80",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1895,7 +2108,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261221OZ000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1909,7 +2124,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261222OZ000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1923,7 +2140,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270118KE000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1937,7 +2156,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270125KE000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1951,7 +2172,9 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2798?evtCd=E01A270428KE000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1966,7 +2189,9 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270414LH000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1981,7 +2206,9 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270421LH000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -1996,7 +2223,9 @@
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270428LH000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2010,7 +2239,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1493/5339?evtCd=E01A270427EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2024,7 +2255,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270621EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2038,7 +2271,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270623EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2052,7 +2287,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270625EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2066,7 +2303,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270626EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2080,7 +2319,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270628EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "롯데관광",
@@ -2094,7 +2335,9 @@
         "니스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270630EK000",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "한진관광",
@@ -2104,11 +2347,13 @@
       "depart_date": "2027-07-09",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KWWEU0033&evtNo=OP202707090046",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2119,11 +2364,13 @@
       "depart_date": "2027-01-15",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "4성급",
       "cities": [
         "파리",
         "프로방스"
       ],
       "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2134,10 +2381,12 @@
       "depart_date": "2027-04-15",
       "type": "프랑스 단독",
       "airline": "루프트한자",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KW41A75&evtNo=OP202704150240",
+      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2148,11 +2397,13 @@
       "depart_date": "2027-07-08",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "취리히"
       ],
       "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KWWEU0036&evtNo=OP202707080047",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2163,11 +2414,13 @@
       "depart_date": "2027-07-08",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "취리히"
       ],
       "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KWWEU0036&evtNo=OP202707080191",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2178,10 +2431,12 @@
       "depart_date": "2027-01-05",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KW41293&evtNo=OP202701050535",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": true
     },
     {
@@ -2196,7 +2451,9 @@
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP316-261215FL&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2211,7 +2468,9 @@
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP316-261212OZ&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2226,7 +2485,9 @@
         "루체른"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3441-261207OZ2&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2240,7 +2501,9 @@
         "모나코"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP5578-261208EK&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2255,7 +2518,9 @@
         "암스테르담"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3950-261207&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2269,7 +2534,9 @@
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3097-261210EK&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2283,7 +2550,9 @@
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3116-261216CM11&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2299,7 +2568,9 @@
         "엑상프로방스"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3823-261215AF2&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2314,7 +2585,9 @@
         "베르사유"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3822-261213OZ&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2329,7 +2602,9 @@
         "밀라노"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3411-261211&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2343,7 +2618,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3480-261208KLKL&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2357,7 +2634,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3827-261208KLKL&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2372,7 +2651,9 @@
         "니스"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP340-261216TW&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2386,7 +2667,9 @@
         "로마"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3401-261209EK&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "참좋은여행",
@@ -2400,7 +2683,9 @@
         "몽생미셸"
       ],
       "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=EPP3778-261208&PriceSeq=0",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2414,7 +2699,9 @@
         "파리"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2428,7 +2715,9 @@
         "파리"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2442,7 +2731,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2456,7 +2747,9 @@
         "파리"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2475,7 +2768,9 @@
         "루아르"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2491,7 +2786,9 @@
         "루체른"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2507,7 +2804,9 @@
         "로마"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2521,7 +2820,9 @@
         "베르사유"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2535,7 +2836,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2551,7 +2854,9 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2567,7 +2872,9 @@
         "로마"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2586,7 +2893,9 @@
         "아를"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2600,7 +2909,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2615,7 +2926,9 @@
         "런던"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2629,7 +2942,9 @@
         "루체른"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2645,7 +2960,9 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2664,7 +2981,9 @@
         "에즈"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2678,7 +2997,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2693,7 +3014,9 @@
         "모나코"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2708,7 +3031,9 @@
         "체르마트"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2726,7 +3051,9 @@
         "칸"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2740,7 +3067,9 @@
         "몽생미셸"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2754,7 +3083,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "4성급"
     },
     {
       "agency": "교원투어",
@@ -2768,7 +3099,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2782,7 +3115,9 @@
         "파리/프랑스 주요도시"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "교원투어",
@@ -2796,7 +3131,9 @@
         "모나코"
       ],
       "url": "https://www.kyowontour.com/display/search?text=%ED%94%84%EB%9E%91%EC%8A%A4",
-      "is_new": false
+      "is_new": false,
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
+      "hotel_grade": "등급 미표기"
     },
     {
       "agency": "내일투어",
@@ -2806,10 +3143,13 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "5성급/특급",
       "cities": [
-        "파리"
+        "파리",
+        "산티아고"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EAF13&nat_cd=&city_cd=&area_detail_cd=",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2820,6 +3160,7 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "프로방스",
@@ -2827,6 +3168,7 @@
         "아를"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9996&nat_cd=&city_cd=&area_detail_cd=",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2837,6 +3179,7 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "프로방스",
@@ -2845,6 +3188,7 @@
         "아를"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9818&nat_cd=&city_cd=&area_detail_cd=",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2855,6 +3199,7 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "에어프랑스",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "니스",
@@ -2863,6 +3208,7 @@
         "아를"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9069&nat_cd=&city_cd=&area_detail_cd=",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2873,6 +3219,7 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스",
         "프로방스",
@@ -2882,6 +3229,7 @@
         "에즈"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=3EAF2&area_detail_cd=O3EE034",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2892,11 +3240,13 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리",
         "아비뇽"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=3EZZ13285&area_detail_cd=O3EE034",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2907,11 +3257,13 @@
       "depart_date": "",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "로마"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=3EZZ13311&area_detail_cd=O3EE034",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2922,11 +3274,13 @@
       "depart_date": "",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리",
         "스트라스부르"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=3EZZ13324&area_detail_cd=O3EE034",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2937,6 +3291,7 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "아시아나",
+      "hotel_grade": "4성급",
       "cities": [
         "니스",
         "프로방스",
@@ -2945,6 +3300,7 @@
         "망통"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=MESK4&area_detail_cd=OMEE041",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2955,11 +3311,13 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "직항",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "런던"
       ],
       "url": "https://www.naeiltour.co.kr/sub/view.asp?good_cd=MEZZ32064&area_detail_cd=OMEE041",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2970,11 +3328,13 @@
       "depart_date": "",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "로마"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9966&nat_cd=&city_cd=&area_detail_cd=&htype=H",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -2985,11 +3345,13 @@
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리",
         "바르셀로나"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9960&nat_cd=&city_cd=&area_detail_cd=&htype=H",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3000,10 +3362,12 @@
       "depart_date": "",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9961&nat_cd=&city_cd=&area_detail_cd=&htype=H",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3014,10 +3378,12 @@
       "depart_date": "",
       "type": "프랑스 멀티",
       "airline": "항공사 미표기",
+      "hotel_grade": "5성급/특급",
       "cities": [
         "파리"
       ],
       "url": "https://www.naeiltour.co.kr/tour/view.asp?good_cd=2EZZ9957&nat_cd=&city_cd=&area_detail_cd=&htype=H",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3028,10 +3394,12 @@
       "depart_date": "2026-12-11",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261211OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3042,10 +3410,12 @@
       "depart_date": "2026-12-13",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261213OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3056,10 +3426,12 @@
       "depart_date": "2026-12-15",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ01",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3070,10 +3442,12 @@
       "depart_date": "2026-12-15",
       "type": "프랑스 멀티",
       "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "루체른"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261215OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3084,10 +3458,12 @@
       "depart_date": "2026-12-17",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "루체른"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261217OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3098,11 +3474,13 @@
       "depart_date": "2026-12-22",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "루체른",
         "피렌체"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261222OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3113,10 +3491,12 @@
       "depart_date": "2026-12-29",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "루체른"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261229OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     },
     {
@@ -3127,10 +3507,12 @@
       "depart_date": "2026-12-30",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "루체른"
       ],
       "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261230OZ00",
+      "first_seen": "2026-11-28T13:44:44.544584+09:00",
       "is_new": false
     }
   ]
