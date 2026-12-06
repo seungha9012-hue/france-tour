@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 09:46:02 (KST)",
+  "updated_at": "2026-12-06 13:02:40 (KST)",
   "count": 189,
   "exchange_rate": {
     "current": 1425.57,
@@ -1503,6 +1503,23 @@
     },
     {
       "agency": "하나투어",
+      "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
+      "price": "5,572,800원~",
+      "price_num": 5572800,
+      "depart_date": "",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "마르세유",
+        "로마",
+        "피렌체",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
       "price": "8,899,000원~",
       "price_num": 8899000,
@@ -1533,23 +1550,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC081270413OZF",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
-      "price": "5,572,800원~",
-      "price_num": 5572800,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "마르세유",
-        "로마",
-        "피렌체",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
       "is_new": false
     },
     {
@@ -1620,6 +1620,23 @@
     },
     {
       "agency": "하나투어",
+      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
+      "price": "3,799,000원~",
+      "price_num": 3799000,
+      "depart_date": "",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "cities": [
+        "스트라스부르",
+        "콜마르",
+        "취리히",
+        "프랑크푸르트"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 스위스완전일주 9일 #4명이상단독 #프랑크푸르트왕복 #시내호텔6박(인터라켄2연박) #알프스2대전망대(융프라우요흐&고르너그라트) #시옹성내부관광",
       "price": "8,399,000원~",
       "price_num": 8399000,
@@ -1635,23 +1652,6 @@
         "체르마트"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWU142261213KEF",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[2030전용] 스위스일주 9일 #노팁/노옵션/노쇼핑 #스위스패스3일권(2등석) #베른4연박 #알자스동화마을",
-      "price": "3,799,000원~",
-      "price_num": 3799000,
-      "depart_date": "",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "cities": [
-        "스트라스부르",
-        "콜마르",
-        "취리히",
-        "프랑크푸르트"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP172261222OZ2",
       "is_new": false
     },
     {
@@ -1703,6 +1703,24 @@
     },
     {
       "agency": "하나투어",
+      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
+      "price": "27,900,000원~",
+      "price_num": 27900000,
+      "depart_date": "",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "cities": [
+        "니스",
+        "로마",
+        "베네치아",
+        "밀라노",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "[신규런칭] [NEW SHIP] 로마와 서부 지중해 크루즈 11일 #MSC 월드아시아호 #내측선실 ＃선내팁포함",
       "price": "6,872,800원~",
       "price_num": 6872800,
@@ -1733,35 +1751,19 @@
     },
     {
       "agency": "하나투어",
-      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
-      "price": "27,900,000원~",
-      "price_num": 27900000,
+      "title": "[럭셔리 스테이] 모나코 6일 #호텔 드 파리 몬테카를로 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
+      "price": "16,300,000원~",
+      "price_num": 16300000,
       "depart_date": "",
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
+        "파리",
         "니스",
-        "로마",
-        "베네치아",
-        "밀라노",
-        "바르셀로나"
+        "모나코",
+        "에즈"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
-      "price": "5,490,000원~",
-      "price_num": 5490000,
-      "depart_date": "",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스",
-        "베네치아"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
       "is_new": false
     },
     {
@@ -1782,19 +1784,17 @@
     },
     {
       "agency": "하나투어",
-      "title": "[럭셔리 스테이] 모나코 6일 #호텔 드 파리 몬테카를로 #익스클루시브씨뷰 #비즈니스항공 #공항-호텔 간 왕복차량서비스제공 #프리미엄에어텔",
-      "price": "16,300,000원~",
-      "price_num": 16300000,
+      "title": "미식의 도시 볼로냐와 동부지중해 크루즈 11일 #코스타 델리지오사호 #에미레이트항공 탑승 #베니스 본섬 관광 #선내 유료레스토랑 1회 포함",
+      "price": "5,490,000원~",
+      "price_num": 5490000,
       "depart_date": "",
       "type": "프랑스 단독",
-      "airline": "대한항공",
+      "airline": "에미레이트",
       "cities": [
-        "파리",
         "니스",
-        "모나코",
-        "에즈"
+        "베네치아"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EFZ166261210KEB",
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
       "is_new": false
     },
     {
@@ -2101,7 +2101,7 @@
       "title": "★출발확정★[파리IN/OUT] 2027 에비앙 챔피언십 직관&라운드+프랑스·스위스 핵심 관광 9일 (비즈니스 탑승/VIP 라운지)",
       "price": "26,900,000원~",
       "price_num": 26900000,
-      "depart_date": "",
+      "depart_date": "2027-07-09",
       "type": "프랑스 멀티",
       "airline": "대한항공",
       "cities": [
@@ -2109,14 +2109,14 @@
         "니스"
       ],
       "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "is_new": true
     },
     {
       "agency": "한진관광",
       "title": "★출발확정★ 프랑스 8일 #파리와남프랑스 #프로방스 #전일정4성 #TGV1회",
       "price": "4,462,800원~",
       "price_num": 4462800,
-      "depart_date": "",
+      "depart_date": "2027-01-15",
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
@@ -2124,65 +2124,65 @@
         "프로방스"
       ],
       "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "is_new": true
     },
     {
       "agency": "한진관광",
       "title": "[선착순6명 100만원 할인] 남프랑스 일주 9일 #비즈니스 #특급3연박 #미식여행 #예술가발자취",
       "price": "13,990,000원~",
       "price_num": 13990000,
-      "depart_date": "",
+      "depart_date": "2027-04-15",
       "type": "프랑스 단독",
       "airline": "루프트한자",
       "cities": [
         "니스"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KW41A75&evtNo=OP202704150240",
+      "is_new": true
     },
     {
       "agency": "한진관광",
       "title": "[취리히 IN/OUT]프랑스 에비앙 골프 투어 9일 #2027 아문디 에비앙 챔피언십 참관 #고품격 골프 #비즈니스 탑승 #VIP 파노라믹 라운지",
       "price": "26,900,000원~",
       "price_num": 26900000,
-      "depart_date": "",
+      "depart_date": "2027-07-08",
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
         "니스",
         "취리히"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KWWEU0036&evtNo=OP202707080047",
+      "is_new": true
     },
     {
       "agency": "한진관광",
       "title": "[4인출발][취리히 IN/OUT]프랑스 에비앙 골프 투어 9일 #2027 아문디 에비앙 챔피언십 참관 #고품격 골프 #비즈니스 탑승 #VIP 라운지",
       "price": "29,990,000원~",
       "price_num": 29990000,
-      "depart_date": "",
+      "depart_date": "2027-07-08",
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
         "니스",
         "취리히"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KWWEU0036&evtNo=OP202707080191",
+      "is_new": true
     },
     {
       "agency": "한진관광",
       "title": "[8인출발] NEW 프랑스 11일 #완전일주 #특급호텔2박 #국내선1회",
       "price": "8,962,800원~",
       "price_num": 8962800,
-      "depart_date": "",
+      "depart_date": "2027-01-05",
       "type": "프랑스 단독",
       "airline": "대한항공",
       "cities": [
         "파리/프랑스 주요도시"
       ],
-      "url": "https://www.hanjintravel.com/dp/search/searchList?keyword=%ED%94%84%EB%9E%91%EC%8A%A4&type",
-      "is_new": false
+      "url": "https://www.hanjintravel.com/dp/display/displayDetail?gdsNo=KW41293&evtNo=OP202701050535",
+      "is_new": true
     },
     {
       "agency": "참좋은여행",
