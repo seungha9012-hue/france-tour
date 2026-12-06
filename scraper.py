@@ -416,50 +416,64 @@ def collect_kyowon_from_json(obj, out_list):
             collect_kyowon_from_json(item, out_list)
 
 def extract_kyowontour(page, api_jsons, seen):
+    """교원투어 전용: '출발일 선택' 버튼을 직접 클릭 -> DOM(data-tour-code) 및 클릭 직후 JSON 동시 추출"""
     products = []
-    cards = page.locator("div.list-item[data-master-id], div.list-item").all()
+    toggle_btns = page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").all()
+    print(f"[교원투어 디버그] 출발일 선택 버튼 수: {len(toggle_btns)}")
 
-    for card in cards:
+    for idx in range(min(len(toggle_btns), 25)):
         try:
-            master_id = (card.get_attribute("data-master-id") or "").strip()
-            master_title = card.locator(".tit").first.inner_text().strip() if card.locator(".tit").count() > 0 else ""
-            toggle_btn = card.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택'), .dtl-view button, .dtl-view").first
-            if toggle_btn.count() > 0:
-                toggle_btn.scroll_into_view_if_needed()
-                toggle_btn.click(force=True)
-                page.wait_for_timeout(2000)
+            btn = page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").nth(idx)
+            if not btn.is_visible():
+                continue
+            prev_json_len = len(api_jsons)
+            btn.scroll_into_view_if_needed()
+            btn.click(force=True)
+            page.wait_for_timeout(1800)
 
-            detail_btns = card.locator("button.btn-view-schedule-detail").all()
-            if not detail_btns and master_id:
-                detail_btns = page.locator(f"#detail{master_id} button.btn-view-schedule-detail").all()
+            # 1) 클릭 직후 들어온 JSON에서 tourCode 추출
+            new_ev = []
+            for data in api_jsons[prev_json_len:]:
+                collect_kyowon_from_json(data, new_ev)
+            for ev in new_ev:
+                if ev["tcode"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                    continue
+                seen.add(ev["tcode"])
+                trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
+                products.append({
+                    "agency": "교원투어",
+                    "title": ev["title"],
+                    "price": f"{ev['price_num']:,}원~",
+                    "price_num": ev["price_num"],
+                    "depart_date": normalize_date(ev["depart_date"], ev["url"]),
+                    "type": trip_type,
+                    "airline": airline,
+                    "hotel_grade": hotel_grade,
+                    "cities": cities,
+                    "url": ev["url"]
+                })
 
-            for dbtn in detail_btns:
+            # 2) DOM에 열린 button.btn-view-schedule-detail / [data-tour-code] 직접 추출
+            detail_els = page.locator("button.btn-view-schedule-detail:visible, [data-tour-code]:visible").all()
+            for el in detail_els:
                 try:
-                    tcode = (dbtn.get_attribute("data-tour-code") or "").strip()
-                    row_box = dbtn.locator("xpath=ancestor::div[contains(@class,'dtl-list')][1]")
-                    if not tcode and row_box.count() > 0:
-                        tcode = (row_box.get_attribute("data-tour") or row_box.get_attribute("data-tour-code") or "").strip()
+                    tcode = (el.get_attribute("data-tour-code") or "").strip()
                     if not tcode or tcode in seen:
                         continue
-
-                    rtxt = row_box.inner_text().strip() if row_box.count() > 0 else card.inner_text()
+                    row_box = el.locator("xpath=ancestor::*[self::li or contains(@class,'dtl-list') or contains(@class,'item')][1]")
+                    rtxt = row_box.inner_text().strip() if row_box.count() > 0 else el.inner_text().strip()
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', rtxt)
-                    if not pm:
-                        pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', card.inner_text())
                     if not pm:
                         continue
                     pnum = int(pm.group(1).replace(",", ""))
                     if pnum < 1000000 or pnum > 30000000:
                         continue
-
                     lines = [l.strip() for l in rtxt.split('\n') if is_valid_title(l.strip())]
-                    title = lines[0] if lines else master_title
+                    title = lines[0] if lines else ""
                     if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
                         continue
-
                     full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
                     dep_date = normalize_date("", full_link, rtxt)
-
                     seen.add(tcode)
                     trip_type, airline, cities, hotel_grade = parse_metadata(title, rtxt)
                     products.append({
@@ -477,12 +491,12 @@ def extract_kyowontour(page, api_jsons, seen):
                 except Exception:
                     continue
 
-            if toggle_btn.count() > 0:
-                try:
-                    toggle_btn.click(force=True)
-                    page.wait_for_timeout(300)
-                except Exception:
-                    pass
+            # 닫기
+            try:
+                btn.click(force=True)
+                page.wait_for_timeout(300)
+            except Exception:
+                pass
         except Exception:
             continue
 
@@ -713,19 +727,62 @@ def extract_ybtour(page, seen):
 
     return products
 
-def extract_hyecho(page, seen):
-    """혜초여행 전용: 목록 로딩 대기 -> 팝업 출발일별 수집 + onclick 기반 안전 폴백"""
+def collect_hyecho_from_json(obj, out_list):
+    if isinstance(obj, dict):
+        gseq = obj.get("goodSeq") or obj.get("goodsSeq") or obj.get("GOOD_SEQ")
+        eseq = obj.get("eventSeq") or obj.get("EVENT_SEQ") or ""
+        if gseq:
+            title = str(
+                obj.get("goodNm") or obj.get("goodsNm") or obj.get("GOOD_NM")
+                or obj.get("eventNm") or obj.get("title") or obj.get("name") or ""
+            ).strip()
+            price_num = 0
+            for k, v in obj.items():
+                if any(w in k.lower() for w in ("price", "amt", "prc", "cost", "fare")):
+                    try:
+                        cand = int(re.sub(r'[^0-9]', '', str(v)))
+                        if 500000 <= cand <= 30000000:
+                            price_num = cand
+                            break
+                    except Exception:
+                        pass
+            dep_raw = ""
+            for k, v in obj.items():
+                if any(w in k.lower() for w in ("dep", "start", "dt", "date", "ymd")) and isinstance(v, (str, int)):
+                    ds = re.sub(r'[^0-9]', '', str(v))
+                    if len(ds) >= 8 and ds.startswith("202"):
+                        dep_raw = f"{ds[:4]}-{ds[4:6]}-{ds[6:8]}"
+                        break
+            if title and price_num >= 500000:
+                url = f"https://www.hyecho.com/goods/goods_view?goodSeq={gseq}"
+                if eseq:
+                    url += f"&eventSeq={eseq}"
+                out_list.append({
+                    "title": title,
+                    "price_num": price_num,
+                    "depart_date": dep_raw,
+                    "url": url
+                })
+        for v in obj.values():
+            collect_hyecho_from_json(v, out_list)
+    elif isinstance(obj, list):
+        for item in obj:
+            collect_hyecho_from_json(item, out_list)
+
+def extract_hyecho(page, api_jsons, seen):
+    """혜초여행 전용: calendarPop 요소 직접 클릭 -> #other_day_popup 수집 + JSON 보조"""
     products = []
     try:
-        page.wait_for_selector("ul.imagethumbnail_list > li > a.imagethumbnail_item", timeout=10000)
+        page.wait_for_selector("a[onclick*='calendarPop']", timeout=10000)
     except Exception:
         pass
 
-    cards = page.locator("ul.imagethumbnail_list > li > a.imagethumbnail_item").all()
+    cards = page.locator("a[onclick*='calendarPop']").all()
+    print(f"[혜초여행 디버그] calendarPop 카드 수: {len(cards)}")
 
     for idx in range(len(cards)):
         try:
-            card = page.locator("ul.imagethumbnail_list > li > a.imagethumbnail_item").nth(idx)
+            card = page.locator("a[onclick*='calendarPop']").nth(idx)
             onclick_attr = (card.get_attribute("onclick") or "").strip()
             om = re.search(r"calendarPop\('(\d+)'\s*,\s*'(\d{8})'\)", onclick_attr)
             good_seq = om.group(1) if om else ""
@@ -744,11 +801,10 @@ def extract_hyecho(page, seen):
             master_pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', card_txt)
             master_price = int(master_pm.group(1).replace(",", "")) if master_pm else 0
 
-            # 팝업 열기
             card.scroll_into_view_if_needed()
             card.click(force=True)
             try:
-                page.wait_for_selector("#other_day_popup a[href*='goods_view']", timeout=4000)
+                page.wait_for_selector("#other_day_popup a[href*='goods_view']", timeout=5000)
             except Exception:
                 page.wait_for_timeout(1500)
 
@@ -774,7 +830,7 @@ def extract_hyecho(page, seen):
                     ltxt = li.inner_text().strip()
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', ltxt)
                     pnum = int(pm.group(1).replace(",", "")) if pm else master_price
-                    if pnum < 1000000 or pnum > 30000000:
+                    if pnum < 500000 or pnum > 30000000:
                         continue
 
                     key = f"{full_link}|{dep_date}|{pnum}"
@@ -799,8 +855,7 @@ def extract_hyecho(page, seen):
                 except Exception:
                     continue
 
-            # 팝업에서 못 긁었더라도 대표 상품으로 안전하게 추가
-            if sub_added == 0 and master_title and master_price >= 1000000 and good_seq:
+            if sub_added == 0 and master_title and master_price >= 500000 and good_seq:
                 fallback_url = f"https://www.hyecho.com/goods/goods_view?goodSeq={good_seq}"
                 key = f"{fallback_url}|{fallback_date}|{master_price}"
                 if key not in seen and not any(ex in master_title for ex in EXCLUDE_KEYWORDS):
@@ -828,6 +883,29 @@ def extract_hyecho(page, seen):
         except Exception:
             page.keyboard.press("Escape")
             continue
+
+    if not products:
+        ev_items = []
+        for data in api_jsons:
+            collect_hyecho_from_json(data, ev_items)
+        for ev in ev_items:
+            key = f"{ev['url']}|{ev['depart_date']}|{ev['price_num']}"
+            if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
+                continue
+            seen.add(key)
+            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
+            products.append({
+                "agency": "혜초여행",
+                "title": ev["title"],
+                "price": f"{ev['price_num']:,}원~",
+                "price_num": ev["price_num"],
+                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
+                "type": trip_type,
+                "airline": airline,
+                "hotel_grade": hotel_grade,
+                "cities": cities,
+                "url": ev["url"]
+            })
 
     return products
 
@@ -1114,7 +1192,7 @@ def scrape_agency(context, agency):
             elif name == "노랑풍선":
                 products = extract_ybtour(page, seen)
             elif name == "혜초여행":
-                products = extract_hyecho(page, seen)
+                products = extract_hyecho(page, api_jsons, seen)
             else:
                 products = extract_generic(page, name, base_domain, api_jsons, seen)
 
