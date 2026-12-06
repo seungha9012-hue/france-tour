@@ -126,10 +126,11 @@
     .rate-stats { font-size: 12px; color: var(--text-sub); font-weight: 500; }
     .chart-box { position: relative; height: 155px; width: 100%; }
 
-    /* 메인 페이지 전환 (TODAY vs 전체) */
+    /* 메인 뷰 전환 (전체 / TODAY / 트렌드 분석) */
     .view-switcher {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 18px;
       background: #e2e8f0;
       padding: 5px;
@@ -143,7 +144,7 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
@@ -161,6 +162,11 @@
       color: #fff;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
     }
+    .view-btn.trend-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
     .view-count {
       font-size: 12px;
       font-weight: 800;
@@ -168,7 +174,8 @@
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.08);
     }
-    .view-btn.today-btn.active .view-count {
+    .view-btn.today-btn.active .view-count,
+    .view-btn.trend-btn.active .view-count {
       background: rgba(255, 255, 255, 0.25);
       color: #fff;
     }
@@ -331,6 +338,7 @@
     .badge-multi { background: var(--amber-soft); color: var(--amber); }
     .badge-air { background: #f1f5f9; color: #475569; }
     .badge-hotel { background: #f5f3ff; color: #7c3aed; }
+    .badge-free { background: #ecfeff; color: #0e7490; }
 
     .new-toggle {
       border: none;
@@ -429,6 +437,96 @@
       font-size: 15px;
       font-weight: 600;
     }
+
+    /* ==================== 트렌드 분석 섹션 ==================== */
+    .trend-section { display: none; }
+    .trend-section.show { display: block; }
+
+    .trend-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .period-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .period-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .period-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .trend-notice {
+      font-size: 12.5px;
+      color: #4338ca;
+      background: var(--primary-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 8px; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-sub); margin-top: 5px; }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .trend-grid { grid-template-columns: 1fr; } }
+
+    .trend-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trend-card.wide { grid-column: 1 / -1; }
+    .trend-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .trend-card p.desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+    .trend-chart-wrap { position: relative; height: 260px; width: 100%; }
   </style>
 </head>
 <body>
@@ -459,7 +557,7 @@
       </div>
     </section>
 
-    <!-- TODAY 신규 / 전체 상품 전용 뷰 전환 -->
+    <!-- 메인 뷰 전환 -->
     <div class="view-switcher">
       <button class="view-btn active" id="btnViewAll" onclick="switchView('all')">
         📦 전체 상품 <span class="view-count" id="countAll">0</span>
@@ -467,77 +565,158 @@
       <button class="view-btn today-btn" id="btnViewToday" onclick="switchView('today')">
         🔥 TODAY 신규 <span class="view-count" id="countToday">0</span>
       </button>
+      <button class="view-btn trend-btn" id="btnViewTrend" onclick="switchView('trend')">
+        📊 트렌드 분석 <span class="view-count" id="countDays">0일</span>
+      </button>
     </div>
 
-    <div class="today-banner" id="todayBanner">
-      <span id="todayBannerText">오늘 새로 등록된 상품만 모아보고 있습니다.</span>
-      <span style="font-size:12px; opacity:0.85;">매일 09:00 ~ 19:00 매시 정각 자동 갱신</span>
-    </div>
-
-    <nav class="agency-tabs" id="agencyTabs"></nav>
-
-    <section class="filter-panel">
-      <div class="date-picker-wrap">
-        <span>📅 출발일</span>
-        <input type="date" id="dateFilter" onchange="onDateChange()" />
-        <button class="btn-clear-date" id="clearDateBtn" onclick="clearDate()">초기화</button>
+    <!-- ==================== 상품 리스트 영역 ==================== -->
+    <div id="listSection">
+      <div class="today-banner" id="todayBanner">
+        <span id="todayBannerText">오늘 새로 등록된 상품만 모아보고 있습니다.</span>
+        <span style="font-size:12px; opacity:0.85;">매일 09:00 ~ 19:00 매시 정각 자동 갱신</span>
       </div>
 
-      <select id="typeFilter" onchange="renderProducts()">
-        <option value="all">일정 전체</option>
-        <option value="프랑스 단독">프랑스 단독</option>
-        <option value="프랑스 멀티">프랑스 멀티</option>
-      </select>
+      <nav class="agency-tabs" id="agencyTabs"></nav>
 
-      <select id="hotelFilter" onchange="renderProducts()">
-        <option value="all">호텔 등급 전체</option>
-        <option value="5성급/특급">5성급/특급</option>
-        <option value="4성급">4성급</option>
-        <option value="3성급">3성급</option>
-        <option value="산장/알베르게">산장/알베르게</option>
-        <option value="등급 미표기">등급 미표기</option>
-      </select>
+      <section class="filter-panel">
+        <div class="date-picker-wrap">
+          <span>📅 출발일</span>
+          <input type="date" id="dateFilter" onchange="onDateChange()" />
+          <button class="btn-clear-date" id="clearDateBtn" onclick="clearDate()">초기화</button>
+        </div>
 
-      <select id="airlineFilter" onchange="renderProducts()">
-        <option value="all">항공사 전체</option>
-      </select>
+        <select id="typeFilter" onchange="renderProducts()">
+          <option value="all">일정 전체</option>
+          <option value="프랑스 단독">프랑스 단독</option>
+          <option value="프랑스 멀티">프랑스 멀티</option>
+        </select>
 
-      <select id="priceFilter" onchange="renderProducts()">
-        <option value="all">금액 전체</option>
-        <option value="under300">300만원 미만</option>
-        <option value="300to500">300만 ~ 500만원</option>
-        <option value="over500">500만원 이상</option>
-      </select>
+        <select id="hotelFilter" onchange="renderProducts()">
+          <option value="all">호텔 등급 전체</option>
+          <option value="5성급/특급">5성급/특급</option>
+          <option value="4성급">4성급</option>
+          <option value="3성급">3성급</option>
+          <option value="산장/알베르게">산장/알베르게</option>
+          <option value="등급 미표기">등급 미표기</option>
+        </select>
 
-      <select id="sortFilter" onchange="renderProducts()">
-        <option value="depart_asc">출발 임박순</option>
-        <option value="new">NEW 우선순</option>
-        <option value="price_asc">낮은 가격순</option>
-        <option value="price_desc">높은 가격순</option>
-      </select>
+        <select id="airlineFilter" onchange="renderProducts()">
+          <option value="all">항공사 전체</option>
+        </select>
 
-      <label class="chk-pill" id="newOnlyWrap">
-        <input type="checkbox" id="newOnly" onchange="renderProducts()" />
-        NEW만 보기
-      </label>
+        <select id="priceFilter" onchange="renderProducts()">
+          <option value="all">금액 전체</option>
+          <option value="under300">300만원 미만</option>
+          <option value="300to500">300만 ~ 500만원</option>
+          <option value="over500">500만원 이상</option>
+        </select>
 
-      <input type="text" id="searchInput" placeholder="도시, 상품명 검색 (예: 몽생미셸, 니스, 산티아고)" oninput="renderProducts()" />
-    </section>
+        <select id="sortFilter" onchange="renderProducts()">
+          <option value="depart_asc">출발 임박순</option>
+          <option value="new">NEW 우선순</option>
+          <option value="price_asc">낮은 가격순</option>
+          <option value="price_desc">높은 가격순</option>
+        </select>
 
-    <div class="result-meta">
-      <span id="filteredCount">검색 결과 0건</span>
-      <span>출발일이 가까운 상품부터 자동 정렬됩니다</span>
+        <label class="chk-pill" id="newOnlyWrap">
+          <input type="checkbox" id="newOnly" onchange="renderProducts()" />
+          NEW만 보기
+        </label>
+
+        <input type="text" id="searchInput" placeholder="도시, 상품명 검색 (예: 몽생미셸, 니스, 산티아고)" oninput="renderProducts()" />
+      </section>
+
+      <div class="result-meta">
+        <span id="filteredCount">검색 결과 0건</span>
+        <span>출발일이 가까운 상품부터 자동 정렬됩니다</span>
+      </div>
+
+      <main class="grid" id="productGrid"></main>
     </div>
 
-    <main class="grid" id="productGrid"></main>
+    <!-- ==================== 트렌드 분석 영역 ==================== -->
+    <section class="trend-section" id="trendSection">
+      <div class="trend-toolbar">
+        <div class="period-group">
+          <button class="period-btn active" data-days="30" onclick="setTrendPeriod(30)">1개월</button>
+          <button class="period-btn" data-days="90" onclick="setTrendPeriod(90)">3개월</button>
+          <button class="period-btn" data-days="180" onclick="setTrendPeriod(180)">6개월</button>
+          <button class="period-btn" data-days="365" onclick="setTrendPeriod(365)">1년</button>
+        </div>
+        <div class="trend-notice" id="trendNotice">매일 스냅샷이 자동 누적되어 장기 트렌드가 그려집니다.</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">현재 최다 분포 권역</div>
+          <div class="kpi-value" id="kpiTopRegion">-</div>
+          <div class="kpi-sub" id="kpiTopRegionSub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">평균 패키지 가격</div>
+          <div class="kpi-value" id="kpiAvgPrice">-</div>
+          <div class="kpi-sub" id="kpiMinPrice">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">자유 포함(세미팩) 비중</div>
+          <div class="kpi-value" id="kpiFreeRatio">-</div>
+          <div class="kpi-sub" id="kpiFreeSub">풀패키지 대비 비율</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">프랑스 단독 vs 멀티</div>
+          <div class="kpi-value" id="kpiSingleRatio">-</div>
+          <div class="kpi-sub" id="kpiSingleSub">-</div>
+        </div>
+      </div>
+
+      <div class="trend-grid">
+        <div class="trend-card">
+          <h3>🗺️ 프랑스 권역별 분포 (전체 vs 기간 내 신규)</h3>
+          <p class="desc">현재 상품 비중(%)과 선택한 기간의 신규 상품 비중(%)을 비교해 지역 쏠림·이동을 확인합니다.</p>
+          <div class="trend-chart-wrap"><canvas id="chartRegionCompare"></canvas></div>
+        </div>
+
+        <div class="trend-card">
+          <h3>💶 패키지 평균가 vs 유로(EUR) 환율 추이</h3>
+          <p class="desc">패키지 평균가(만원)와 유로 환율(원)의 동행·변동 추이를 함께 추적합니다.</p>
+          <div class="trend-chart-wrap"><canvas id="chartPriceRate"></canvas></div>
+        </div>
+
+        <div class="trend-card wide">
+          <h3>📈 권역별 상품 비중 이동 추이</h3>
+          <p class="desc">기간 내 프랑스 5대 권역(파리·남프랑스·노르망디·알자스·알프스/기타)의 비중 변화입니다.</p>
+          <div class="trend-chart-wrap"><canvas id="chartRegionTrend"></canvas></div>
+        </div>
+
+        <div class="trend-card">
+          <h3>🎒 상품 구성 트렌드 (자유 포함 vs 풀패키지 / 단독 비율)</h3>
+          <p class="desc">자유일정 포함(세미팩) 비중과 프랑스 단독 상품 비중의 시계열 변화입니다.</p>
+          <div class="trend-chart-wrap"><canvas id="chartStyleTrend"></canvas></div>
+        </div>
+
+        <div class="trend-card">
+          <h3>🏨 호텔 등급 & ✈️ 항공사 구성 분포</h3>
+          <p class="desc">현재 상품 기준 호텔 등급 분포와 국적기·외항사 비중입니다.</p>
+          <div class="trend-chart-wrap"><canvas id="chartHotelAir"></canvas></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     const OVERRIDE_KEY = "fr_dashboard_new_overrides_v1";
+    const REGIONS = ["파리·일드프랑스", "남프랑스·프로방스", "노르망디·북부", "알자스·동부", "알프스·리옹·기타"];
+    const REGION_COLORS = ["#4f46e5", "#f59e0b", "#10b981", "#ec4899", "#06b6d4"];
+
     let allProducts = [];
-    let currentView = "all"; // "all" | "today"
+    let historyData = [];
+    let currentView = "all"; // "all" | "today" | "trend"
     let selectedAgency = "전체";
+    let trendDays = 30;
+
     let rateChartInstance = null;
+    const trendCharts = {};
 
     function getTodayKst() {
       return new Intl.DateTimeFormat("en-CA", {
@@ -550,10 +729,7 @@
 
     function isTodayProduct(p) {
       const today = getTodayKst();
-      if (p.first_seen && typeof p.first_seen === "string") {
-        return p.first_seen.slice(0, 10) === today;
-      }
-      return false;
+      return Boolean(p.first_seen && typeof p.first_seen === "string" && p.first_seen.slice(0, 10) === today);
     }
 
     function getBaseProducts() {
@@ -564,12 +740,8 @@
       try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
       catch { return {}; }
     }
-    function saveOverrides(map) {
-      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(map));
-    }
-    function getProductKey(p) {
-      return `${p.agency}|${p.title}|${p.depart_date || ""}`;
-    }
+    function saveOverrides(map) { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(map)); }
+    function getProductKey(p) { return `${p.agency}|${p.title}|${p.depart_date || ""}`; }
     function isEffectiveNew(p) {
       const overrides = getOverrides();
       const key = getProductKey(p);
@@ -591,12 +763,30 @@
       selectedAgency = "전체";
       document.getElementById("btnViewAll").classList.toggle("active", view === "all");
       document.getElementById("btnViewToday").classList.toggle("active", view === "today");
-      document.getElementById("todayBanner").classList.toggle("show", view === "today");
-      document.getElementById("todayBannerText").textContent =
-        `🔥 ${getTodayKst()} 오늘 새로 등록된 상품만 모아보고 있습니다.`;
-      renderAgencyTabs();
-      populateAirlines();
-      renderProducts();
+      document.getElementById("btnViewTrend").classList.toggle("active", view === "trend");
+
+      const isTrend = view === "trend";
+      document.getElementById("listSection").style.display = isTrend ? "none" : "block";
+      document.getElementById("trendSection").classList.toggle("show", isTrend);
+
+      if (isTrend) {
+        renderTrends();
+      } else {
+        document.getElementById("todayBanner").classList.toggle("show", view === "today");
+        document.getElementById("todayBannerText").textContent =
+          `🔥 ${getTodayKst()} 오늘 새로 등록된 상품만 모아보고 있습니다.`;
+        renderAgencyTabs();
+        populateAirlines();
+        renderProducts();
+      }
+    }
+
+    function setTrendPeriod(days) {
+      trendDays = days;
+      document.querySelectorAll(".period-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.days) === days);
+      });
+      renderTrends();
     }
 
     function onDateChange() {
@@ -620,20 +810,35 @@
 
     async function loadData() {
       try {
-        const res = await fetch(`data.json?t=${Date.now()}`);
-        const data = await res.json();
+        const [dataRes, histRes] = await Promise.all([
+          fetch(`data.json?t=${Date.now()}`),
+          fetch(`history.json?t=${Date.now()}`).catch(() => null)
+        ]);
+        const data = await dataRes.json();
         allProducts = data.products || [];
+
+        if (histRes && histRes.ok) {
+          const parsed = await histRes.json();
+          historyData = Array.isArray(parsed) ? parsed : [];
+        } else {
+          historyData = [];
+        }
 
         const todayCount = allProducts.filter(isTodayProduct).length;
         document.getElementById("countAll").textContent = allProducts.length;
         document.getElementById("countToday").textContent = todayCount;
+        document.getElementById("countDays").textContent = `${historyData.length}일`;
         document.getElementById("updatedAt").textContent =
           `최근 업데이트: ${data.updated_at || "-"} · 총 ${allProducts.length}개 (오늘 신규 ${todayCount}건)`;
 
         renderRate(data.exchange_rate);
-        renderAgencyTabs();
-        populateAirlines();
-        renderProducts();
+        if (currentView === "trend") {
+          renderTrends();
+        } else {
+          renderAgencyTabs();
+          populateAirlines();
+          renderProducts();
+        }
       } catch (e) {
         document.getElementById("updatedAt").textContent = "데이터를 불러오지 못했습니다.";
       }
@@ -683,6 +888,245 @@
             x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 11 } } },
             y: { grid: { color: "#f1f5f9" }, ticks: { font: { size: 11 } } }
           }
+        }
+      });
+    }
+
+    /* ==================== 트렌드 차트 렌더링 ==================== */
+    function destroyTrendChart(id) {
+      if (trendCharts[id]) {
+        trendCharts[id].destroy();
+        delete trendCharts[id];
+      }
+    }
+
+    function buildLiveFallbackSnapshot() {
+      const region_counts = Object.fromEntries(REGIONS.map(r => [r, 0]));
+      const new_region_counts = Object.fromEntries(REGIONS.map(r => [r, 0]));
+      const type_counts = { "프랑스 단독": 0, "프랑스 멀티": 0 };
+      const hotel_counts = { "5성급/특급": 0, "4성급": 0, "3성급": 0, "산장/알베르게": 0, "등급 미표기": 0 };
+      const airline_groups = { "국적기": 0, "외항사": 0, "미표기": 0 };
+      const style_counts = { "자유 포함(세미팩)": 0, "풀패키지": 0 };
+      const prices = [];
+
+      allProducts.forEach(p => {
+        if (p.price_num > 0) prices.push(p.price_num);
+        const regs = p.regions || ["파리·일드프랑스"];
+        const isToday = isTodayProduct(p);
+        regs.forEach(r => {
+          if (region_counts[r] !== undefined) {
+            region_counts[r]++;
+            if (isToday) new_region_counts[r]++;
+          }
+        });
+        type_counts[p.type || "프랑스 단독"] = (type_counts[p.type || "프랑스 단독"] || 0) + 1;
+        hotel_counts[p.hotel_grade || "등급 미표기"] = (hotel_counts[p.hotel_grade || "등급 미표기"] || 0) + 1;
+        if (["대한항공", "아시아나", "티웨이", "국적기"].includes(p.airline)) airline_groups["국적기"]++;
+        else if (!p.airline || p.airline === "항공사 미표기") airline_groups["미표기"]++;
+        else airline_groups["외항사"]++;
+        const st = p.travel_style || "풀패키지";
+        style_counts[st] = (style_counts[st] || 0) + 1;
+      });
+
+      return {
+        date: getTodayKst(),
+        total_count: allProducts.length,
+        new_count: allProducts.filter(isTodayProduct).length,
+        eur_rate: null,
+        avg_price: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0,
+        min_price: prices.length ? Math.min(...prices) : 0,
+        region_counts, new_region_counts, type_counts, hotel_counts, airline_groups, style_counts
+      };
+    }
+
+    function renderTrends() {
+      const source = historyData.length > 0 ? historyData : [buildLiveFallbackSnapshot()];
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - trendDays);
+      const cutoffStr = cutoff.toISOString().slice(0, 10);
+
+      let filtered = source.filter(h => (h.date || "") >= cutoffStr);
+      if (filtered.length === 0) filtered = source.slice(-1);
+
+      const latest = filtered[filtered.length - 1];
+      document.getElementById("trendNotice").textContent =
+        filtered.length <= 1
+          ? `현재 ${filtered.length}일치 스냅샷이 기록되었습니다. 매일 자동 누적되며 1·3·6·12개월 추이가 쌓입니다.`
+          : `선택 기간(${trendDays}일) 내 총 ${filtered.length}일치 누적 데이터 기준`;
+
+      // KPI 계산
+      const regEntries = REGIONS.map(r => [r, latest.region_counts?.[r] || 0]);
+      const regTotal = regEntries.reduce((s, [, v]) => s + v, 0) || 1;
+      regEntries.sort((a, b) => b[1] - a[1]);
+      document.getElementById("kpiTopRegion").textContent = regEntries[0][0];
+      document.getElementById("kpiTopRegionSub").textContent =
+        `전체 비중 ${Math.round((regEntries[0][1] / regTotal) * 100)}% (${regEntries[0][1]}건)`;
+
+      document.getElementById("kpiAvgPrice").textContent =
+        latest.avg_price ? `${Math.round(latest.avg_price / 10000).toLocaleString()}만원` : "-";
+      document.getElementById("kpiMinPrice").textContent =
+        latest.min_price ? `최저가 ${Math.round(latest.min_price / 10000).toLocaleString()}만원` : "-";
+
+      const freeCnt = latest.style_counts?.["자유 포함(세미팩)"] || 0;
+      const fullCnt = latest.style_counts?.["풀패키지"] || 0;
+      const styleTot = (freeCnt + fullCnt) || 1;
+      document.getElementById("kpiFreeRatio").textContent = `${Math.round((freeCnt / styleTot) * 100)}%`;
+      document.getElementById("kpiFreeSub").textContent = `자유 포함 ${freeCnt}건 / 풀패키지 ${fullCnt}건`;
+
+      const singleCnt = latest.type_counts?.["프랑스 단독"] || 0;
+      const multiCnt = latest.type_counts?.["프랑스 멀티"] || 0;
+      const typeTot = (singleCnt + multiCnt) || 1;
+      document.getElementById("kpiSingleRatio").textContent = `${Math.round((singleCnt / typeTot) * 100)}%`;
+      document.getElementById("kpiSingleSub").textContent = `단독 ${singleCnt}건 · 멀티 ${multiCnt}건`;
+
+      // 1) 권역별 분포 (현재 전체 % vs 기간 내 신규 %)
+      const newRegSum = Object.fromEntries(REGIONS.map(r => [r, 0]));
+      filtered.forEach(h => {
+        REGIONS.forEach(r => { newRegSum[r] += (h.new_region_counts?.[r] || 0); });
+      });
+      const newRegTotal = Object.values(newRegSum).reduce((a, b) => a + b, 0) || 1;
+      const allPct = REGIONS.map(r => Number((((latest.region_counts?.[r] || 0) / regTotal) * 100).toFixed(1)));
+      const newPct = REGIONS.map(r => Number(((newRegSum[r] / newRegTotal) * 100).toFixed(1)));
+
+      destroyTrendChart("regionCompare");
+      trendCharts.regionCompare = new Chart(document.getElementById("chartRegionCompare"), {
+        type: "bar",
+        data: {
+          labels: REGIONS,
+          datasets: [
+            { label: "현재 전체 비중(%)", data: allPct, backgroundColor: "#4f46e5", borderRadius: 6 },
+            { label: "기간 내 신규 비중(%)", data: newPct, backgroundColor: "#f43f5e", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } }
+        }
+      });
+
+      // 2) 패키지 평균가 vs 유로 환율
+      const labels = filtered.map(h => h.date.slice(5));
+      const avgPricesMan = filtered.map(h => h.avg_price ? Math.round(h.avg_price / 10000) : null);
+      const eurRates = filtered.map(h => h.eur_rate || null);
+
+      destroyTrendChart("priceRate");
+      trendCharts.priceRate = new Chart(document.getElementById("chartPriceRate"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "평균 패키지 가격(만원)",
+              data: avgPricesMan,
+              borderColor: "#4f46e5",
+              backgroundColor: "rgba(79,70,229,0.1)",
+              yAxisID: "y",
+              tension: 0.3,
+              borderWidth: 2.5
+            },
+            {
+              label: "유로 환율(원)",
+              data: eurRates,
+              borderColor: "#f59e0b",
+              borderDash: [5, 5],
+              yAxisID: "y1",
+              tension: 0.3,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { position: "left", title: { display: true, text: "만원" } },
+            y1: { position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "원/EUR" } }
+          }
+        }
+      });
+
+      // 3) 권역별 비중 이동 추이
+      const regionDatasets = REGIONS.map((r, i) => ({
+        label: r,
+        data: filtered.map(h => {
+          const tot = REGIONS.reduce((s, k) => s + (h.region_counts?.[k] || 0), 0) || 1;
+          return Number((((h.region_counts?.[r] || 0) / tot) * 100).toFixed(1));
+        }),
+        borderColor: REGION_COLORS[i],
+        backgroundColor: REGION_COLORS[i],
+        tension: 0.3,
+        borderWidth: 2.2
+      }));
+
+      destroyTrendChart("regionTrend");
+      trendCharts.regionTrend = new Chart(document.getElementById("chartRegionTrend"), {
+        type: "line",
+        data: { labels, datasets: regionDatasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } }
+        }
+      });
+
+      // 4) 자유 포함(세미팩) & 프랑스 단독 비중 추이
+      const freeTrend = filtered.map(h => {
+        const f = h.style_counts?.["자유 포함(세미팩)"] || 0;
+        const tot = (f + (h.style_counts?.["풀패키지"] || 0)) || 1;
+        return Number(((f / tot) * 100).toFixed(1));
+      });
+      const singleTrend = filtered.map(h => {
+        const s = h.type_counts?.["프랑스 단독"] || 0;
+        const tot = (s + (h.type_counts?.["프랑스 멀티"] || 0)) || 1;
+        return Number(((s / tot) * 100).toFixed(1));
+      });
+
+      destroyTrendChart("styleTrend");
+      trendCharts.styleTrend = new Chart(document.getElementById("chartStyleTrend"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "자유 포함(세미팩) 비중(%)", data: freeTrend, borderColor: "#0e7490", tension: 0.3, borderWidth: 2.5 },
+            { label: "프랑스 단독 비중(%)", data: singleTrend, borderColor: "#059669", tension: 0.3, borderWidth: 2.5 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + "%" } } }
+        }
+      });
+
+      // 5) 호텔 등급 & 항공사 구성 분포
+      const hotelLabels = ["5성급/특급", "4성급", "3성급", "산장/알베르게", "국적기", "외항사"];
+      const hotelAirValues = [
+        latest.hotel_counts?.["5성급/특급"] || 0,
+        latest.hotel_counts?.["4성급"] || 0,
+        latest.hotel_counts?.["3성급"] || 0,
+        latest.hotel_counts?.["산장/알베르게"] || 0,
+        latest.airline_groups?.["국적기"] || 0,
+        latest.airline_groups?.["외항사"] || 0
+      ];
+
+      destroyTrendChart("hotelAir");
+      trendCharts.hotelAir = new Chart(document.getElementById("chartHotelAir"), {
+        type: "bar",
+        data: {
+          labels: hotelLabels,
+          datasets: [{
+            label: "상품 수(건)",
+            data: hotelAirValues,
+            backgroundColor: ["#7c3aed", "#8b5cf6", "#a78bfa", "#c4b5fd", "#2563eb", "#60a5fa"],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
         }
       });
     }
@@ -748,7 +1192,7 @@
         if (priceVal === "over500" && p.price_num <= 5000000) return false;
         if (newOnly && !isEffectiveNew(p)) return false;
         if (query) {
-          const hay = `${p.title} ${(p.cities || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""}`.toLowerCase();
+          const hay = `${p.title} ${(p.cities || []).join(" ")} ${(p.regions || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -790,6 +1234,9 @@
         const hotelHtml = hotelGrade !== "등급 미표기"
           ? `<span class="badge badge-hotel">🏨 ${escapeHtml(hotelGrade)}</span>`
           : "";
+        const styleHtml = p.travel_style === "자유 포함(세미팩)"
+          ? `<span class="badge badge-free">🎒 자유포함</span>`
+          : "";
         const citiesHtml = (p.cities || []).map(c => `<span class="city-tag">📍 ${escapeHtml(c)}</span>`).join("");
 
         let departHtml = `<div class="depart-box">📅 출발일 미표기</div>`;
@@ -816,6 +1263,7 @@
                   <span class="badge ${typeCls}">${escapeHtml(p.type)}</span>
                   <span class="badge badge-air">✈ ${escapeHtml(p.airline)}</span>
                   ${hotelHtml}
+                  ${styleHtml}
                 </div>
                 <button class="new-toggle ${effectiveNew ? "on" : "off"}" onclick="toggleNew('${encodedKey}')" title="클릭하여 NEW 표시 켜기/끄기">
                   ${effectiveNew ? "NEW" : "+ NEW"}
