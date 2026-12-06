@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06 13:44:44 (KST)",
-  "count": 189,
+  "updated_at": "2026-12-06 14:06:23 (KST)",
+  "count": 182,
   "exchange_rate": {
     "current": 1425.57,
     "high": 1517.02,
@@ -2101,243 +2101,134 @@
       "title": "★판매마감★[동화투자개발/단독행사]『서유럽의 모든 것을 담다』서유럽 3개국(프랑스/스위스/이탈리아) 10일",
       "price": "4,790,000원~",
       "price_num": 4790000,
-      "depart_date": "12-21",
+      "depart_date": "2026-12-21",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261221OZ000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
       "title": "★마감임박★[잔여④석]『서유럽의 모든 것을 담다』서유럽 3개국(프랑스/스위스/이탈리아) 10일",
       "price": "4,690,000원~",
       "price_num": 4690000,
-      "depart_date": "12-22",
+      "depart_date": "2026-12-22",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A261222OZ000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
       "title": "◈확정임박◈『오! 솔레미오(’O Sole Mio) 예술의 길 위에서』서유럽 4개국(영국/프랑스/스위스/이탈리아) 10일",
       "price": "5,690,000원~",
       "price_num": 5690000,
-      "depart_date": "01-18",
+      "depart_date": "2027-01-18",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270118KE000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
       "title": "『오! 솔레미오(’O Sole Mio) 예술의 길 위에서』서유럽 4개국(영국/프랑스/스위스/이탈리아) 10일",
       "price": "5,690,000원~",
       "price_num": 5690000,
-      "depart_date": "01-25",
+      "depart_date": "2027-01-25",
       "type": "프랑스 멀티",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "파리/프랑스 주요도시"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/1492?evtCd=E01A270125KE000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
       "title": "★출발확정★[2027년/황금연휴][KE]『고흐가 들려주는 프로방스 이야기』프랑스 완전일주 11일",
       "price": "8,390,000원~",
       "price_num": 8390000,
-      "depart_date": "04-28",
+      "depart_date": "2027-04-28",
       "type": "프랑스 단독",
       "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "프로방스"
       ],
       "url": "https://lottetour.com/evtDetail/826/854/1000/2798?evtCd=E01A270428KE000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
-      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』 남프랑스 일주 8일",
+      "price": "11,290,000원~",
+      "price_num": 11290000,
+      "depart_date": "",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
+      "cities": [
+        "니스",
+        "프로방스",
+        "마르세유",
+        "모나코",
+        "칸"
+      ],
+      "url": "https://lottetour.com/evtList/826/854/1493/5399?godId=58653",
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "롯데관광",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
       "price": "12,990,000원~",
       "price_num": 12990000,
-      "depart_date": "04-14",
-      "type": "프랑스 멀티",
-      "airline": "루프트한자",
+      "depart_date": "",
+      "type": "프랑스 단독",
+      "airline": "항공사 미표기",
+      "hotel_grade": "등급 미표기",
       "cities": [
+        "파리",
         "니스",
-        "프로방스"
+        "몽생미셸"
       ],
-      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270414LH000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "url": "https://lottetour.com/evtList/826/854/1493/5339?godId=62978",
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "롯데관광",
-      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
-      "price": "13,390,000원~",
-      "price_num": 13390000,
-      "depart_date": "04-21",
-      "type": "프랑스 멀티",
-      "airline": "루프트한자",
-      "cities": [
-        "니스",
-        "프로방스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270421LH000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★출발확정★ [2027년/황금연휴][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
-      "price": "13,990,000원~",
-      "price_num": 13990000,
-      "depart_date": "04-28",
-      "type": "프랑스 멀티",
-      "airline": "루프트한자",
-      "cities": [
-        "니스",
-        "프로방스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270428LH000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★마감임박★[잔여③석][2027년/황금연휴][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
+      "title": "[유럽/아프리카/중동/인도]\n[품격][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』 남프랑스+돌로미티 10일",
       "price": "13,890,000원~",
       "price_num": 13890000,
-      "depart_date": "04-27",
+      "depart_date": "",
       "type": "프랑스 단독",
       "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
       "cities": [
         "니스"
       ],
-      "url": "https://lottetour.com/evtDetail/826/854/1493/5339?evtCd=E01A270427EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,190,000원~",
-      "price_num": 14190000,
-      "depart_date": "06-21",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270621EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★판매마감★[분당점/단독행사][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,290,000원~",
-      "price_num": 14290000,
-      "depart_date": "06-23",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270623EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,090,000원~",
-      "price_num": 14090000,
-      "depart_date": "06-25",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270625EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,090,000원~",
-      "price_num": 14090000,
-      "depart_date": "06-26",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270626EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,190,000원~",
-      "price_num": 14190000,
-      "depart_date": "06-28",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270628EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
-    },
-    {
-      "agency": "롯데관광",
-      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
-      "price": "14,190,000원~",
-      "price_num": 14190000,
-      "depart_date": "06-30",
-      "type": "프랑스 단독",
-      "airline": "에미레이트",
-      "cities": [
-        "니스"
-      ],
-      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270630EK000",
-      "is_new": false,
-      "first_seen": "2026-11-28T13:44:44.544584+09:00",
-      "hotel_grade": "등급 미표기"
+      "url": "https://lottetour.com/evtList/826/854/1000/2792?godId=64994",
+      "first_seen": "2026-12-06T14:06:23.709705+09:00",
+      "is_new": true
     },
     {
       "agency": "한진관광",
