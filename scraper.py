@@ -29,7 +29,7 @@ CITIES = [
     "칸느", "모나코", "에즈", "옹플뢰르", "지베르니", "베르사유", "스트라스부르", "콜마르",
     "샤모니", "안시", "보르도", "생말로", "아를", "루아르", "생폴드방스", "망통", "레보드프로방스",
     "취리히", "인터라켄", "루체른", "체르마트", "제네바", "로마", "베네치아", "피렌체",
-    "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트"
+    "밀라노", "런던", "바르셀로나", "마드리드", "브뤼셀", "암스테르담", "프랑크푸르트", "산티아고"
 ]
 
 AGENCIES = [
@@ -82,6 +82,12 @@ AGENCIES = [
         "mode": "scroll",
         "max_scrolls": 10
     },
+    {
+        "name": "혜초여행",
+        "url": "https://www.hyecho.com/search/search?searchText=%ED%94%84%EB%9E%91%EC%8A%A4",
+        "mode": "scroll",
+        "max_scrolls": 6
+    },
 ]
 
 def fetch_eur_exchange_rate():
@@ -123,6 +129,49 @@ def fetch_eur_exchange_rate():
         print(f"환율 수집 오류: {e}")
         return None
 
+def parse_hotel_grade(text):
+    t = text or ""
+    if re.search(r'5\s*성|특급|특1급|럭셔리\s*호텔|5성급', t):
+        return "5성급/특급"
+    if re.search(r'4\s*성|전일정\s*4성|일급|1급|4성급', t):
+        return "4성급"
+    if re.search(r'3\s*성|이급|2급|3성급', t):
+        return "3성급"
+    if re.search(r'알베르게|산장|롯지|파라도르', t):
+        return "산장/알베르게"
+    return "등급 미표기"
+
+def normalize_date(raw_date, url="", text=""):
+    """출발일을 YYYY-MM-DD 형식으로 통일 (텍스트·URL 코드 보조 추출 포함)"""
+    candidates = [raw_date or "", text or ""]
+    for src in candidates:
+        m = re.search(r'(202[6-9])[.\-/]([01]?\d)[.\-/]([0-3]?\d)', src)
+        if m:
+            return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+        m2 = re.search(r'\b(2[6-9])[.\-/]([01]?\d)[.\-/]([0-3]?\d)\b', src)
+        if m2:
+            return f"20{m2.group(1)}-{int(m2.group(2)):02d}-{int(m2.group(3)):02d}"
+
+    # URL 내 상품코드에서 YYMMDD 추출 (하나투어, 참좋은, 롯데, 노랑풍선, 교원 등)
+    if url:
+        m3 = re.search(r'(?:pkgCd|ProCode|evtCd|evCd|tourCode)=[A-Z0-9_-]*?(2[6-9])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])', url)
+        if m3:
+            return f"20{m3.group(1)}-{m3.group(2)}-{m3.group(3)}"
+        m4 = re.search(r'(202[6-9])(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])', url)
+        if m4:
+            return f"{m4.group(1)}-{m4.group(2)}-{m4.group(3)}"
+
+    # MM-DD / MM/DD 형태만 있는 경우 현재 날짜 기준으로 연도 추정
+    if raw_date:
+        m5 = re.search(r'([01]?\d)[.\-/]([0-3]?\d)', raw_date)
+        if m5:
+            mm, dd = int(m5.group(1)), int(m5.group(2))
+            if 1 <= mm <= 12 and 1 <= dd <= 31:
+                now = datetime.now(timezone(timedelta(hours=9)))
+                yr = now.year if (mm, dd) >= (now.month, now.day) else now.year + 1
+                return f"{yr}-{mm:02d}-{dd:02d}"
+    return ""
+
 def parse_metadata(title, full_text):
     combined = f"{title} {full_text}"
     trip_type = "프랑스 멀티" if any(c in combined for c in OTHER_COUNTRIES) else "프랑스 단독"
@@ -137,7 +186,8 @@ def parse_metadata(title, full_text):
         found_cities.append("칸")
     if not found_cities:
         found_cities = ["파리/프랑스 주요도시"]
-    return trip_type, airline, found_cities[:6]
+    hotel_grade = parse_hotel_grade(combined)
+    return trip_type, airline, found_cities[:6], hotel_grade
 
 def is_valid_title(line):
     if len(line) < 10:
@@ -278,15 +328,16 @@ def extract_modetour(page, api_jsons, seen):
                 if key in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
                     continue
                 seen.add(key)
-                trip_type, airline, cities = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
+                trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
                 products.append({
                     "agency": "모두투어",
                     "title": ev["title"],
                     "price": f"{ev['price_num']:,}원~",
                     "price_num": ev["price_num"],
-                    "depart_date": ev["depart_date"],
+                    "depart_date": normalize_date(ev["depart_date"], ev["url"]),
                     "type": trip_type,
                     "airline": airline,
+                    "hotel_grade": hotel_grade,
                     "cities": cities,
                     "url": ev["url"]
                 })
@@ -306,15 +357,16 @@ def extract_modetour(page, api_jsons, seen):
             if ev["pnum"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
                 continue
             seen.add(ev["pnum"])
-            trip_type, airline, cities = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
+            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], f"{ev['title']} {ev['airline_raw']}")
             products.append({
                 "agency": "모두투어",
                 "title": ev["title"],
                 "price": f"{ev['price_num']:,}원~",
                 "price_num": ev["price_num"],
-                "depart_date": ev["depart_date"],
+                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
                 "type": trip_type,
                 "airline": airline,
+                "hotel_grade": hotel_grade,
                 "cities": cities,
                 "url": ev["url"]
             })
@@ -355,7 +407,6 @@ def collect_kyowon_from_json(obj, out_list):
             collect_kyowon_from_json(item, out_list)
 
 def extract_kyowontour(page, api_jsons, seen):
-    """교원투어 전용: '출발일 선택' 클릭 후 div.dtl-list 및 button.btn-view-schedule-detail에서 data-tour-code 추출 + JSON 보조"""
     products = []
     cards = page.locator("div.list-item[data-master-id]").all()
 
@@ -397,12 +448,11 @@ def extract_kyowontour(page, api_jsons, seen):
                     if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
                         continue
 
-                    dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9]|[01][0-9][.-][0-3][0-9])', rtxt)
-                    dep_date = dm.group(1).replace(".", "-") if dm else ""
+                    full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
+                    dep_date = normalize_date("", full_link, rtxt)
 
                     seen.add(tcode)
-                    full_link = f"https://www.kyowontour.com/goods/goodsEventDetail?tourCode={tcode}&menuCode=&brandId=0"
-                    trip_type, airline, cities = parse_metadata(title, rtxt)
+                    trip_type, airline, cities, hotel_grade = parse_metadata(title, rtxt)
                     products.append({
                         "agency": "교원투어",
                         "title": title,
@@ -411,6 +461,7 @@ def extract_kyowontour(page, api_jsons, seen):
                         "depart_date": dep_date,
                         "type": trip_type,
                         "airline": airline,
+                        "hotel_grade": hotel_grade,
                         "cities": cities,
                         "url": full_link
                     })
@@ -434,15 +485,16 @@ def extract_kyowontour(page, api_jsons, seen):
             if ev["tcode"] in seen or any(ex in ev["title"] for ex in EXCLUDE_KEYWORDS):
                 continue
             seen.add(ev["tcode"])
-            trip_type, airline, cities = parse_metadata(ev["title"], ev["title"])
+            trip_type, airline, cities, hotel_grade = parse_metadata(ev["title"], ev["title"])
             products.append({
                 "agency": "교원투어",
                 "title": ev["title"],
                 "price": f"{ev['price_num']:,}원~",
                 "price_num": ev["price_num"],
-                "depart_date": ev["depart_date"],
+                "depart_date": normalize_date(ev["depart_date"], ev["url"]),
                 "type": trip_type,
                 "airline": airline,
+                "hotel_grade": hotel_grade,
                 "cities": cities,
                 "url": ev["url"]
             })
@@ -450,7 +502,6 @@ def extract_kyowontour(page, api_jsons, seen):
     return products
 
 def extract_hanjintravel(context, page, seen):
-    """한진관광 전용: detail_page를 한 번만 열어 스크롤 후 '일정 자세히보기' 클릭 이동 URL 확보"""
     products = []
     items = page.locator("div.product-list > div.product-item").all()
     detail_page = context.new_page()
@@ -484,11 +535,6 @@ def extract_hanjintravel(context, page, seen):
                         pnum = int(pm.group(1).replace(",", ""))
                         if pnum < 1000000 or pnum > 30000000:
                             continue
-
-                        dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9]|[0-9]{2}\.[0-9]{2}\.[0-9]{2})', ev_txt)
-                        dep_date = dm.group(1).replace(".", "-") if dm else ""
-                        if len(dep_date) == 8:
-                            dep_date = "20" + dep_date
 
                         full_link = page.url
                         try:
@@ -530,11 +576,12 @@ def extract_hanjintravel(context, page, seen):
                         except Exception:
                             pass
 
+                        dep_date = normalize_date("", full_link, ev_txt)
                         key = f"{title}|{dep_date}|{pnum}|{full_link}"
                         if key in seen:
                             continue
                         seen.add(key)
-                        trip_type, airline, cities = parse_metadata(title, ev_txt)
+                        trip_type, airline, cities, hotel_grade = parse_metadata(title, ev_txt)
                         products.append({
                             "agency": "한진관광",
                             "title": title,
@@ -543,6 +590,7 @@ def extract_hanjintravel(context, page, seen):
                             "depart_date": dep_date,
                             "type": trip_type,
                             "airline": airline,
+                            "hotel_grade": hotel_grade,
                             "cities": cities,
                             "url": full_link
                         })
@@ -586,7 +634,6 @@ def decode_ybtour_href(raw_href):
     return h if h.startswith("http") else "https://pkg.ybtour.co.kr" + h
 
 def extract_ybtour(page, seen):
-    """노랑풍선 전용: ul#prdtList의 button.btn_day 클릭 후 tbody#prtdEventList 행 전체 수집"""
     products = []
     btns = page.locator("ul#prdtList button.btn_day, button.btn_day").all()
 
@@ -623,15 +670,13 @@ def extract_ybtour(page, seen):
                     if pnum < 1000000 or pnum > 30000000:
                         continue
 
-                    dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9])', rtxt)
-                    dep_date = dm.group(1).replace(".", "-") if dm else ""
-
+                    dep_date = normalize_date("", full_link, rtxt)
                     key = f"{full_link}|{dep_date}|{pnum}"
                     if key in seen:
                         continue
                     seen.add(key)
 
-                    trip_type, airline, cities = parse_metadata(title, rtxt)
+                    trip_type, airline, cities, hotel_grade = parse_metadata(title, rtxt)
                     products.append({
                         "agency": "노랑풍선",
                         "title": title,
@@ -640,6 +685,7 @@ def extract_ybtour(page, seen):
                         "depart_date": dep_date,
                         "type": trip_type,
                         "airline": airline,
+                        "hotel_grade": hotel_grade,
                         "cities": cities,
                         "url": full_link
                     })
@@ -647,6 +693,85 @@ def extract_ybtour(page, seen):
                     continue
 
             close_btn = page.locator("div.popup_wrap:visible button[class*='close' i], div.popup_wrap:visible a[class*='close' i], .popup_top button").first
+            if close_btn.count() > 0 and close_btn.is_visible():
+                close_btn.click(force=True)
+            else:
+                page.keyboard.press("Escape")
+            page.wait_for_timeout(400)
+        except Exception:
+            page.keyboard.press("Escape")
+            continue
+
+    return products
+
+def extract_hyecho(page, seen):
+    """혜초여행 전용: ul.imagethumbnail_list 클릭 -> #other_day_popup 출발일별 목록 수집"""
+    products = []
+    cards = page.locator("ul.imagethumbnail_list > li > a.imagethumbnail_item").all()
+
+    for idx in range(len(cards)):
+        try:
+            card = page.locator("ul.imagethumbnail_list > li > a.imagethumbnail_item").nth(idx)
+            if not card.is_visible():
+                continue
+            master_title = ""
+            img_loc = card.locator("img[alt]").first
+            if img_loc.count() > 0:
+                master_title = (img_loc.get_attribute("alt") or "").strip()
+            card_txt = card.inner_text().strip()
+            master_pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', card_txt)
+            master_price = int(master_pm.group(1).replace(",", "")) if master_pm else 0
+
+            card.scroll_into_view_if_needed()
+            card.click(force=True)
+            page.wait_for_timeout(1800)
+
+            ev_lis = page.locator("#other_day_popup ul.date_block_box_list > li").all()
+            for li in ev_lis:
+                try:
+                    a_loc = li.locator("a[href*='goods_view']").first
+                    if a_loc.count() == 0:
+                        continue
+                    href = (a_loc.get_attribute("href") or "").strip()
+                    if is_bad_href(href):
+                        continue
+                    full_link = href if href.startswith("http") else "https://www.hyecho.com" + href
+
+                    date_txt = li.locator("p.date_block_title").first.inner_text().strip() if li.locator("p.date_block_title").count() > 0 else ""
+                    dep_date = normalize_date(date_txt, full_link, li.inner_text())
+
+                    title = li.locator("p.date_name_para").first.inner_text().strip() if li.locator("p.date_name_para").count() > 0 else master_title
+                    if not title or any(ex in title for ex in EXCLUDE_KEYWORDS):
+                        continue
+
+                    ltxt = li.inner_text().strip()
+                    pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', ltxt)
+                    pnum = int(pm.group(1).replace(",", "")) if pm else master_price
+                    if pnum < 1000000 or pnum > 30000000:
+                        continue
+
+                    key = f"{full_link}|{dep_date}|{pnum}"
+                    if key in seen:
+                        continue
+                    seen.add(key)
+
+                    trip_type, airline, cities, hotel_grade = parse_metadata(title, f"{card_txt} {ltxt}")
+                    products.append({
+                        "agency": "혜초여행",
+                        "title": title,
+                        "price": f"{pnum:,}원~",
+                        "price_num": pnum,
+                        "depart_date": dep_date,
+                        "type": trip_type,
+                        "airline": airline,
+                        "hotel_grade": hotel_grade,
+                        "cities": cities,
+                        "url": full_link
+                    })
+                except Exception:
+                    continue
+
+            close_btn = page.locator("#other_day_popup a.btn_popup_close").first
             if close_btn.count() > 0 and close_btn.is_visible():
                 close_btn.click(force=True)
             else:
@@ -705,7 +830,6 @@ def extract_lottetour(context, page, base_domain, seen):
                         pnum = int(pm.group(1).replace(",", ""))
                         if pnum < 1000000 or pnum > 30000000:
                             continue
-                        dep_date = dm.group(1).replace("/", "-")
                         lines = [l.strip() for l in rtxt.split('\n') if is_valid_title(l.strip())]
                         sub_title = max(lines, key=len) if lines else m_title
 
@@ -716,11 +840,12 @@ def extract_lottetour(context, page, base_domain, seen):
                             if not is_bad_href(shref):
                                 sub_link = shref if shref.startswith("http") else base_domain + shref
 
+                        dep_date = normalize_date(dm.group(1), sub_link, rtxt)
                         key = f"{sub_title}|{dep_date}|{pnum}"
                         if key in seen:
                             continue
                         seen.add(key)
-                        trip_type, airline, cities = parse_metadata(sub_title, rtxt)
+                        trip_type, airline, cities, hotel_grade = parse_metadata(sub_title, rtxt)
                         products.append({
                             "agency": "롯데관광",
                             "title": sub_title,
@@ -729,6 +854,7 @@ def extract_lottetour(context, page, base_domain, seen):
                             "depart_date": dep_date,
                             "type": trip_type,
                             "airline": airline,
+                            "hotel_grade": hotel_grade,
                             "cities": cities,
                             "url": sub_link
                         })
@@ -740,15 +866,16 @@ def extract_lottetour(context, page, base_domain, seen):
 
             if sub_found == 0 and m_title not in seen:
                 seen.add(m_title)
-                trip_type, airline, cities = parse_metadata(m_title, m_text)
+                trip_type, airline, cities, hotel_grade = parse_metadata(m_title, m_text)
                 products.append({
                     "agency": "롯데관광",
                     "title": m_title,
                     "price": f"{m_price:,}원~",
                     "price_num": m_price,
-                    "depart_date": "",
+                    "depart_date": normalize_date("", m_url, m_text),
                     "type": trip_type,
                     "airline": airline,
+                    "hotel_grade": hotel_grade,
                     "cities": cities,
                     "url": m_url
                 })
@@ -839,16 +966,18 @@ def extract_generic(page, name, base_domain, api_jsons, seen):
             seen.add(title)
 
             full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
-            trip_type, airline, cities = parse_metadata(title, text)
+            dep_date = normalize_date("", full_link, text)
+            trip_type, airline, cities, hotel_grade = parse_metadata(title, text)
 
             products.append({
                 "agency": name,
                 "title": title,
                 "price": f"{price_num:,}원~",
                 "price_num": price_num,
-                "depart_date": "",
+                "depart_date": dep_date,
                 "type": trip_type,
                 "airline": airline,
+                "hotel_grade": hotel_grade,
                 "cities": cities,
                 "url": full_link
             })
@@ -936,6 +1065,8 @@ def scrape_agency(context, agency):
                 products = extract_hanjintravel(context, page, seen)
             elif name == "노랑풍선":
                 products = extract_ybtour(page, seen)
+            elif name == "혜초여행":
+                products = extract_hyecho(page, seen)
             else:
                 products = extract_generic(page, name, base_domain, api_jsons, seen)
 
@@ -994,13 +1125,9 @@ if __name__ == "__main__":
                     key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
                     if key in old_items_map:
                         prev = old_items_map[key]
-                        if prev.get("first_seen"):
-                            fs = prev["first_seen"]
-                        else:
-                            fs = now_iso if prev.get("is_new") else expired_iso
+                        fs = prev.get("first_seen") or (now_iso if prev.get("is_new") else expired_iso)
                     else:
                         fs = now_iso if len(old_items_map) > 0 else expired_iso
-
                     item["first_seen"] = fs
                     item["is_new"] = is_within_7_days(fs, now_dt)
                     all_products.append(item)
@@ -1010,6 +1137,8 @@ if __name__ == "__main__":
                     fs = old_item.get("first_seen") or expired_iso
                     old_item["first_seen"] = fs
                     old_item["is_new"] = is_within_7_days(fs, now_dt)
+                    if not old_item.get("hotel_grade"):
+                        old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
                     all_products.append(old_item)
         browser.close()
 
