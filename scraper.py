@@ -322,20 +322,24 @@ def extract_modetour(page, api_jsons, seen):
     return products
 
 def extract_kyowontour(page, seen):
-    """교원투어 전용: .dtl-view 펼친 후 button.btn-view-schedule-detail의 data-tour-code 직접 추출"""
+    """교원투어 전용: '출발일 선택' 클릭 후 button.btn-view-schedule-detail의 data-tour-code 추출"""
     products = []
     cards = page.locator("div.list-item[data-master-id]").all()
 
     for card in cards:
         try:
+            master_id = (card.get_attribute("data-master-id") or "").strip()
             master_title = card.locator(".tit").first.inner_text().strip() if card.locator(".tit").count() > 0 else ""
-            toggle_btn = card.locator(".dtl-view button, .dtl-view a, .dtl-view").first
+            toggle_btn = card.locator("button:has-text('출발일 선택'), .dtl-view button, .dtl-view a, .dtl-view").first
             if toggle_btn.count() > 0:
                 toggle_btn.scroll_into_view_if_needed()
                 toggle_btn.click(force=True)
-                page.wait_for_timeout(1500)
+                page.wait_for_timeout(2500)
 
             detail_btns = card.locator("button.btn-view-schedule-detail").all()
+            if not detail_btns and master_id:
+                detail_btns = page.locator(f"#detail{master_id} button.btn-view-schedule-detail").all()
+
             for dbtn in detail_btns:
                 try:
                     tcode = (dbtn.get_attribute("data-tour-code") or "").strip()
@@ -346,7 +350,7 @@ def extract_kyowontour(page, seen):
                     if not tcode or tcode in seen:
                         continue
 
-                    row_box = dbtn.locator("xpath=ancestor::*[contains(@class,'dtl-list') or contains(@class,'item') or self::li][1]")
+                    row_box = dbtn.locator("xpath=ancestor::li[1]")
                     rtxt = row_box.inner_text().strip() if row_box.count() > 0 else card.inner_text()
 
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', rtxt)
@@ -393,16 +397,16 @@ def extract_kyowontour(page, seen):
     return products
 
 def extract_hanjintravel(context, page, seen):
-    """한진관광 전용: .product-item에서 '일정 자세히보기' 버튼 클릭 시 이동하는 실제 상세 URL 수집"""
+    """한진관광 전용: SPA 라우팅/새 탭 전환을 모두 감지해 실제 상세 URL 확보"""
     products = []
     items = page.locator("div.product-list > div.product-item").all()
     detail_page = context.new_page()
 
     try:
-        for card in items:
+        for c_idx, card in enumerate(items):
             try:
                 master_title = card.locator(".product-box__title").first.inner_text().strip() if card.locator(".product-box__title").count() > 0 else ""
-                toggle_btn = card.locator("button.btn-more").first
+                toggle_btn = card.locator("button.btn-more, button:has-text('상품 상세 보기')").first
                 is_already_open = "is-active" in (card.get_attribute("class") or "")
                 if not is_already_open and toggle_btn.count() > 0:
                     toggle_btn.scroll_into_view_if_needed()
@@ -410,7 +414,7 @@ def extract_hanjintravel(context, page, seen):
                     page.wait_for_timeout(1500)
 
                 ev_items = card.locator(".product-event__item").all()
-                for ev in ev_items:
+                for e_idx, ev in enumerate(ev_items):
                     try:
                         ev_txt = ev.inner_text().strip()
                         title = ev.locator(".product-event__title").first.inner_text().strip() if ev.locator(".product-event__title").count() > 0 else master_title
@@ -422,35 +426,39 @@ def extract_hanjintravel(context, page, seen):
                         if pnum < 1000000 or pnum > 30000000:
                             continue
 
-                        dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9])', ev_txt)
+                        dm = re.search(r'(202[6-8][.-][01][0-9][.-][0-3][0-9]|[0-9]{2}\.[0-9]{2}\.[0-9]{2})', ev_txt)
                         dep_date = dm.group(1).replace(".", "-") if dm else ""
+                        if len(dep_date) == 8:
+                            dep_date = "20" + dep_date
 
-                        detail_btn = ev.locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
                         full_link = page.url
-                        if detail_btn.count() > 0:
-                            href_attr = (detail_btn.get_attribute("href") or "").strip()
-                            if href_attr and not is_bad_href(href_attr):
-                                full_link = href_attr if href_attr.startswith("http") else "https://www.hanjintravel.com" + href_attr
-                            else:
-                                # 실제 클릭으로 이동하는 URL 확보
-                                try:
-                                    detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
-                                    detail_page.wait_for_timeout(2500)
-                                    c_idx = items.index(card)
-                                    c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
-                                    t_loc = c_loc.locator("button.btn-more").first
-                                    if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
-                                        t_loc.click(force=True)
-                                        detail_page.wait_for_timeout(1200)
-                                    e_idx = ev_items.index(ev)
-                                    b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button:has-text('일정 자세히보기')").first
-                                    if b_loc.count() > 0:
-                                        with detail_page.expect_navigation(wait_until="domcontentloaded", timeout=8000):
-                                            b_loc.click(force=True)
-                                        if "displayDetail" in detail_page.url or "hanjintravel.com" in detail_page.url:
-                                            full_link = detail_page.url
-                                except Exception:
-                                    pass
+                        try:
+                            detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
+                            detail_page.wait_for_timeout(2500)
+                            c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
+                            t_loc = c_loc.locator("button.btn-more, button:has-text('상품 상세 보기')").first
+                            if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
+                                t_loc.click(force=True)
+                                detail_page.wait_for_timeout(1500)
+
+                            b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
+                            if b_loc.count() > 0:
+                                before_pages = len(context.pages)
+                                before_url = detail_page.url
+                                b_loc.click(force=True)
+                                for _ in range(10):
+                                    detail_page.wait_for_timeout(400)
+                                    if len(context.pages) > before_pages:
+                                        new_tab = context.pages[-1]
+                                        new_tab.wait_for_load_state("domcontentloaded", timeout=5000)
+                                        full_link = new_tab.url
+                                        new_tab.close()
+                                        break
+                                    if detail_page.url != before_url:
+                                        full_link = detail_page.url
+                                        break
+                        except Exception:
+                            pass
 
                         key = f"{title}|{dep_date}|{pnum}|{full_link}"
                         if key in seen:
