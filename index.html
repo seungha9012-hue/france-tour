@@ -23,7 +23,6 @@
       --amber: #d97706;
       --amber-soft: #fffbeb;
       --radius-lg: 20px;
-      --radius-md: 12px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
     }
@@ -49,11 +48,7 @@
       gap: 16px;
       margin-bottom: 24px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
       width: 46px;
       height: 46px;
@@ -67,17 +62,8 @@
       letter-spacing: 0.5px;
       box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
     }
-    .brand h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
-    .brand .updated {
-      font-size: 13px;
-      color: var(--text-sub);
-      margin-top: 3px;
-    }
+    .brand h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand .updated { font-size: 13px; color: var(--text-sub); margin-top: 3px; }
     .btn-refresh {
       background: var(--text-main);
       color: #fff;
@@ -140,6 +126,71 @@
     .rate-stats { font-size: 12px; color: var(--text-sub); font-weight: 500; }
     .chart-box { position: relative; height: 155px; width: 100%; }
 
+    /* 메인 페이지 전환 (TODAY vs 전체) */
+    .view-switcher {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      width: fit-content;
+    }
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .view-btn.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .view-btn.today-btn.active {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+    }
+    .view-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .view-btn.today-btn.active .view-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* TODAY 배너 */
+    .today-banner {
+      display: none;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      color: #9f1239;
+      font-size: 13.5px;
+      font-weight: 700;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .today-banner.show { display: flex; }
+
     /* 여행사 탭 */
     .agency-tabs {
       display: flex;
@@ -191,13 +242,9 @@
       color: var(--text-main);
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
     }
     .filter-panel select:focus,
-    .filter-panel input:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
+    .filter-panel input:focus { border-color: var(--primary); background: #fff; }
     .date-picker-wrap {
       display: inline-flex;
       align-items: center;
@@ -208,12 +255,7 @@
       padding: 3px 8px 3px 10px;
     }
     .date-picker-wrap span { font-size: 12px; font-weight: 700; color: var(--text-sub); }
-    .date-picker-wrap input[type="date"] {
-      border: none;
-      background: transparent;
-      padding: 5px 2px;
-      cursor: pointer;
-    }
+    .date-picker-wrap input[type="date"] { border: none; background: transparent; padding: 5px 2px; cursor: pointer; }
     .btn-clear-date {
       border: none;
       background: #e2e8f0;
@@ -226,7 +268,6 @@
       display: none;
     }
     .btn-clear-date.show { display: inline-block; }
-
     .filter-panel input[type="text"] { flex: 1; min-width: 200px; font-weight: 500; }
 
     .chk-pill {
@@ -244,7 +285,6 @@
       user-select: none;
     }
 
-    /* 결과 카운트 바 */
     .result-meta {
       display: flex;
       justify-content: space-between;
@@ -275,11 +315,7 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #c7d2fe;
-    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #c7d2fe; }
 
     .card-top {
       display: flex;
@@ -289,13 +325,7 @@
       margin-bottom: 12px;
     }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 7px;
-      letter-spacing: -0.01em;
-    }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; }
     .badge-agency { background: var(--primary-soft); color: var(--primary); }
     .badge-single { background: var(--emerald-soft); color: var(--emerald); }
     .badge-multi { background: var(--amber-soft); color: var(--amber); }
@@ -310,7 +340,6 @@
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.15s ease;
     }
     .new-toggle.on {
       background: linear-gradient(135deg, #f43f5e, #e11d48);
@@ -322,7 +351,6 @@
       color: #94a3b8;
       border: 1px dashed #cbd5e1;
     }
-    .new-toggle:hover { opacity: 0.88; }
 
     .card-title {
       font-size: 15.5px;
@@ -333,7 +361,6 @@
       word-break: keep-all;
     }
 
-    /* 출발일 배너 */
     .depart-box {
       display: inline-flex;
       align-items: center;
@@ -347,11 +374,7 @@
       color: #334155;
       margin-bottom: 12px;
     }
-    .depart-box.urgent {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      color: #be123c;
-    }
+    .depart-box.urgent { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
     .dday-chip {
       background: #0f172a;
       color: #fff;
@@ -362,12 +385,7 @@
     }
     .depart-box.urgent .dday-chip { background: #e11d48; }
 
-    .cities {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 18px;
-    }
+    .cities { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 18px; }
     .city-tag {
       font-size: 11px;
       font-weight: 600;
@@ -385,12 +403,7 @@
       padding-top: 14px;
       border-top: 1px solid #f1f5f9;
     }
-    .price {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-    }
+    .price { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-main); }
     .link-btn {
       display: inline-flex;
       align-items: center;
@@ -402,7 +415,6 @@
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
-      transition: background 0.15s, color 0.15s;
     }
     .link-btn:hover { background: var(--primary); color: #fff; }
 
@@ -447,6 +459,21 @@
       </div>
     </section>
 
+    <!-- TODAY 신규 / 전체 상품 전용 뷰 전환 -->
+    <div class="view-switcher">
+      <button class="view-btn active" id="btnViewAll" onclick="switchView('all')">
+        📦 전체 상품 <span class="view-count" id="countAll">0</span>
+      </button>
+      <button class="view-btn today-btn" id="btnViewToday" onclick="switchView('today')">
+        🔥 TODAY 신규 <span class="view-count" id="countToday">0</span>
+      </button>
+    </div>
+
+    <div class="today-banner" id="todayBanner">
+      <span id="todayBannerText">오늘 새로 등록된 상품만 모아보고 있습니다.</span>
+      <span style="font-size:12px; opacity:0.85;">매일 09:00 ~ 19:00 매시 정각 자동 갱신</span>
+    </div>
+
     <nav class="agency-tabs" id="agencyTabs"></nav>
 
     <section class="filter-panel">
@@ -489,7 +516,7 @@
         <option value="price_desc">높은 가격순</option>
       </select>
 
-      <label class="chk-pill">
+      <label class="chk-pill" id="newOnlyWrap">
         <input type="checkbox" id="newOnly" onchange="renderProducts()" />
         NEW만 보기
       </label>
@@ -508,8 +535,30 @@
   <script>
     const OVERRIDE_KEY = "fr_dashboard_new_overrides_v1";
     let allProducts = [];
+    let currentView = "all"; // "all" | "today"
     let selectedAgency = "전체";
     let rateChartInstance = null;
+
+    function getTodayKst() {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    }
+
+    function isTodayProduct(p) {
+      const today = getTodayKst();
+      if (p.first_seen && typeof p.first_seen === "string") {
+        return p.first_seen.slice(0, 10) === today;
+      }
+      return false;
+    }
+
+    function getBaseProducts() {
+      return currentView === "today" ? allProducts.filter(isTodayProduct) : allProducts;
+    }
 
     function getOverrides() {
       try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
@@ -537,6 +586,19 @@
       renderProducts();
     }
 
+    function switchView(view) {
+      currentView = view;
+      selectedAgency = "전체";
+      document.getElementById("btnViewAll").classList.toggle("active", view === "all");
+      document.getElementById("btnViewToday").classList.toggle("active", view === "today");
+      document.getElementById("todayBanner").classList.toggle("show", view === "today");
+      document.getElementById("todayBannerText").textContent =
+        `🔥 ${getTodayKst()} 오늘 새로 등록된 상품만 모아보고 있습니다.`;
+      renderAgencyTabs();
+      populateAirlines();
+      renderProducts();
+    }
+
     function onDateChange() {
       const val = document.getElementById("dateFilter").value;
       document.getElementById("clearDateBtn").classList.toggle("show", Boolean(val));
@@ -553,8 +615,7 @@
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const target = new Date(dateStr + "T00:00:00");
-      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      return diff;
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
     }
 
     async function loadData() {
@@ -563,8 +624,11 @@
         const data = await res.json();
         allProducts = data.products || [];
 
+        const todayCount = allProducts.filter(isTodayProduct).length;
+        document.getElementById("countAll").textContent = allProducts.length;
+        document.getElementById("countToday").textContent = todayCount;
         document.getElementById("updatedAt").textContent =
-          `최근 업데이트: ${data.updated_at || "-"} · 총 ${allProducts.length}개 상품`;
+          `최근 업데이트: ${data.updated_at || "-"} · 총 ${allProducts.length}개 (오늘 신규 ${todayCount}건)`;
 
         renderRate(data.exchange_rate);
         renderAgencyTabs();
@@ -624,11 +688,12 @@
     }
 
     function renderAgencyTabs() {
-      const counts = { "전체": allProducts.length };
-      allProducts.forEach(p => { counts[p.agency] = (counts[p.agency] || 0) + 1; });
+      const base = getBaseProducts();
+      const counts = { "전체": base.length };
+      base.forEach(p => { counts[p.agency] = (counts[p.agency] || 0) + 1; });
       const order = ["전체", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어", "노랑풍선", "혜초여행"];
       document.getElementById("agencyTabs").innerHTML = order
-        .filter(name => name === "전체" || counts[name] !== undefined)
+        .filter(name => name === "전체" || (counts[name] || 0) > 0)
         .map(name => `
           <button class="tab-btn ${selectedAgency === name ? "active" : ""}" onclick="selectAgency('${name}')">
             ${name} (${counts[name] || 0})
@@ -643,9 +708,10 @@
     }
 
     function populateAirlines() {
+      const base = getBaseProducts();
       const sel = document.getElementById("airlineFilter");
       const current = sel.value;
-      const set = new Set(allProducts.map(p => p.airline).filter(Boolean));
+      const set = new Set(base.map(p => p.airline).filter(Boolean));
       sel.innerHTML = `<option value="all">항공사 전체</option>` +
         Array.from(set).sort().map(a => `<option value="${a}">${a}</option>`).join("");
       if (Array.from(set).includes(current)) sel.value = current;
@@ -660,6 +726,7 @@
     }
 
     function renderProducts() {
+      const base = getBaseProducts();
       const dateVal = document.getElementById("dateFilter").value;
       const typeVal = document.getElementById("typeFilter").value;
       const hotelVal = document.getElementById("hotelFilter").value;
@@ -669,7 +736,7 @@
       const newOnly = document.getElementById("newOnly").checked;
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      let list = allProducts.filter(p => {
+      let list = base.filter(p => {
         if (selectedAgency !== "전체" && p.agency !== selectedAgency) return false;
         if (dateVal && p.depart_date !== dateVal) return false;
         if (typeVal !== "all" && p.type !== typeVal) return false;
@@ -702,11 +769,16 @@
         list.sort((a, b) => (isEffectiveNew(b) ? 1 : 0) - (isEffectiveNew(a) ? 1 : 0));
       }
 
-      document.getElementById("filteredCount").textContent = `검색 결과 ${list.length}건`;
+      document.getElementById("filteredCount").textContent =
+        `${currentView === "today" ? "오늘 신규 " : ""}검색 결과 ${list.length}건`;
 
       const grid = document.getElementById("productGrid");
       if (list.length === 0) {
-        grid.innerHTML = `<div class="empty">선택한 조건에 맞는 프랑스 패키지 상품이 없습니다.</div>`;
+        grid.innerHTML = `<div class="empty">${
+          currentView === "today"
+            ? "오늘 새로 등록된 상품이 아직 없거나 선택한 필터 조건에 맞는 상품이 없습니다."
+            : "선택한 조건에 맞는 프랑스 패키지 상품이 없습니다."
+        }</div>`;
         return;
       }
 
@@ -762,6 +834,8 @@
       }).join("");
     }
 
+    // 30분마다 화면 데이터 자동 갱신
+    setInterval(loadData, 30 * 60 * 1000);
     loadData();
   </script>
 </body>
