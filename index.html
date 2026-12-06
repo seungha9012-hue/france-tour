@@ -3,165 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FR 프랑스 패키지 여행 통합 대시보드</title>
+  <title>FR · 프랑스 패키지 인텔리전스 대시보드</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: #f4f6f9;
-      color: #1f2937;
-      padding: 28px 20px 60px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #eef2ff 0%, #f8fafc 38%, #f8fafc 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 28px 20px 80px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1280px; margin: 0 auto; }
-    .header {
+
+    .container { max-width: 1320px; margin: 0 auto; }
+
+    /* 상단 헤더 */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
-    .header h1 { font-size: 24px; font-weight: 800; color: #111827; }
-    .header .updated { font-size: 13px; color: #6b7280; margin-top: 4px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.28);
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+    .brand .updated {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
     .btn-refresh {
-      background: #2563eb;
+      background: var(--text-main);
       color: #fff;
       border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-    }
-    .btn-refresh:hover { background: #1d4ed8; }
-
-    /* 환율 카드 */
-    .rate-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 22px 24px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 24px;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 22px;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
-    @media (max-width: 820px) { .rate-card { grid-template-columns: 1fr; } }
-    .rate-title { font-size: 14px; font-weight: 700; color: #374151; margin-bottom: 8px; }
-    .rate-main { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-    .rate-value { font-size: 30px; font-weight: 800; color: #111827; }
-    .rate-diff { font-size: 14px; font-weight: 700; }
-    .rate-diff.down { color: #2563eb; }
-    .rate-diff.up { color: #dc2626; }
+    .btn-refresh:hover { background: #1e293b; transform: translateY(-1px); }
+
+    /* 벤토 환율 카드 */
+    .bento-rate {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .bento-rate { grid-template-columns: 1fr; } }
+    .rate-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .rate-main { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .rate-value { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+    .rate-diff { font-size: 14px; font-weight: 700; padding: 3px 9px; border-radius: 8px; }
+    .rate-diff.down { color: #2563eb; background: #eff6ff; }
+    .rate-diff.up { color: #e11d48; background: #fff1f2; }
     .rate-summary {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
       background: #f8fafc;
-      border-left: 3px solid #3b82f6;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #374151;
-      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-bottom: 10px;
     }
-    .rate-stats { font-size: 12px; color: #6b7280; }
-    .chart-box { position: relative; height: 150px; width: 100%; }
+    .rate-stats { font-size: 12px; color: var(--text-sub); font-weight: 500; }
+    .chart-box { position: relative; height: 155px; width: 100%; }
 
     /* 여행사 탭 */
     .agency-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .tab-btn {
-      background: #fff;
-      border: 1px solid #e5e7eb;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 8px 15px;
       font-size: 13px;
       font-weight: 600;
-      color: #374151;
+      color: #475569;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .tab-btn:hover { border-color: #cbd5e1; background: #f1f5f9; }
     .tab-btn.active {
-      background: #111827;
+      background: var(--primary);
       color: #fff;
-      border-color: #111827;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
-    /* 필터 바 */
-    .filter-bar {
+    /* 필터 패널 */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
-    .filter-bar select, .filter-bar input[type="text"] {
-      background: #fff;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      padding: 8px 12px;
+    .filter-panel select,
+    .filter-panel input[type="text"],
+    .filter-panel input[type="date"] {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 13px;
-      color: #111827;
+      font-weight: 600;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .filter-bar input[type="text"] { flex: 1; min-width: 220px; }
-    .chk-wrap {
+    .filter-panel select:focus,
+    .filter-panel input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .date-picker-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 3px 8px 3px 10px;
+    }
+    .date-picker-wrap span { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .date-picker-wrap input[type="date"] {
+      border: none;
+      background: transparent;
+      padding: 5px 2px;
       cursor: pointer;
-      padding: 6px 4px;
+    }
+    .btn-clear-date {
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .btn-clear-date.show { display: inline-block; }
+
+    .filter-panel input[type="text"] { flex: 1; min-width: 200px; font-weight: 500; }
+
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff1f2;
+      color: var(--danger);
+      border: 1px solid #fecdd3;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
     }
 
-    /* 상품 카드 그리드 */
+    /* 결과 카운트 바 */
+    .result-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* 카드 그리드 */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
-    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid #eef2f7;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #c7d2fe;
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      letter-spacing: -0.01em;
     }
-    .badge-agency { background: #eff6ff; color: #1d4ed8; }
-    .badge-single { background: #ecfdf5; color: #047857; }
-    .badge-multi { background: #fef3c7; color: #b45309; }
-    .badge-air { background: #f3f4f6; color: #4b5563; }
+    .badge-agency { background: var(--primary-soft); color: var(--primary); }
+    .badge-single { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-multi { background: var(--amber-soft); color: var(--amber); }
+    .badge-air { background: #f1f5f9; color: #475569; }
+    .badge-hotel { background: #f5f3ff; color: #7c3aed; }
 
-    /* 수동 NEW 토글 버튼 */
     .new-toggle {
       border: none;
       border-radius: 999px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
@@ -169,81 +313,128 @@
       transition: all 0.15s ease;
     }
     .new-toggle.on {
-      background: #ef4444;
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
       color: #fff;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.28);
     }
     .new-toggle.off {
-      background: #f3f4f6;
-      color: #9ca3af;
-      border: 1px dashed #d1d5db;
+      background: #f8fafc;
+      color: #94a3b8;
+      border: 1px dashed #cbd5e1;
     }
-    .new-toggle:hover { opacity: 0.85; }
+    .new-toggle:hover { opacity: 0.88; }
 
     .card-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
-      line-height: 1.45;
-      color: #111827;
-      margin-bottom: 8px;
+      line-height: 1.48;
+      color: var(--text-main);
+      margin-bottom: 12px;
       word-break: keep-all;
     }
-    .card-date {
-      font-size: 12px;
-      color: #6b7280;
-      margin-bottom: 10px;
+
+    /* 출발일 배너 */
+    .depart-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
     }
+    .depart-box.urgent {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+    .dday-chip {
+      background: #0f172a;
+      color: #fff;
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .depart-box.urgent .dday-chip { background: #e11d48; }
+
     .cities {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .city-tag {
       font-size: 11px;
+      font-weight: 600;
       background: #f8fafc;
-      border: 1px solid #e5e7eb;
-      color: #4b5563;
-      padding: 2px 7px;
-      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
+
     .card-bottom {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
     }
-    .price { font-size: 18px; font-weight: 800; color: #dc2626; }
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
     .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
-      color: #2563eb;
       text-decoration: none;
+      transition: background 0.15s, color 0.15s;
     }
-    .link-btn:hover { text-decoration: underline; }
+    .link-btn:hover { background: var(--primary); color: #fff; }
+
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 60px 20px;
-      color: #6b7280;
-      background: #fff;
-      border-radius: 14px;
+      padding: 72px 20px;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <div>
-        <h1>FR 프랑스 패키지 여행 통합 대시보드</h1>
-        <div class="updated" id="updatedAt">데이터 불러오는 중...</div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">FR</div>
+        <div>
+          <h1>프랑스 패키지 인텔리전스</h1>
+          <div class="updated" id="updatedAt">실시간 데이터 불러오는 중...</div>
+        </div>
       </div>
-      <button class="btn-refresh" onclick="loadData()">화면 새로고침</button>
-    </div>
+      <button class="btn-refresh" onclick="loadData()">↻ 화면 새로고침</button>
+    </header>
 
-    <div class="rate-card" id="rateCard" style="display:none;">
+    <section class="bento-rate" id="rateCard" style="display:none;">
       <div>
-        <div class="rate-title">💶 최근 1개월 유로(EUR) 환율 동향</div>
+        <div class="rate-label">💶 EUR / KRW · 최근 30일</div>
         <div class="rate-main">
           <span class="rate-value" id="rateCurrent">-</span>
           <span class="rate-diff" id="rateDiff">-</span>
@@ -254,38 +445,64 @@
       <div class="chart-box">
         <canvas id="rateChart"></canvas>
       </div>
-    </div>
+    </section>
 
-    <div class="agency-tabs" id="agencyTabs"></div>
+    <nav class="agency-tabs" id="agencyTabs"></nav>
 
-    <div class="filter-bar">
+    <section class="filter-panel">
+      <div class="date-picker-wrap">
+        <span>📅 출발일</span>
+        <input type="date" id="dateFilter" onchange="onDateChange()" />
+        <button class="btn-clear-date" id="clearDateBtn" onclick="clearDate()">초기화</button>
+      </div>
+
       <select id="typeFilter" onchange="renderProducts()">
-        <option value="all">일정 전체 (단독/멀티)</option>
+        <option value="all">일정 전체</option>
         <option value="프랑스 단독">프랑스 단독</option>
         <option value="프랑스 멀티">프랑스 멀티</option>
       </select>
+
+      <select id="hotelFilter" onchange="renderProducts()">
+        <option value="all">호텔 등급 전체</option>
+        <option value="5성급/특급">5성급/특급</option>
+        <option value="4성급">4성급</option>
+        <option value="3성급">3성급</option>
+        <option value="산장/알베르게">산장/알베르게</option>
+        <option value="등급 미표기">등급 미표기</option>
+      </select>
+
       <select id="airlineFilter" onchange="renderProducts()">
         <option value="all">항공사 전체</option>
       </select>
+
       <select id="priceFilter" onchange="renderProducts()">
         <option value="all">금액 전체</option>
         <option value="under300">300만원 미만</option>
         <option value="300to500">300만 ~ 500만원</option>
         <option value="over500">500만원 이상</option>
       </select>
+
       <select id="sortFilter" onchange="renderProducts()">
-        <option value="new">NEW / 기본순</option>
+        <option value="depart_asc">출발 임박순</option>
+        <option value="new">NEW 우선순</option>
         <option value="price_asc">낮은 가격순</option>
         <option value="price_desc">높은 가격순</option>
       </select>
-      <label class="chk-wrap">
+
+      <label class="chk-pill">
         <input type="checkbox" id="newOnly" onchange="renderProducts()" />
         NEW만 보기
       </label>
-      <input type="text" id="searchInput" placeholder="도시, 상품명 검색 (예: 몽생미셸, 니스)" oninput="renderProducts()" />
+
+      <input type="text" id="searchInput" placeholder="도시, 상품명 검색 (예: 몽생미셸, 니스, 산티아고)" oninput="renderProducts()" />
+    </section>
+
+    <div class="result-meta">
+      <span id="filteredCount">검색 결과 0건</span>
+      <span>출발일이 가까운 상품부터 자동 정렬됩니다</span>
     </div>
 
-    <div class="grid" id="productGrid"></div>
+    <main class="grid" id="productGrid"></main>
   </div>
 
   <script>
@@ -295,30 +512,21 @@
     let rateChartInstance = null;
 
     function getOverrides() {
-      try {
-        return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
+      catch { return {}; }
     }
-
     function saveOverrides(map) {
       localStorage.setItem(OVERRIDE_KEY, JSON.stringify(map));
     }
-
     function getProductKey(p) {
       return `${p.agency}|${p.title}|${p.depart_date || ""}`;
     }
-
     function isEffectiveNew(p) {
       const overrides = getOverrides();
       const key = getProductKey(p);
-      if (typeof overrides[key] === "boolean") {
-        return overrides[key];
-      }
+      if (typeof overrides[key] === "boolean") return overrides[key];
       return Boolean(p.is_new);
     }
-
     function toggleNew(encodedKey) {
       const key = decodeURIComponent(encodedKey);
       const target = allProducts.find(p => getProductKey(p) === key);
@@ -329,6 +537,26 @@
       renderProducts();
     }
 
+    function onDateChange() {
+      const val = document.getElementById("dateFilter").value;
+      document.getElementById("clearDateBtn").classList.toggle("show", Boolean(val));
+      renderProducts();
+    }
+    function clearDate() {
+      document.getElementById("dateFilter").value = "";
+      document.getElementById("clearDateBtn").classList.remove("show");
+      renderProducts();
+    }
+
+    function getDday(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + "T00:00:00");
+      const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      return diff;
+    }
+
     async function loadData() {
       try {
         const res = await fetch(`data.json?t=${Date.now()}`);
@@ -336,7 +564,7 @@
         allProducts = data.products || [];
 
         document.getElementById("updatedAt").textContent =
-          `최근 업데이트: ${data.updated_at || "-"} (패키지 총 ${allProducts.length}건)`;
+          `최근 업데이트: ${data.updated_at || "-"} · 총 ${allProducts.length}개 상품`;
 
         renderRate(data.exchange_rate);
         renderAgencyTabs();
@@ -349,10 +577,7 @@
 
     function renderRate(rate) {
       const card = document.getElementById("rateCard");
-      if (!rate || !rate.history) {
-        card.style.display = "none";
-        return;
-      }
+      if (!rate || !rate.history) { card.style.display = "none"; return; }
       card.style.display = "grid";
       document.getElementById("rateCurrent").textContent = `${Number(rate.current).toLocaleString()}원`;
       const diffEl = document.getElementById("rateDiff");
@@ -361,23 +586,29 @@
       diffEl.textContent = `${isUp ? "▲" : "▼"} ${Math.abs(rate.diff).toLocaleString()}원 (${rate.diff_pct > 0 ? "+" : ""}${rate.diff_pct}%)`;
       document.getElementById("rateSummary").textContent = rate.summary || "";
       document.getElementById("rateStats").textContent =
-        `최고: ${Number(rate.high).toLocaleString()}원 · 최저: ${Number(rate.low).toLocaleString()}원 · 30일 평균: ${Number(rate.avg).toLocaleString()}원`;
+        `최고 ${Number(rate.high).toLocaleString()}원 · 최저 ${Number(rate.low).toLocaleString()}원 · 30일 평균 ${Number(rate.avg).toLocaleString()}원`;
 
       const labels = rate.history.map(h => h.date.slice(5));
       const values = rate.history.map(h => h.rate);
       const ctx = document.getElementById("rateChart").getContext("2d");
       if (rateChartInstance) rateChartInstance.destroy();
+      const grad = ctx.createLinearGradient(0, 0, 0, 150);
+      grad.addColorStop(0, "rgba(79, 70, 229, 0.22)");
+      grad.addColorStop(1, "rgba(79, 70, 229, 0.0)");
+
       rateChartInstance = new Chart(ctx, {
         type: "line",
         data: {
           labels,
           datasets: [{
             data: values,
-            borderColor: "#2563eb",
-            backgroundColor: "rgba(37, 99, 235, 0.08)",
+            borderColor: "#4f46e5",
+            borderWidth: 2.5,
+            backgroundColor: grad,
             fill: true,
-            tension: 0.25,
-            pointRadius: 2
+            tension: 0.35,
+            pointRadius: 2.5,
+            pointBackgroundColor: "#4f46e5"
           }]
         },
         options: {
@@ -386,7 +617,7 @@
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 11 } } },
-            y: { ticks: { font: { size: 11 } } }
+            y: { grid: { color: "#f1f5f9" }, ticks: { font: { size: 11 } } }
           }
         }
       });
@@ -394,12 +625,9 @@
 
     function renderAgencyTabs() {
       const counts = { "전체": allProducts.length };
-      allProducts.forEach(p => {
-        counts[p.agency] = (counts[p.agency] || 0) + 1;
-      });
-      const order = ["전체", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어", "노랑풍선"];
-      const tabsEl = document.getElementById("agencyTabs");
-      tabsEl.innerHTML = order
+      allProducts.forEach(p => { counts[p.agency] = (counts[p.agency] || 0) + 1; });
+      const order = ["전체", "하나투어", "모두투어", "롯데관광", "한진관광", "참좋은여행", "교원투어", "내일투어", "노랑풍선", "혜초여행"];
+      document.getElementById("agencyTabs").innerHTML = order
         .filter(name => name === "전체" || counts[name] !== undefined)
         .map(name => `
           <button class="tab-btn ${selectedAgency === name ? "active" : ""}" onclick="selectAgency('${name}')">
@@ -432,7 +660,9 @@
     }
 
     function renderProducts() {
+      const dateVal = document.getElementById("dateFilter").value;
       const typeVal = document.getElementById("typeFilter").value;
+      const hotelVal = document.getElementById("hotelFilter").value;
       const airVal = document.getElementById("airlineFilter").value;
       const priceVal = document.getElementById("priceFilter").value;
       const sortVal = document.getElementById("sortFilter").value;
@@ -441,20 +671,30 @@
 
       let list = allProducts.filter(p => {
         if (selectedAgency !== "전체" && p.agency !== selectedAgency) return false;
+        if (dateVal && p.depart_date !== dateVal) return false;
         if (typeVal !== "all" && p.type !== typeVal) return false;
+        const pHotel = p.hotel_grade || "등급 미표기";
+        if (hotelVal !== "all" && pHotel !== hotelVal) return false;
         if (airVal !== "all" && p.airline !== airVal) return false;
         if (priceVal === "under300" && p.price_num >= 3000000) return false;
         if (priceVal === "300to500" && (p.price_num < 3000000 || p.price_num > 5000000)) return false;
         if (priceVal === "over500" && p.price_num <= 5000000) return false;
         if (newOnly && !isEffectiveNew(p)) return false;
         if (query) {
-          const hay = `${p.title} ${(p.cities || []).join(" ")} ${p.agency} ${p.airline}`.toLowerCase();
+          const hay = `${p.title} ${(p.cities || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
       });
 
-      if (sortVal === "price_asc") {
+      if (sortVal === "depart_asc") {
+        list.sort((a, b) => {
+          const da = a.depart_date || "9999-99-99";
+          const db = b.depart_date || "9999-99-99";
+          if (da !== db) return da.localeCompare(db);
+          return (a.price_num || 0) - (b.price_num || 0);
+        });
+      } else if (sortVal === "price_asc") {
         list.sort((a, b) => (a.price_num || 0) - (b.price_num || 0));
       } else if (sortVal === "price_desc") {
         list.sort((a, b) => (b.price_num || 0) - (a.price_num || 0));
@@ -462,9 +702,11 @@
         list.sort((a, b) => (isEffectiveNew(b) ? 1 : 0) - (isEffectiveNew(a) ? 1 : 0));
       }
 
+      document.getElementById("filteredCount").textContent = `검색 결과 ${list.length}건`;
+
       const grid = document.getElementById("productGrid");
       if (list.length === 0) {
-        grid.innerHTML = `<div class="empty">조건에 맞는 프랑스 패키지 상품이 없습니다.</div>`;
+        grid.innerHTML = `<div class="empty">선택한 조건에 맞는 프랑스 패키지 상품이 없습니다.</div>`;
         return;
       }
 
@@ -472,31 +714,50 @@
         const effectiveNew = isEffectiveNew(p);
         const encodedKey = encodeURIComponent(getProductKey(p));
         const typeCls = p.type === "프랑스 단독" ? "badge-single" : "badge-multi";
+        const hotelGrade = p.hotel_grade || "등급 미표기";
+        const hotelHtml = hotelGrade !== "등급 미표기"
+          ? `<span class="badge badge-hotel">🏨 ${escapeHtml(hotelGrade)}</span>`
+          : "";
         const citiesHtml = (p.cities || []).map(c => `<span class="city-tag">📍 ${escapeHtml(c)}</span>`).join("");
-        const dateHtml = p.depart_date ? `<div class="card-date">📅 출발일: ${escapeHtml(p.depart_date)}</div>` : "";
+
+        let departHtml = `<div class="depart-box">📅 출발일 미표기</div>`;
+        if (p.depart_date) {
+          const dday = getDday(p.depart_date);
+          let ddayBadge = "";
+          let urgentCls = "";
+          if (dday !== null) {
+            if (dday === 0) { ddayBadge = `<span class="dday-chip">D-DAY</span>`; urgentCls = "urgent"; }
+            else if (dday > 0) {
+              ddayBadge = `<span class="dday-chip">D-${dday}</span>`;
+              if (dday <= 30) urgentCls = "urgent";
+            }
+          }
+          departHtml = `<div class="depart-box ${urgentCls}">📅 ${escapeHtml(p.depart_date)} 출발 ${ddayBadge}</div>`;
+        }
 
         return `
-          <div class="card">
+          <article class="card">
             <div>
               <div class="card-top">
                 <div class="badges">
                   <span class="badge badge-agency">${escapeHtml(p.agency)}</span>
                   <span class="badge ${typeCls}">${escapeHtml(p.type)}</span>
                   <span class="badge badge-air">✈ ${escapeHtml(p.airline)}</span>
+                  ${hotelHtml}
                 </div>
                 <button class="new-toggle ${effectiveNew ? "on" : "off"}" onclick="toggleNew('${encodedKey}')" title="클릭하여 NEW 표시 켜기/끄기">
                   ${effectiveNew ? "NEW" : "+ NEW"}
                 </button>
               </div>
-              <div class="card-title">${escapeHtml(p.title)}</div>
-              ${dateHtml}
+              <h2 class="card-title">${escapeHtml(p.title)}</h2>
+              ${departHtml}
               <div class="cities">${citiesHtml}</div>
             </div>
             <div class="card-bottom">
               <div class="price">${escapeHtml(p.price)}</div>
               <a class="link-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">상품 보기 →</a>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
     }
