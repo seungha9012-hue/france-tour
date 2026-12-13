@@ -1,10 +1,19 @@
+import asyncio
 import json
 import os
 import re
 import urllib.request
 from urllib.parse import urlparse, parse_qs, unquote
 from datetime import datetime, timezone, timedelta
-from playwright.sync_api import sync_playwright
+from playwright.async_api import async_playwright
+
+MAX_CONCURRENT_AGENCIES = 4
+
+BLOCKED_RESOURCE_TYPES = {"image", "media", "font"}
+BLOCKED_URL_PATTERNS = (
+    "googletagmanager", "google-analytics", "doubleclick", "facebook.net",
+    "naver.net/wcs", "kakao.com/tr", "criteo", "hotjar", "clarity.ms", "taboola"
+)
 
 EXCLUDE_KEYWORDS = [
     "입장권", "뮤지엄패스", "티켓", "데이투어", "현지투어", "워킹투어",
@@ -58,6 +67,8 @@ REGION_RULES = {
 FREE_STYLE_KEYWORDS = [
     "세미팩", "세미패키지", "자유일정", "자유시간", "자유여행", "에어텔", "1일 자유", "하루 자유", "반일 자유", "자유포함"
 ]
+
+CONDITION_TAGS = ["노쇼핑", "노옵션", "노팁", "비즈니스석", "직항"]
 
 AGENCIES = [
     {
@@ -117,6 +128,13 @@ AGENCIES = [
     },
 ]
 
+async def block_heavy_resources(route):
+    req = route.request
+    if req.resource_type in BLOCKED_RESOURCE_TYPES or any(p in req.url for p in BLOCKED_URL_PATTERNS):
+        await route.abort()
+    else:
+        await route.continue_()
+
 def is_france_product(title, full_text=""):
     if any(ex in (title or "") for ex in EXCLUDE_KEYWORDS):
         return False
@@ -147,13 +165,42 @@ def parse_travel_style(title, full_text=""):
         return "자유 포함(세미팩)"
     return "풀패키지"
 
+def parse_duration(title, full_text=""):
+    combined = f"{title} {full_text}"
+    m = re.search(r'(\d{1,2})\s*박\s*(\d{1,2})\s*일', combined)
+    if m:
+        nights, days = int(m.group(1)), int(m.group(2))
+        if 2 <= days <= 40:
+            return nights, days, f"{nights}박 {days}일"
+    m2 = re.search(r'(?<!\d)(\d{1,2})\s*일(?:\s|$|[,\])·/])', title or "")
+    if m2:
+        days = int(m2.group(1))
+        if 4 <= days <= 40:
+            return days - 1, days, f"{days}일"
+    return 0, 0, ""
+
+def parse_conditions(title, full_text=""):
+    combined = f"{title} {full_text}".upper()
+    tags = []
+    if re.search(r'노\s*쇼핑|NO\s*쇼핑|쇼핑\s*없', combined):
+        tags.append("노쇼핑")
+    if re.search(r'노\s*옵션|NO\s*옵션|옵션\s*없', combined):
+        tags.append("노옵션")
+    if re.search(r'노\s*팁|NO\s*팁|팁\s*없|가이드\s*경비\s*포함|기사[/·]가이드\s*경비\s*포함', combined):
+        tags.append("노팁")
+    if re.search(r'비즈니스|비지니스|BUSINESS', combined):
+        tags.append("비즈니스석")
+    if "직항" in combined:
+        tags.append("직항")
+    return tags
+
 def fetch_eur_exchange_rate():
     try:
         end_date = datetime.now(timezone(timedelta(hours=9))).date()
         start_date = "2022-01-01"
         url = f"https://api.frankfurter.app/{start_date}..{end_date}?from=EUR&to=KRW"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as res:
+        with urllib.request.urlopen(req, timeout=20) as res:
             data = json.loads(res.read().decode("utf-8"))
 
         rates = data.get("rates", {})
@@ -161,7 +208,8 @@ def fetch_eur_exchange_rate():
         if not history:
             return None
 
-        values = [h["rate"] for h in history]
+        recent = history[-22:] if len(history) >= 22 else history
+        values = [h["rate"] for h in recent]
         current, first = values[-1], values[0]
         high, low = max(values), min(values)
         avg = round(sum(values) / len(values), 2)
@@ -243,7 +291,9 @@ def parse_metadata(title, full_text):
     hotel_grade = parse_hotel_grade(combined)
     regions = classify_regions(title, full_text, found_cities)
     travel_style = parse_travel_style(title, full_text)
-    return trip_type, airline, found_cities[:6], hotel_grade, regions, travel_style
+    nights, days, duration_label = parse_duration(title, full_text)
+    conditions = parse_conditions(title, full_text)
+    return trip_type, airline, found_cities[:6], hotel_grade, regions, travel_style, nights, days, duration_label, conditions
 
 def is_valid_title(line):
     if len(line) < 10:
@@ -361,35 +411,43 @@ def collect_modetour_events_from_json(obj, out_list):
             collect_modetour_events_from_json(item, out_list)
 
 def build_product(agency, title, price_num, depart_date, url, full_text=""):
-    trip_type, airline, cities, hotel_grade, regions, travel_style = parse_metadata(title, full_text)
+    trip_type, airline, cities, hotel_grade, regions, travel_style, nights, days, duration_label, conditions = parse_metadata(title, full_text)
+    price_per_day = round(price_num / days) if days > 0 and price_num > 0 else 0
     return {
         "agency": agency,
         "title": title,
         "price": f"{price_num:,}원~",
         "price_num": price_num,
+        "prev_price": 0,
+        "price_diff": 0,
         "depart_date": depart_date,
         "type": trip_type,
         "airline": airline,
         "hotel_grade": hotel_grade,
         "regions": regions,
         "travel_style": travel_style,
+        "nights": nights,
+        "days": days,
+        "duration_label": duration_label,
+        "price_per_day": price_per_day,
+        "conditions": conditions,
         "cities": cities,
         "url": url
     }
 
-def extract_modetour(page, api_jsons, seen):
+async def extract_modetour(page, api_jsons, seen):
     products = []
-    btns = page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").all()
+    btns = await page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").all()
 
     for _ in range(len(btns)):
         try:
             btn = page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").first
-            if btn.count() == 0 or not btn.is_visible():
+            if await btn.count() == 0 or not await btn.is_visible():
                 break
             prev_len = len(api_jsons)
-            btn.scroll_into_view_if_needed()
-            btn.click(force=True)
-            page.wait_for_timeout(1800)
+            await btn.scroll_into_view_if_needed()
+            await btn.click(force=True)
+            await page.wait_for_timeout(1400)
 
             ev_items = []
             for data in api_jsons[prev_len:]:
@@ -407,9 +465,9 @@ def extract_modetour(page, api_jsons, seen):
                 ))
 
             close_btn = page.locator("button:has-text('상품 상세 닫기'), a:has-text('상품 상세 닫기')").first
-            if close_btn.count() > 0 and close_btn.is_visible():
-                close_btn.click(force=True)
-                page.wait_for_timeout(400)
+            if await close_btn.count() > 0 and await close_btn.is_visible():
+                await close_btn.click(force=True)
+                await page.wait_for_timeout(300)
         except Exception:
             continue
 
@@ -474,19 +532,19 @@ def collect_kyowon_from_json(obj, out_list):
         for item in obj:
             collect_kyowon_from_json(item, out_list)
 
-def extract_kyowontour(page, api_jsons, seen):
+async def extract_kyowontour(page, api_jsons, seen):
     products = []
-    toggle_btns = page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").all()
+    toggle_btns = await page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").all()
 
     for idx in range(min(len(toggle_btns), 25)):
         try:
             btn = page.locator("button:has-text('출발일 선택'), a:has-text('출발일 선택')").nth(idx)
-            if not btn.is_visible():
+            if not await btn.is_visible():
                 continue
             prev_json_len = len(api_jsons)
-            btn.scroll_into_view_if_needed()
-            btn.click(force=True)
-            page.wait_for_timeout(1800)
+            await btn.scroll_into_view_if_needed()
+            await btn.click(force=True)
+            await page.wait_for_timeout(1400)
 
             new_ev = []
             for data in api_jsons[prev_json_len:]:
@@ -501,14 +559,14 @@ def extract_kyowontour(page, api_jsons, seen):
                     ev["url"], ev["title"]
                 ))
 
-            detail_els = page.locator("button.btn-view-schedule-detail:visible, [data-tour-code]:visible").all()
+            detail_els = await page.locator("button.btn-view-schedule-detail:visible, [data-tour-code]:visible").all()
             for el in detail_els:
                 try:
-                    tcode = (el.get_attribute("data-tour-code") or "").strip()
+                    tcode = (await el.get_attribute("data-tour-code") or "").strip()
                     if not tcode or tcode in seen:
                         continue
                     row_box = el.locator("xpath=ancestor::*[self::li or contains(@class,'dtl-list') or contains(@class,'item')][1]")
-                    rtxt = row_box.inner_text().strip() if row_box.count() > 0 else el.inner_text().strip()
+                    rtxt = (await row_box.inner_text()).strip() if await row_box.count() > 0 else (await el.inner_text()).strip()
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', rtxt)
                     if not pm:
                         continue
@@ -527,8 +585,8 @@ def extract_kyowontour(page, api_jsons, seen):
                     continue
 
             try:
-                btn.click(force=True)
-                page.wait_for_timeout(300)
+                await btn.click(force=True)
+                await page.wait_for_timeout(250)
             except Exception:
                 pass
         except Exception:
@@ -550,34 +608,37 @@ def extract_kyowontour(page, api_jsons, seen):
 
     return products
 
-def extract_hanjintravel(context, page, seen):
+async def extract_hanjintravel(context, page, seen):
     products = []
-    items = page.locator("div.product-list > div.product-item").all()
-    detail_page = context.new_page()
+    items = await page.locator("div.product-list > div.product-item").all()
+    detail_page = await context.new_page()
 
     try:
-        detail_page.goto(page.url, wait_until="domcontentloaded", timeout=30000)
-        detail_page.wait_for_timeout(3500)
+        await detail_page.goto(page.url, wait_until="domcontentloaded", timeout=30000)
+        await detail_page.wait_for_timeout(2500)
         for _ in range(5):
-            detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            detail_page.wait_for_timeout(1000)
+            await detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            await detail_page.wait_for_timeout(800)
 
         for c_idx, card in enumerate(items):
             try:
-                master_title = card.locator(".product-box__title").first.inner_text().strip() if card.locator(".product-box__title").count() > 0 else ""
+                title_loc = card.locator(".product-box__title").first
+                master_title = (await title_loc.inner_text()).strip() if await title_loc.count() > 0 else ""
                 toggle_btn = card.locator("button.btn-more, button:has-text('상품 상세 보기')").first
-                is_already_open = "is-active" in (card.get_attribute("class") or "")
-                if not is_already_open and toggle_btn.count() > 0:
-                    toggle_btn.scroll_into_view_if_needed()
-                    toggle_btn.click(force=True)
-                    page.wait_for_timeout(1500)
+                is_already_open = "is-active" in (await card.get_attribute("class") or "")
+                if not is_already_open and await toggle_btn.count() > 0:
+                    await toggle_btn.scroll_into_view_if_needed()
+                    await toggle_btn.click(force=True)
+                    await page.wait_for_timeout(1200)
 
-                ev_items = card.locator(".product-event__item").all()
+                ev_items = await card.locator(".product-event__item").all()
                 for e_idx, ev in enumerate(ev_items):
                     try:
-                        ev_txt = ev.inner_text().strip()
-                        title = ev.locator(".product-event__title").first.inner_text().strip() if ev.locator(".product-event__title").count() > 0 else master_title
-                        price_txt = ev.locator(".product-event__price-current").first.inner_text().strip() if ev.locator(".product-event__price-current").count() > 0 else ev_txt
+                        ev_txt = (await ev.inner_text()).strip()
+                        ev_tloc = ev.locator(".product-event__title").first
+                        title = (await ev_tloc.inner_text()).strip() if await ev_tloc.count() > 0 else master_title
+                        ev_ploc = ev.locator(".product-event__price-current").first
+                        price_txt = (await ev_ploc.inner_text()).strip() if await ev_ploc.count() > 0 else ev_txt
                         pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
                         if not pm or not title or not is_france_product(title, ev_txt):
                             continue
@@ -588,39 +649,39 @@ def extract_hanjintravel(context, page, seen):
                         full_link = page.url
                         try:
                             if "searchList" not in detail_page.url:
-                                detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
-                                detail_page.wait_for_timeout(2500)
+                                await detail_page.goto(page.url, wait_until="domcontentloaded", timeout=25000)
+                                await detail_page.wait_for_timeout(2000)
                                 for _ in range(3):
-                                    detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                                    detail_page.wait_for_timeout(800)
+                                    await detail_page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                    await detail_page.wait_for_timeout(600)
 
                             c_loc = detail_page.locator("div.product-list > div.product-item").nth(c_idx)
-                            if c_loc.count() > 0:
-                                c_loc.scroll_into_view_if_needed()
+                            if await c_loc.count() > 0:
+                                await c_loc.scroll_into_view_if_needed()
                                 t_loc = c_loc.locator("button.btn-more, button:has-text('상품 상세 보기')").first
-                                if t_loc.count() > 0 and "is-active" not in (c_loc.get_attribute("class") or ""):
-                                    t_loc.scroll_into_view_if_needed()
-                                    t_loc.click(force=True)
-                                    detail_page.wait_for_timeout(1500)
+                                if await t_loc.count() > 0 and "is-active" not in (await c_loc.get_attribute("class") or ""):
+                                    await t_loc.scroll_into_view_if_needed()
+                                    await t_loc.click(force=True)
+                                    await detail_page.wait_for_timeout(1200)
 
                                 b_loc = c_loc.locator(".product-event__item").nth(e_idx).locator("button[data-button-link-label='일정 자세히보기'], button:has-text('일정 자세히보기')").first
-                                if b_loc.count() > 0:
-                                    b_loc.scroll_into_view_if_needed()
+                                if await b_loc.count() > 0:
+                                    await b_loc.scroll_into_view_if_needed()
                                     before_pages = len(context.pages)
                                     before_url = detail_page.url
-                                    b_loc.click(force=True)
+                                    await b_loc.click(force=True)
                                     for _ in range(15):
-                                        detail_page.wait_for_timeout(400)
+                                        await detail_page.wait_for_timeout(350)
                                         if len(context.pages) > before_pages:
                                             new_tab = context.pages[-1]
-                                            new_tab.wait_for_load_state("domcontentloaded", timeout=6000)
+                                            await new_tab.wait_for_load_state("domcontentloaded", timeout=6000)
                                             full_link = new_tab.url
-                                            new_tab.close()
+                                            await new_tab.close()
                                             break
                                         if detail_page.url != before_url:
                                             full_link = detail_page.url
-                                            detail_page.go_back(wait_until="domcontentloaded", timeout=15000)
-                                            detail_page.wait_for_timeout(1500)
+                                            await detail_page.go_back(wait_until="domcontentloaded", timeout=15000)
+                                            await detail_page.wait_for_timeout(1200)
                                             break
                         except Exception:
                             pass
@@ -634,16 +695,16 @@ def extract_hanjintravel(context, page, seen):
                     except Exception:
                         continue
 
-                if not is_already_open and toggle_btn.count() > 0:
+                if not is_already_open and await toggle_btn.count() > 0:
                     try:
-                        toggle_btn.click(force=True)
-                        page.wait_for_timeout(300)
+                        await toggle_btn.click(force=True)
+                        await page.wait_for_timeout(250)
                     except Exception:
                         pass
             except Exception:
                 continue
     finally:
-        detail_page.close()
+        await detail_page.close()
 
     return products
 
@@ -670,36 +731,37 @@ def decode_ybtour_href(raw_href):
         return ""
     return h if h.startswith("http") else "https://pkg.ybtour.co.kr" + h
 
-def extract_ybtour(page, seen):
+async def extract_ybtour(page, seen):
     products = []
-    btns = page.locator("ul#prdtList button.btn_day, button.btn_day").all()
+    btns = await page.locator("ul#prdtList button.btn_day, button.btn_day").all()
 
     for idx in range(len(btns)):
         try:
             btn = page.locator("ul#prdtList button.btn_day, button.btn_day").nth(idx)
-            if not btn.is_visible():
+            if not await btn.is_visible():
                 continue
-            btn.scroll_into_view_if_needed()
-            btn.click(force=True)
-            page.wait_for_timeout(1600)
+            await btn.scroll_into_view_if_needed()
+            await btn.click(force=True)
+            await page.wait_for_timeout(1200)
 
-            rows = page.locator("tbody#prtdEventList tr").all()
+            rows = await page.locator("tbody#prtdEventList tr").all()
             for row in rows:
                 try:
                     a_loc = row.locator("td.pdt_name a[href]").first
-                    if a_loc.count() == 0:
+                    if await a_loc.count() == 0:
                         continue
-                    raw_href = (a_loc.get_attribute("href") or "").strip()
+                    raw_href = (await a_loc.get_attribute("href") or "").strip()
                     full_link = decode_ybtour_href(raw_href)
                     if not full_link or is_bad_href(full_link):
                         continue
 
-                    title = a_loc.inner_text().strip()
-                    rtxt = row.inner_text().strip()
+                    title = (await a_loc.inner_text()).strip()
+                    rtxt = (await row.inner_text()).strip()
                     if not title or not is_france_product(title, rtxt):
                         continue
 
-                    price_txt = row.locator("td.price").first.inner_text().strip() if row.locator("td.price").count() > 0 else rtxt
+                    ploc = row.locator("td.price").first
+                    price_txt = (await ploc.inner_text()).strip() if await ploc.count() > 0 else rtxt
                     pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
                     if not pm:
                         continue
@@ -718,13 +780,13 @@ def extract_ybtour(page, seen):
                     continue
 
             close_btn = page.locator("div.popup_wrap:visible button[class*='close' i], div.popup_wrap:visible a[class*='close' i], .popup_top button").first
-            if close_btn.count() > 0 and close_btn.is_visible():
-                close_btn.click(force=True)
+            if await close_btn.count() > 0 and await close_btn.is_visible():
+                await close_btn.click(force=True)
             else:
-                page.keyboard.press("Escape")
-            page.wait_for_timeout(400)
+                await page.keyboard.press("Escape")
+            await page.wait_for_timeout(300)
         except Exception:
-            page.keyboard.press("Escape")
+            await page.keyboard.press("Escape")
             continue
 
     return products
@@ -771,19 +833,19 @@ def collect_hyecho_from_json(obj, out_list):
         for item in obj:
             collect_hyecho_from_json(item, out_list)
 
-def extract_hyecho(page, api_jsons, seen):
+async def extract_hyecho(page, api_jsons, seen):
     products = []
     try:
-        page.wait_for_selector("a[onclick*='calendarPop']", timeout=10000)
+        await page.wait_for_selector("a[onclick*='calendarPop']", timeout=10000)
     except Exception:
         pass
 
-    cards = page.locator("a[onclick*='calendarPop']").all()
+    cards = await page.locator("a[onclick*='calendarPop']").all()
 
     for idx in range(len(cards)):
         try:
             card = page.locator("a[onclick*='calendarPop']").nth(idx)
-            onclick_attr = (card.get_attribute("onclick") or "").strip()
+            onclick_attr = (await card.get_attribute("onclick") or "").strip()
             om = re.search(r"calendarPop\('(\d+)'\s*,\s*'(\d{8})'\)", onclick_attr)
             good_seq = om.group(1) if om else ""
             raw_ymd = om.group(2) if om else ""
@@ -791,9 +853,9 @@ def extract_hyecho(page, api_jsons, seen):
 
             master_title = ""
             img_loc = card.locator("img[alt]").first
-            if img_loc.count() > 0:
-                master_title = (img_loc.get_attribute("alt") or "").strip()
-            card_txt = card.inner_text().strip()
+            if await img_loc.count() > 0:
+                master_title = (await img_loc.get_attribute("alt") or "").strip()
+            card_txt = (await card.inner_text()).strip()
             if not master_title:
                 lines = [l.strip() for l in card_txt.split('\n') if is_valid_title(l.strip())]
                 master_title = lines[0] if lines else ""
@@ -801,30 +863,32 @@ def extract_hyecho(page, api_jsons, seen):
             master_pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', card_txt)
             master_price = int(master_pm.group(1).replace(",", "")) if master_pm else 0
 
-            card.scroll_into_view_if_needed()
-            card.click(force=True)
+            await card.scroll_into_view_if_needed()
+            await card.click(force=True)
             try:
-                page.wait_for_selector("#other_day_popup a[href*='goods_view']", timeout=5000)
+                await page.wait_for_selector("#other_day_popup a[href*='goods_view']", timeout=5000)
             except Exception:
-                page.wait_for_timeout(1500)
+                await page.wait_for_timeout(1200)
 
-            ev_lis = page.locator("#other_day_popup ul.date_block_box_list > li").all()
+            ev_lis = await page.locator("#other_day_popup ul.date_block_box_list > li").all()
             sub_added = 0
             for li in ev_lis:
                 try:
                     a_loc = li.locator("a[href*='goods_view']").first
-                    if a_loc.count() == 0:
+                    if await a_loc.count() == 0:
                         continue
-                    href = (a_loc.get_attribute("href") or "").strip()
+                    href = (await a_loc.get_attribute("href") or "").strip()
                     if is_bad_href(href):
                         continue
                     full_link = href if href.startswith("http") else "https://www.hyecho.com" + href
 
-                    date_txt = li.locator("p.date_block_title").first.inner_text().strip() if li.locator("p.date_block_title").count() > 0 else ""
-                    dep_date = normalize_date(date_txt, full_link, li.inner_text()) or fallback_date
+                    dt_loc = li.locator("p.date_block_title").first
+                    date_txt = (await dt_loc.inner_text()).strip() if await dt_loc.count() > 0 else ""
+                    ltxt = (await li.inner_text()).strip()
+                    dep_date = normalize_date(date_txt, full_link, ltxt) or fallback_date
 
-                    title = li.locator("p.date_name_para").first.inner_text().strip() if li.locator("p.date_name_para").count() > 0 else master_title
-                    ltxt = li.inner_text().strip()
+                    nm_loc = li.locator("p.date_name_para").first
+                    title = (await nm_loc.inner_text()).strip() if await nm_loc.count() > 0 else master_title
                     if not title or not is_france_product(title, f"{card_txt} {ltxt}"):
                         continue
 
@@ -851,13 +915,13 @@ def extract_hyecho(page, api_jsons, seen):
                     products.append(build_product("혜초여행", master_title, master_price, fallback_date, fallback_url, card_txt))
 
             close_btn = page.locator("#other_day_popup a.btn_popup_close").first
-            if close_btn.count() > 0 and close_btn.is_visible():
-                close_btn.click(force=True)
+            if await close_btn.count() > 0 and await close_btn.is_visible():
+                await close_btn.click(force=True)
             else:
-                page.keyboard.press("Escape")
-            page.wait_for_timeout(400)
+                await page.keyboard.press("Escape")
+            await page.wait_for_timeout(300)
         except Exception:
-            page.keyboard.press("Escape")
+            await page.keyboard.press("Escape")
             continue
 
     if not products:
@@ -877,26 +941,27 @@ def extract_hyecho(page, api_jsons, seen):
 
     return products
 
-def extract_lottetour(context, page, base_domain, seen):
+async def extract_lottetour(context, page, base_domain, seen):
     products = []
     masters = []
-    items = page.locator("li:has(a[href*='evtList'])").all()
+    items = await page.locator("li:has(a[href*='evtList'])").all()
 
     for li in items:
         try:
             a = li.locator("a[href*='evtList']").first
-            href = (a.get_attribute("href") or "").strip()
+            href = (await a.get_attribute("href") or "").strip()
             if not href:
                 continue
             full_link = href if href.startswith("http") else base_domain + href
-            full_text = li.inner_text().strip()
+            full_text = (await li.inner_text()).strip()
             price_match = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', full_text)
             if not price_match:
                 continue
             price_num = int(price_match.group(1).replace(",", ""))
             if price_num < 1000000 or price_num > 30000000:
                 continue
-            title = li.locator("dt").first.inner_text().strip() if li.locator("dt").count() > 0 else ""
+            dt_loc = li.locator("dt").first
+            title = (await dt_loc.inner_text()).strip() if await dt_loc.count() > 0 else ""
             if not title:
                 lines = [l.strip() for l in full_text.split('\n') if is_valid_title(l.strip())]
                 title = max(lines, key=len) if lines else ""
@@ -906,17 +971,17 @@ def extract_lottetour(context, page, base_domain, seen):
         except Exception:
             continue
 
-    detail_page = context.new_page()
+    detail_page = await context.new_page()
     try:
         for m_url, m_title, m_price, m_text in masters:
             sub_found = 0
             try:
-                detail_page.goto(m_url, wait_until="domcontentloaded", timeout=25000)
-                detail_page.wait_for_timeout(2500)
-                rows = detail_page.locator("table tbody tr").all()
+                await detail_page.goto(m_url, wait_until="domcontentloaded", timeout=25000)
+                await detail_page.wait_for_timeout(1800)
+                rows = await detail_page.locator("table tbody tr").all()
                 for row in rows:
                     try:
-                        rtxt = row.inner_text().strip()
+                        rtxt = (await row.inner_text()).strip()
                         pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})\s*원', rtxt)
                         dm = re.search(r'([0-9]{2}/[0-9]{2})\s*\([월화수목금토일]\)', rtxt)
                         if not pm or not dm:
@@ -931,8 +996,8 @@ def extract_lottetour(context, page, base_domain, seen):
 
                         sub_link = m_url
                         a_loc = row.locator("a[href]").first
-                        if a_loc.count() > 0:
-                            shref = (a_loc.get_attribute("href") or "").strip()
+                        if await a_loc.count() > 0:
+                            shref = (await a_loc.get_attribute("href") or "").strip()
                             if not is_bad_href(shref):
                                 sub_link = shref if shref.startswith("http") else base_domain + shref
 
@@ -955,11 +1020,11 @@ def extract_lottetour(context, page, base_domain, seen):
                     normalize_date("", m_url, m_text), m_url, m_text
                 ))
     finally:
-        detail_page.close()
+        await detail_page.close()
 
     return products
 
-def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons):
+async def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_jsons):
     nt = norm(title)
     norm_keys = [k for k in [nt[:10], nt[3:13], nt[-10:]] if len(k) >= 6]
     if norm_keys and agency_name in ("하나투어", "참좋은여행"):
@@ -970,17 +1035,17 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
 
     try:
         anc = card.locator("xpath=ancestor-or-self::a[@href]").first
-        if anc.count() > 0:
-            href = (anc.get_attribute("href") or "").strip()
+        if await anc.count() > 0:
+            href = (await anc.get_attribute("href") or "").strip()
             if not is_bad_href(href):
                 return href if href.startswith("http") else base_domain + href
     except Exception:
         pass
 
     try:
-        links = card.locator("a[href]").all()
+        links = await card.locator("a[href]").all()
         for a in links:
-            href = (a.get_attribute("href") or "").strip()
+            href = (await a.get_attribute("href") or "").strip()
             if is_bad_href(href):
                 continue
             return href if href.startswith("http") else base_domain + href
@@ -988,7 +1053,7 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
         pass
 
     try:
-        html = card.inner_html()
+        html = await card.inner_html()
         if agency_name == "참좋은여행":
             m = re.search(r'([A-Z]{2,4}[0-9]{3,5}-[0-9]{6}[A-Z0-9]{2,4})', html)
             if m:
@@ -998,14 +1063,14 @@ def extract_detail_url(card, title, agency_name, base_domain, fallback_url, api_
 
     return fallback_url
 
-def extract_generic(page, name, base_domain, api_jsons, seen):
+async def extract_generic(page, name, base_domain, api_jsons, seen):
     products = []
     selector = "li, div[class*='prod'], div[class*='item'], div[class*='card'], div[class*='goods'], div[class*='pdt'], article, tr"
-    cards = page.locator(selector).all()
+    cards = await page.locator(selector).all()
 
     for card in cards:
         try:
-            text = card.inner_text().strip()
+            text = (await card.inner_text()).strip()
             if len(text) < 30 or len(text) > 2000:
                 continue
 
@@ -1020,8 +1085,8 @@ def extract_generic(page, name, base_domain, api_jsons, seen):
             title = ""
             if name == "하나투어":
                 t_loc = card.locator("strong.item_title, .item_title, strong.tit").first
-                if t_loc.count() > 0:
-                    cand = t_loc.inner_text().strip()
+                if await t_loc.count() > 0:
+                    cand = (await t_loc.inner_text()).strip()
                     if is_valid_title(cand):
                         title = cand
 
@@ -1040,106 +1105,114 @@ def extract_generic(page, name, base_domain, api_jsons, seen):
                 continue
             seen.add(title)
 
-            full_link = extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
+            full_link = await extract_detail_url(card, title, name, base_domain, page.url, api_jsons)
             dep_date = normalize_date("", full_link, text)
             products.append(build_product(name, title, price_num, dep_date, full_link, text))
         except Exception:
             continue
     return products
 
-def scrape_agency(context, agency):
+async def scrape_agency(browser, semaphore, agency):
     name = agency["name"]
     mode = agency.get("mode", "direct")
     base_domain = "/".join(agency["url"].split("/")[:3])
     products = []
     seen = set()
     api_jsons = []
-    page = context.new_page()
 
-    def handle_response(res):
+    async with semaphore:
+        context = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            locale="ko-KR",
+            viewport={"width": 1920, "height": 1080}
+        )
+        await context.route("**/*", block_heavy_resources)
+        page = await context.new_page()
+
+        async def handle_response(res):
+            try:
+                ct = res.headers.get("content-type", "")
+                if "json" in ct and res.status == 200:
+                    api_jsons.append(await res.json())
+            except Exception:
+                pass
+
+        page.on("response", handle_response)
+
         try:
-            ct = res.headers.get("content-type", "")
-            if "json" in ct and res.status == 200:
-                api_jsons.append(res.json())
-        except Exception:
-            pass
+            if mode == "paged":
+                max_pages = agency.get("max_pages", 10)
+                for p_num in range(1, max_pages + 1):
+                    target_url = agency["url"].format(page=p_num)
+                    await page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
+                    await page.wait_for_timeout(3500)
+                    if p_num == 1:
+                        await page.keyboard.press("Escape")
+                    await page.mouse.wheel(0, 1500)
+                    await page.wait_for_timeout(1500)
 
-    page.on("response", handle_response)
+                    if name == "롯데관광":
+                        page_items = await extract_lottetour(context, page, base_domain, seen)
+                    else:
+                        page_items = await extract_generic(page, name, base_domain, api_jsons, seen)
 
-    try:
-        if mode == "paged":
-            max_pages = agency.get("max_pages", 10)
-            for p_num in range(1, max_pages + 1):
-                target_url = agency["url"].format(page=p_num)
-                page.goto(target_url, wait_until="domcontentloaded", timeout=35000)
-                page.wait_for_timeout(4500)
-                if p_num == 1:
-                    page.keyboard.press("Escape")
-                page.mouse.wheel(0, 1500)
-                page.wait_for_timeout(2000)
-
-                if name == "롯데관광":
-                    page_items = extract_lottetour(context, page, base_domain, seen)
-                else:
-                    page_items = extract_generic(page, name, base_domain, api_jsons, seen)
-
-                if not page_items:
-                    break
-                products.extend(page_items)
-        else:
-            page.goto(agency["url"], wait_until="domcontentloaded", timeout=35000)
-            page.wait_for_timeout(5000)
-            page.keyboard.press("Escape")
-
-            if mode == "search":
-                search_selectors = [
-                    "input[name*='keyword' i]", "input[id*='keyword' i]", "input[name*='search' i]",
-                    "input[placeholder*='검색']", "input[title*='검색']", "input[type='text']"
-                ]
-                for sel in search_selectors:
-                    loc = page.locator(sel).first
-                    if loc.count() > 0 and loc.is_visible():
-                        loc.fill(agency["query"], force=True)
-                        loc.press("Enter")
+                    if not page_items:
                         break
-                page.wait_for_timeout(5500)
-
-            max_scrolls = agency.get("max_scrolls", 10)
-            prev_height = 0
-            for _ in range(max_scrolls):
-                curr_height = page.evaluate("document.body.scrollHeight")
-                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                page.wait_for_timeout(2000)
-                if name == "교원투어":
-                    has_more = page.locator("#has-more").first
-                    if has_more.count() > 0 and (has_more.get_attribute("value") or "").lower() == "false":
-                        break
-                new_height = page.evaluate("document.body.scrollHeight")
-                if new_height == curr_height and new_height == prev_height:
-                    break
-                prev_height = new_height
-
-            if name == "모두투어":
-                products = extract_modetour(page, api_jsons, seen)
-            elif name == "교원투어":
-                products = extract_kyowontour(page, api_jsons, seen)
-            elif name == "한진관광":
-                products = extract_hanjintravel(context, page, seen)
-            elif name == "노랑풍선":
-                products = extract_ybtour(page, seen)
-            elif name == "혜초여행":
-                products = extract_hyecho(page, api_jsons, seen)
+                    products.extend(page_items)
             else:
-                products = extract_generic(page, name, base_domain, api_jsons, seen)
+                await page.goto(agency["url"], wait_until="domcontentloaded", timeout=35000)
+                await page.wait_for_timeout(4000)
+                await page.keyboard.press("Escape")
 
-        sample_url = products[0]["url"] if products else "없음"
-        print(f"[{name}] 수집 완료: {len(products)}건 (JSON: {len(api_jsons)}개) | 샘플URL: {sample_url}")
-    except Exception as e:
-        print(f"[{name}] 오류 발생: {e}")
-    finally:
-        page.close()
+                if mode == "search":
+                    search_selectors = [
+                        "input[name*='keyword' i]", "input[id*='keyword' i]", "input[name*='search' i]",
+                        "input[placeholder*='검색']", "input[title*='검색']", "input[type='text']"
+                    ]
+                    for sel in search_selectors:
+                        loc = page.locator(sel).first
+                        if await loc.count() > 0 and await loc.is_visible():
+                            await loc.fill(agency["query"], force=True)
+                            await loc.press("Enter")
+                            break
+                    await page.wait_for_timeout(4500)
 
-    return products
+                max_scrolls = agency.get("max_scrolls", 10)
+                prev_height = 0
+                for _ in range(max_scrolls):
+                    curr_height = await page.evaluate("document.body.scrollHeight")
+                    await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    await page.wait_for_timeout(1500)
+                    if name == "교원투어":
+                        has_more = page.locator("#has-more").first
+                        if await has_more.count() > 0 and (await has_more.get_attribute("value") or "").lower() == "false":
+                            break
+                    new_height = await page.evaluate("document.body.scrollHeight")
+                    if new_height == curr_height and new_height == prev_height:
+                        break
+                    prev_height = new_height
+
+                if name == "모두투어":
+                    products = await extract_modetour(page, api_jsons, seen)
+                elif name == "교원투어":
+                    products = await extract_kyowontour(page, api_jsons, seen)
+                elif name == "한진관광":
+                    products = await extract_hanjintravel(context, page, seen)
+                elif name == "노랑풍선":
+                    products = await extract_ybtour(page, seen)
+                elif name == "혜초여행":
+                    products = await extract_hyecho(page, api_jsons, seen)
+                else:
+                    products = await extract_generic(page, name, base_domain, api_jsons, seen)
+
+            sample_url = products[0]["url"] if products else "없음"
+            print(f"[{name}] 수집 완료: {len(products)}건 (JSON: {len(api_jsons)}개) | 샘플URL: {sample_url}")
+        except Exception as e:
+            print(f"[{name}] 오류 발생: {e}")
+        finally:
+            await context.close()
+
+    return name, products
 
 def is_within_7_days(first_seen_iso, now_dt):
     try:
@@ -1200,7 +1273,9 @@ def update_daily_history(all_products, exchange_rate, today_str):
     hotel_counts = {"5성급/특급": 0, "4성급": 0, "3성급": 0, "산장/알베르게": 0, "등급 미표기": 0}
     airline_groups = {"국적기": 0, "외항사": 0, "미표기": 0}
     style_counts = {"자유 포함(세미팩)": 0, "풀패키지": 0}
+    condition_counts = {c: 0 for c in CONDITION_TAGS}
     today_new_count = 0
+    price_drop_count = 0
 
     budget_items, mid_items, luxury_items = [], [], []
 
@@ -1208,6 +1283,8 @@ def update_daily_history(all_products, exchange_rate, today_str):
         is_today = (p.get("first_seen") or "")[:10] == today_str
         if is_today:
             today_new_count += 1
+        if p.get("price_diff", 0) < 0:
+            price_drop_count += 1
 
         pnum = p.get("price_num", 0)
         if 0 < pnum < 4000000:
@@ -1243,6 +1320,10 @@ def update_daily_history(all_products, exchange_rate, today_str):
         st = p.get("travel_style") or parse_travel_style(p.get("title", ""))
         style_counts[st] = style_counts.get(st, 0) + 1
 
+        for cond in (p.get("conditions") or parse_conditions(p.get("title", ""))):
+            if cond in condition_counts:
+                condition_counts[cond] += 1
+
     avg_price_by_region = {
         r: (round(sum(vals) / len(vals)) if vals else 0)
         for r, vals in region_price_sum.items()
@@ -1252,6 +1333,7 @@ def update_daily_history(all_products, exchange_rate, today_str):
         "date": today_str,
         "total_count": len(all_products),
         "new_count": today_new_count,
+        "price_drop_count": price_drop_count,
         "eur_rate": exchange_rate.get("current") if exchange_rate else None,
         "avg_price": avg_price,
         "min_price": min_price,
@@ -1262,6 +1344,7 @@ def update_daily_history(all_products, exchange_rate, today_str):
         "hotel_counts": hotel_counts,
         "airline_groups": airline_groups,
         "style_counts": style_counts,
+        "condition_counts": condition_counts,
         "tier_counts": {
             "실속형": len(budget_items),
             "스탠다드": len(mid_items),
@@ -1281,7 +1364,7 @@ def update_daily_history(all_products, exchange_rate, today_str):
         json.dump(history_list, f, ensure_ascii=False, indent=2)
     print(f"[히스토리 저장] {today_str} 스냅샷 영구 반영 (총 {len(history_list)}일 누적)")
 
-if __name__ == "__main__":
+async def main():
     kst = timezone(timedelta(hours=9))
     now_dt = datetime.now(kst)
     today_str = now_dt.strftime("%Y-%m-%d")
@@ -1306,43 +1389,55 @@ if __name__ == "__main__":
     exchange_rate = fetch_eur_exchange_rate()
     all_products = []
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            locale="ko-KR",
-            viewport={"width": 1920, "height": 1080}
-        )
-        for agency in AGENCIES:
-            name = agency["name"]
-            items = scrape_agency(context, agency)
-            if len(items) > 0:
-                for item in items:
-                    key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
-                    if key in old_items_map:
-                        prev = old_items_map[key]
-                        fs = prev.get("first_seen") or (now_iso if prev.get("is_new") else expired_iso)
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        semaphore = asyncio.Semaphore(MAX_CONCURRENT_AGENCIES)
+        tasks = [scrape_agency(browser, semaphore, agency) for agency in AGENCIES]
+        results = await asyncio.gather(*tasks)
+        await browser.close()
+
+    for name, items in results:
+        if len(items) > 0:
+            for item in items:
+                key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
+                if key in old_items_map:
+                    prev = old_items_map[key]
+                    fs = prev.get("first_seen") or (now_iso if prev.get("is_new") else expired_iso)
+                    prev_price = prev.get("price_num", 0)
+                    if prev_price > 0 and item["price_num"] != prev_price:
+                        item["prev_price"] = prev_price
+                        item["price_diff"] = item["price_num"] - prev_price
                     else:
-                        fs = now_iso if len(old_items_map) > 0 else expired_iso
-                    item["first_seen"] = fs
-                    item["is_new"] = is_within_7_days(fs, now_dt)
-                    all_products.append(item)
-            elif name in old_by_agency:
-                print(f"[{name}] 0건 수집되어 기존 데이터 유지 (프랑스 검증 적용)")
-                for old_item in old_by_agency[name]:
-                    if not is_france_product(old_item.get("title", "")):
-                        continue
-                    fs = old_item.get("first_seen") or expired_iso
-                    old_item["first_seen"] = fs
-                    old_item["is_new"] = is_within_7_days(fs, now_dt)
-                    if not old_item.get("hotel_grade"):
-                        old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
-                    if not old_item.get("regions"):
-                        old_item["regions"] = classify_regions(old_item.get("title", ""), "", old_item.get("cities"))
-                    if not old_item.get("travel_style"):
-                        old_item["travel_style"] = parse_travel_style(old_item.get("title", ""))
-                    all_products.append(old_item)
-        browser.close()
+                        item["prev_price"] = prev.get("prev_price", 0)
+                        item["price_diff"] = prev.get("price_diff", 0)
+                else:
+                    fs = now_iso if len(old_items_map) > 0 else expired_iso
+                item["first_seen"] = fs
+                item["is_new"] = is_within_7_days(fs, now_dt)
+                all_products.append(item)
+        elif name in old_by_agency:
+            print(f"[{name}] 0건 수집되어 기존 데이터 유지 (프랑스 검증 적용)")
+            for old_item in old_by_agency[name]:
+                if not is_france_product(old_item.get("title", "")):
+                    continue
+                fs = old_item.get("first_seen") or expired_iso
+                old_item["first_seen"] = fs
+                old_item["is_new"] = is_within_7_days(fs, now_dt)
+                if not old_item.get("hotel_grade"):
+                    old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
+                if not old_item.get("regions"):
+                    old_item["regions"] = classify_regions(old_item.get("title", ""), "", old_item.get("cities"))
+                if not old_item.get("travel_style"):
+                    old_item["travel_style"] = parse_travel_style(old_item.get("title", ""))
+                if not old_item.get("days"):
+                    nights, days, dlabel = parse_duration(old_item.get("title", ""))
+                    old_item["nights"] = nights
+                    old_item["days"] = days
+                    old_item["duration_label"] = dlabel
+                    old_item["price_per_day"] = round(old_item.get("price_num", 0) / days) if days > 0 else 0
+                if "conditions" not in old_item:
+                    old_item["conditions"] = parse_conditions(old_item.get("title", ""))
+                all_products.append(old_item)
 
     result = {
         "updated_at": now_str,
@@ -1356,3 +1451,6 @@ if __name__ == "__main__":
 
     update_daily_history(all_products, exchange_rate, today_str)
     print(f"전체 수집 완료: 총 {len(all_products)}건")
+
+if __name__ == "__main__":
+    asyncio.run(main())
