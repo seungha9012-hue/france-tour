@@ -574,9 +574,27 @@
 
     </header>
 
+     <style>
+      .rate-right { display: flex; flex-direction: column; gap: 10px; }
+      .rate-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+      .rate-select {
+        background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px;
+        padding: 5px 9px; font-family: inherit; font-size: 12px; font-weight: 700;
+        color: var(--text-main); cursor: pointer; outline: none;
+      }
+      .rate-period-group {
+        display: inline-flex; background: #f1f5f9; border-radius: 8px; padding: 2px; gap: 2px;
+      }
+      .rate-period-btn {
+        border: none; background: transparent; padding: 5px 9px; border-radius: 6px;
+        font-family: inherit; font-size: 11.5px; font-weight: 700; color: #64748b; cursor: pointer;
+      }
+      .rate-period-btn.active { background: var(--primary); color: #fff; }
+    </style>
+
     <section class="bento-rate" id="rateCard" style="display:none;">
       <div>
-        <div class="rate-label">💶 EUR / KRW · 최근 30일</div>
+        <div class="rate-label" id="rateLabel">💶 EUR / KRW · 최근 30일</div>
         <div class="rate-main">
           <span class="rate-value" id="rateCurrent">-</span>
           <span class="rate-diff" id="rateDiff">-</span>
@@ -584,10 +602,32 @@
         <div class="rate-summary" id="rateSummary">-</div>
         <div class="rate-stats" id="rateStats">-</div>
       </div>
-      <div class="chart-box">
-        <canvas id="rateChart"></canvas>
+      <div class="rate-right">
+        <div class="rate-controls">
+          <select id="rateYearFilter" class="rate-select" onchange="onRateYearMonthChange()">
+            <option value="all">전체 연도</option>
+          </select>
+          <select id="rateMonthFilter" class="rate-select" onchange="onRateYearMonthChange()">
+            <option value="all">전체 월</option>
+            <option value="01">1월</option><option value="02">2월</option><option value="03">3월</option>
+            <option value="04">4월</option><option value="05">5월</option><option value="06">6월</option>
+            <option value="07">7월</option><option value="08">8월</option><option value="09">9월</option>
+            <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+          </select>
+          <div class="rate-period-group">
+            <button class="rate-period-btn active" data-rdays="30" onclick="setRatePeriod(30)">1개월</button>
+            <button class="rate-period-btn" data-rdays="90" onclick="setRatePeriod(90)">3개월</button>
+            <button class="rate-period-btn" data-rdays="180" onclick="setRatePeriod(180)">6개월</button>
+            <button class="rate-period-btn" data-rdays="365" onclick="setRatePeriod(365)">1년</button>
+            <button class="rate-period-btn" data-rdays="0" onclick="setRatePeriod(0)">전체</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="rateChart"></canvas>
+        </div>
       </div>
     </section>
+
 
     <!-- 메인 뷰 전환 -->
     <div class="view-switcher">
