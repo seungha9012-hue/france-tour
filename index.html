@@ -1025,21 +1025,138 @@
       }
     }
 
-    function renderRate(rate) {
-      const card = document.getElementById("rateCard");
-      if (!rate || !rate.history) { card.style.display = "none"; return; }
-      card.style.display = "grid";
-      document.getElementById("rateCurrent").textContent = `${Number(rate.current).toLocaleString()}원`;
-      const diffEl = document.getElementById("rateDiff");
-      const isUp = rate.diff > 0;
-      diffEl.className = `rate-diff ${isUp ? "up" : "down"}`;
-      diffEl.textContent = `${isUp ? "▲" : "▼"} ${Math.abs(rate.diff).toLocaleString()}원 (${rate.diff_pct > 0 ? "+" : ""}${rate.diff_pct}%)`;
-      document.getElementById("rateSummary").textContent = rate.summary || "";
-      document.getElementById("rateStats").textContent =
-        `최고 ${Number(rate.high).toLocaleString()}원 · 최저 ${Number(rate.low).toLocaleString()}원 · 30일 평균 ${Number(rate.avg).toLocaleString()}원`;
+       let fullRateHistory = [];
+    let rateDays = 30;
+    let rateYear = "all";
+    let rateMonth = "all";
 
-      const labels = rate.history.map(h => h.date.slice(5));
-      const values = rate.history.map(h => h.rate);
+    async function renderRate(rate) {
+      const card = document.getElementById("rateCard");
+      if (!rate || !rate.history || rate.history.length === 0) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "grid";
+      fullRateHistory = rate.history;
+
+      // data.json이 아직 30일치만 담고 있으면 브라우저에서 장기 환율(2022~현재) 자동 보완
+      if (fullRateHistory.length <= 35) {
+        try {
+          const today = getTodayKst();
+          const res = await fetch(`https://api.frankfurter.app/2022-01-01..${today}?from=EUR&to=KRW`);
+          if (res.ok) {
+            const apiData = await res.json();
+            const parsed = Object.entries(apiData.rates || {})
+              .sort((a, b) => a[0].localeCompare(b[0]))
+              .filter(([, v]) => v && v.KRW)
+              .map(([d, v]) => ({ date: d, rate: Math.round(v.KRW * 100) / 100 }));
+            if (parsed.length > fullRateHistory.length) {
+              fullRateHistory = parsed;
+            }
+          }
+        } catch (e) {}
+      }
+
+      populateRateYears();
+      updateRateView();
+    }
+
+    function populateRateYears() {
+      const sel = document.getElementById("rateYearFilter");
+      const years = Array.from(new Set(fullRateHistory.map(h => h.date.slice(0, 4)))).sort((a, b) => b.localeCompare(a));
+      sel.innerHTML = `<option value="all">전체 연도</option>` +
+        years.map(y => `<option value="${y}">${y}년</option>`).join("");
+      sel.value = (rateYear === "all" || years.includes(rateYear)) ? rateYear : "all";
+    }
+
+    function syncRateButtons() {
+      document.querySelectorAll(".rate-period-btn").forEach(b => {
+        b.classList.toggle("active", rateYear === "all" && rateMonth === "all" && Number(b.dataset.rdays) === rateDays);
+      });
+    }
+
+    function setRatePeriod(days) {
+      rateDays = days;
+      rateYear = "all";
+      rateMonth = "all";
+      document.getElementById("rateYearFilter").value = "all";
+      document.getElementById("rateMonthFilter").value = "all";
+      syncRateButtons();
+      updateRateView();
+    }
+
+    function onRateYearMonthChange() {
+      rateYear = document.getElementById("rateYearFilter").value;
+      rateMonth = document.getElementById("rateMonthFilter").value;
+      syncRateButtons();
+      updateRateView();
+    }
+
+    function updateRateView() {
+      if (!fullRateHistory.length) return;
+
+      let filtered = fullRateHistory;
+      let scopeText = "";
+
+      if (rateYear !== "all" || rateMonth !== "all") {
+        filtered = fullRateHistory.filter(h => {
+          const yOk = rateYear === "all" || h.date.slice(0, 4) === rateYear;
+          const mOk = rateMonth === "all" || h.date.slice(5, 7) === rateMonth;
+          return yOk && mOk;
+        });
+        const yLabel = rateYear === "all" ? "전체 연도" : `${rateYear}년`;
+        const mLabel = rateMonth === "all" ? "" : ` ${parseInt(rateMonth, 10)}월`;
+        scopeText = `${yLabel}${mLabel}`;
+      } else if (rateDays > 0) {
+        const lastDate = new Date(fullRateHistory[fullRateHistory.length - 1].date + "T00:00:00");
+        lastDate.setDate(lastDate.getDate() - rateDays);
+        const cutoff = lastDate.toISOString().slice(0, 10);
+        filtered = fullRateHistory.filter(h => h.date >= cutoff);
+        const map = { 30: "최근 1개월", 90: "최근 3개월", 180: "최근 6개월", 365: "최근 1년" };
+        scopeText = map[rateDays] || `최근 ${rateDays}일`;
+      } else {
+        scopeText = `전체 (${fullRateHistory[0].date.slice(0, 4)}~${fullRateHistory[fullRateHistory.length - 1].date.slice(0, 4)})`;
+      }
+
+      document.getElementById("rateLabel").textContent = `💶 EUR / KRW · ${scopeText}`;
+
+      if (!filtered.length) {
+        document.getElementById("rateCurrent").textContent = "-";
+        document.getElementById("rateDiff").textContent = "-";
+        document.getElementById("rateSummary").textContent = "선택한 기간의 환율 데이터가 없습니다.";
+        document.getElementById("rateStats").textContent = "";
+        if (rateChartInstance) rateChartInstance.destroy();
+        return;
+      }
+
+      const values = filtered.map(h => h.rate);
+      const current = values[values.length - 1];
+      const first = values[0];
+      const high = Math.max(...values);
+      const low = Math.min(...values);
+      const avg = Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100;
+      const diff = Math.round((current - first) * 100) / 100;
+      const diffPct = first ? Math.round((diff / first) * 10000) / 100 : 0;
+
+      document.getElementById("rateCurrent").textContent = `${Number(current).toLocaleString()}원`;
+      const diffEl = document.getElementById("rateDiff");
+      const isUp = diff > 0;
+      diffEl.className = `rate-diff ${isUp ? "up" : "down"}`;
+      diffEl.textContent = `${isUp ? "▲" : "▼"} ${Math.abs(diff).toLocaleString()}원 (${diffPct > 0 ? "+" : ""}${diffPct}%)`;
+
+      const trendWord = diff > 10
+        ? `시작 시점 대비 ${Math.abs(diff).toLocaleString()}원(${Math.abs(diffPct)}%) 상승한 강세 흐름입니다.`
+        : diff < -10
+          ? `시작 시점 대비 ${Math.abs(diff).toLocaleString()}원(${Math.abs(diffPct)}%) 하락한 약세 흐름입니다.`
+          : `기간 내 큰 변동 없이 보합세(${diff >= 0 ? "+" : ""}${diff.toFixed(1)}원)를 유지했습니다.`;
+      const posWord = current > avg ? "평균보다 높은 구간" : "평균보다 낮은(유리한) 구간";
+      document.getElementById("rateSummary").textContent =
+        `${scopeText} 기준 종가는 ${current.toLocaleString()}원이며, ${trendWord} 기간 평균(${avg.toLocaleString()}원) 대비 ${posWord}입니다.`;
+
+      document.getElementById("rateStats").textContent =
+        `최고 ${high.toLocaleString()}원 · 최저 ${low.toLocaleString()}원 · 평균 ${avg.toLocaleString()}원 (${filtered.length}영업일)`;
+
+      const labels = filtered.map(h => filtered.length > 90 ? h.date.slice(2) : h.date.slice(5));
       const ctx = document.getElementById("rateChart").getContext("2d");
       if (rateChartInstance) rateChartInstance.destroy();
       const grad = ctx.createLinearGradient(0, 0, 0, 150);
@@ -1053,17 +1170,19 @@
           datasets: [{
             data: values,
             borderColor: "#4f46e5",
-            borderWidth: 2.5,
+            borderWidth: filtered.length > 180 ? 2 : 2.5,
             backgroundColor: grad,
             fill: true,
-            tension: 0.35,
-            pointRadius: 2.5,
+            tension: 0.3,
+            pointRadius: filtered.length > 90 ? 0 : 2.5,
+            pointHoverRadius: 5,
             pointBackgroundColor: "#4f46e5"
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
           plugins: { legend: { display: false } },
           scales: {
             x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 11 } } },
@@ -1072,6 +1191,7 @@
         }
       });
     }
+
 
     /* ==================== 트렌드 분석 계산 & 렌더링 ==================== */
     function destroyTrendChart(id) {
