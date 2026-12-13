@@ -150,7 +150,7 @@ def parse_travel_style(title, full_text=""):
 def fetch_eur_exchange_rate():
     try:
         end_date = datetime.now(timezone(timedelta(hours=9))).date()
-        start_date = end_date - timedelta(days=30)
+        start_date = "2022-01-01"
         url = f"https://api.frankfurter.app/{start_date}..{end_date}?from=EUR&to=KRW"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15) as res:
