@@ -1,0 +1,331 @@
+{
+  "updated_at": "2026-12-14 23:23:21 (KST)",
+  "count": 11,
+  "products": [
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-30",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1419000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270630EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-28",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1419000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270628EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,090,000원~",
+      "price_num": 14090000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-26",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1409000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270626EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,090,000원~",
+      "price_num": 14090000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-25",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1409000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270625EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★판매마감★[분당점/단독행사][비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,290,000원~",
+      "price_num": 14290000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-23",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1429000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270623EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★대기예약★[비즈니스/클래스][EK]『라벤더 향기따라 걷는 꽃길, 돌로미티의 여름을 만나다』남프랑스+돌로미티 10일",
+      "price": "14,190,000원~",
+      "price_num": 14190000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-06-21",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 10,
+      "duration_label": "7박 10일",
+      "price_per_day": 1419000,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2792?evtCd=E01A270621EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★출발확정★[2027년/황금연휴][KE]『고흐가 들려주는 프로방스 이야기』프랑스 완전일주 11일",
+      "price": "8,390,000원~",
+      "price_num": 8390000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-28",
+      "type": "프랑스 단독",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 10,
+      "days": 11,
+      "duration_label": "10박 11일",
+      "price_per_day": 762727,
+      "conditions": [],
+      "cities": [
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1000/2794?evtCd=E01A270428KE000",
+      "first_seen": "2026-12-14T14:45:56.196439+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★출발확정★[2027년/황금연휴][전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "13,990,000원~",
+      "price_num": 13990000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-28",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 6,
+      "days": 8,
+      "duration_label": "6박 8일",
+      "price_per_day": 1748750,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270428LH000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★마감임박★[잔여④석][2027년/황금연휴][비즈니스/클래스][EK]『예술과 낭만의 랑데뷰(Rendez-Vous)』 프랑스 완전일주 12일",
+      "price": "13,890,000원~",
+      "price_num": 13890000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-27",
+      "type": "프랑스 단독",
+      "airline": "에미레이트",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "파리·일드프랑스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 9,
+      "days": 12,
+      "duration_label": "9박 12일",
+      "price_per_day": 1157500,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [],
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5339?evtCd=E01A270427EK000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "13,390,000원~",
+      "price_num": 13390000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-21",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 6,
+      "days": 8,
+      "duration_label": "6박 8일",
+      "price_per_day": 1673750,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270421LH000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
+      "agency": "롯데관광",
+      "title": "★출발확정★[전구간/비즈니스/클래스][LH]『햇살 가득한 프로방스의 향기』남프랑스 일주 8일",
+      "price": "12,990,000원~",
+      "price_num": 12990000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-14",
+      "type": "프랑스 멀티",
+      "airline": "루프트한자",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 6,
+      "days": 8,
+      "duration_label": "6박 8일",
+      "price_per_day": 1623750,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [
+        "프로방스"
+      ],
+      "url": "https://lottetour.com/evtDetail/826/854/1493/5399?evtCd=E01A270414LH000",
+      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "is_new": false,
+      "archived_at": "2026-12-14",
+      "last_seen": "2026-12-14"
+    }
+  ]
+}
