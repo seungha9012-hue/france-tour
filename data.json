@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14 17:13:17 (KST)",
-  "count": 189,
+  "updated_at": "2026-12-14 19:51:00 (KST)",
+  "count": 181,
   "exchange_rate": {
     "current": 1434.19,
     "high": 1478.32,
@@ -5210,36 +5210,33 @@
     },
     {
       "agency": "하나투어",
-      "title": "[출발확정] [크리스마스마켓] 서유럽 3국 9일 #시내호텔 1박 #융프라우 요흐 #3대특전(에펠탑/세느강 유람선+베네치아 대운하투어+로마 벤츠밴 투어) #피사 #9대특식",
-      "price": "5,999,000원~",
-      "price_num": 5999000,
+      "title": "[출발확정] [크리스마스마켓] 서유럽 3국* 8일 #시내호텔 1박 #전 일정 4성 호텔 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마 벤츠 투어) #피사 #이탈리아,프랑스,스위스",
+      "price": "6,699,000원~",
+      "price_num": 6699000,
       "prev_price": 0,
       "price_diff": 0,
       "depart_date": "2026-12-25",
       "type": "프랑스 멀티",
       "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
+      "hotel_grade": "4성급",
       "regions": [
         "파리·일드프랑스"
       ],
       "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 9,
-      "duration_label": "7박 9일",
-      "price_per_day": 666556,
-      "conditions": [
-        "노쇼핑"
-      ],
+      "nights": 6,
+      "days": 8,
+      "duration_label": "6박 8일",
+      "price_per_day": 837375,
+      "conditions": [],
       "cities": [
         "파리",
         "인터라켄",
         "로마",
-        "베네치아",
         "피렌체",
         "밀라노"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP137261225KER",
-      "first_seen": "2026-12-14T10:29:53.363168+09:00",
+      "first_seen": "2026-12-14T19:51:00.611008+09:00",
       "is_new": true
     },
     {
@@ -7179,41 +7176,6 @@
     },
     {
       "agency": "하나투어",
-      "title": "[스마트초이스] 프랑스&스위스 2국 9일 #노쇼핑 #4성급호텔 5박 업그레이드 #파리1일자유 #융프라우등정 #TGV탑승 #베르사유 #프렌치3코스 #맛4",
-      "price": "5,269,400원~",
-      "price_num": 5269400,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-01-02",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "hotel_grade": "4성급",
-      "regions": [
-        "파리·일드프랑스",
-        "알프스·리옹·기타"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 9,
-      "duration_label": "7박 9일",
-      "price_per_day": 585489,
-      "conditions": [
-        "노쇼핑"
-      ],
-      "cities": [
-        "파리",
-        "베르사유",
-        "안시",
-        "인터라켄",
-        "루체른",
-        "밀라노"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP168270102OZM",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
       "title": "남프랑스&스위스 2개국 9일#시내호텔1박 #체르마트고르너그라트등정 #베르동협곡 #무스띠에생뜨마리 #니스자유시간 #모나코 #하이라이트식사(미슐랭.오션뷰레스토랑)",
       "price": "4,199,000원~",
       "price_num": 4199000,
@@ -7280,6 +7242,41 @@
     },
     {
       "agency": "하나투어",
+      "title": "[스마트초이스] 프랑스&스위스 2국 9일 #노쇼핑 #4성급호텔 5박 업그레이드 #파리1일자유 #융프라우등정 #TGV탑승 #베르사유 #프렌치3코스 #맛4",
+      "price": "4,831,600원~",
+      "price_num": 4831600,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-01-06",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "4성급",
+      "regions": [
+        "파리·일드프랑스",
+        "알프스·리옹·기타"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 7,
+      "days": 9,
+      "duration_label": "7박 9일",
+      "price_per_day": 536844,
+      "conditions": [
+        "노쇼핑"
+      ],
+      "cities": [
+        "파리",
+        "베르사유",
+        "안시",
+        "인터라켄",
+        "루체른",
+        "밀라노"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP168270106KEM",
+      "first_seen": "2026-12-14T19:51:00.611008+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "남프랑스 일주& 바르셀로나 & 안도라 9일#시내호텔1박포함 전일정 4성호텔#남프랑스 소도시#프로방스#가우디투어 #맛8",
       "price": "5,339,000원~",
       "price_num": 5339000,
@@ -7312,6 +7309,36 @@
     },
     {
       "agency": "하나투어",
+      "title": "가우디 서거 100주년 바르셀로나, 남프랑스 건축투어 11일 #몽펠리에 #현대건축 #가우디",
+      "price": "28,300,000원~",
+      "price_num": 28300000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2026-12-22",
+      "type": "프랑스 멀티",
+      "airline": "아시아나",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 9,
+      "days": 11,
+      "duration_label": "9박 11일",
+      "price_per_day": 2572727,
+      "conditions": [],
+      "cities": [
+        "니스",
+        "아비뇽",
+        "마르세유",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ200261222OZ4",
+      "first_seen": "2026-12-13T01:44:53.515949+09:00",
+      "is_new": true
+    },
+    {
+      "agency": "하나투어",
       "title": "[랜드팩] 프랑스&스위스 2개국 8일 #전일정4성호텔 #시내호텔1박 #융프라우 #그뤼에르치즈공장 #베르사유 #고흐마을 #노르망디 #몽생미쉘 #파리뷰프렌치3코스#세느강유람선#맛",
       "price": "4,590,000원~",
       "price_num": 4590000,
@@ -7340,36 +7367,6 @@
         "루체른"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWP138270102OZM",
-      "first_seen": "2026-12-13T01:44:53.515949+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "가우디 서거 100주년 바르셀로나, 남프랑스 건축투어 11일 #몽펠리에 #현대건축 #가우디",
-      "price": "28,300,000원~",
-      "price_num": 28300000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2026-12-22",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "남프랑스·프로방스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 9,
-      "days": 11,
-      "duration_label": "9박 11일",
-      "price_per_day": 2572727,
-      "conditions": [],
-      "cities": [
-        "니스",
-        "아비뇽",
-        "마르세유",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWZ200261222OZ4",
       "first_seen": "2026-12-13T01:44:53.515949+09:00",
       "is_new": true
     },
@@ -7433,6 +7430,36 @@
     },
     {
       "agency": "하나투어",
+      "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
+      "price": "5,572,800원~",
+      "price_num": 5572800,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-05-29",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 8,
+      "days": 10,
+      "duration_label": "8박 10일",
+      "price_per_day": 557280,
+      "conditions": [],
+      "cities": [
+        "마르세유",
+        "로마",
+        "피렌체",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "[우리끼리] 서유럽 3국 9일 #4명 이상 출발확정 #융프라우 요흐 #2대특전(에펠탑/세느강 유람선+로마벤츠투어) #이탈리아 남부투어 #폼페이 #소렌토 #루체른 #중간항공 탑승",
       "price": "8,999,000원~",
       "price_num": 8999000,
@@ -7464,31 +7491,33 @@
     },
     {
       "agency": "하나투어",
-      "title": "[캐주얼 크루즈] 스페인 · 프랑스 · 이탈리아 서부 지중해 3개국 10일 #NCL EPIC #Freestyle #바르셀로나 #피렌체 ＃메시나 ＃살레르노 #로마",
-      "price": "5,572,800원~",
-      "price_num": 5572800,
+      "title": "[2027 에비앙 챔피언쉽 참관] 스위스 / 프랑스 골프 9일#세계100대코스전문가동반 #에비앙5thRound라운드 #메이저대회VIP관람 #알프스명문코스3회라운드 #초특급호텔 #비즈니스석",
+      "price": "26,900,000원~",
+      "price_num": 26900000,
       "prev_price": 0,
       "price_diff": 0,
-      "depart_date": "2027-05-29",
+      "depart_date": "2027-07-08",
       "type": "프랑스 멀티",
       "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
+      "hotel_grade": "5성급/특급",
       "regions": [
-        "남프랑스·프로방스"
+        "알프스·리옹·기타"
       ],
       "travel_style": "풀패키지",
-      "nights": 8,
-      "days": 10,
-      "duration_label": "8박 10일",
-      "price_per_day": 557280,
-      "conditions": [],
-      "cities": [
-        "마르세유",
-        "로마",
-        "피렌체",
-        "바르셀로나"
+      "nights": 7,
+      "days": 9,
+      "duration_label": "7박 9일",
+      "price_per_day": 2988889,
+      "conditions": [
+        "비즈니스석"
       ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC113270529OZI",
+      "cities": [
+        "샤모니",
+        "취리히",
+        "루체른",
+        "제네바"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EZZ120270708KE2",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": false
     },
@@ -7520,38 +7549,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC107270515OZB",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[2027 에비앙 챔피언쉽 참관] 스위스 / 프랑스 골프 9일#세계100대코스전문가동반 #에비앙5thRound라운드 #메이저대회VIP관람 #알프스명문코스3회라운드 #초특급호텔 #비즈니스석",
-      "price": "26,900,000원~",
-      "price_num": 26900000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-07-08",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "5성급/특급",
-      "regions": [
-        "알프스·리옹·기타"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 9,
-      "duration_label": "7박 9일",
-      "price_per_day": 2988889,
-      "conditions": [
-        "비즈니스석"
-      ],
-      "cities": [
-        "샤모니",
-        "취리히",
-        "루체른",
-        "제네바"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EZZ120270708KE2",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": false
     },
@@ -7676,6 +7673,34 @@
     },
     {
       "agency": "하나투어",
+      "title": "[크루즈 세이버] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC SEAVIEW ＃내측 선실 #가우디 투어 #몬세라트 #몰타 #팔레르모",
+      "price": "5,672,800원~",
+      "price_num": 5672800,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-05-15",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 8,
+      "days": 10,
+      "duration_label": "8박 10일",
+      "price_per_day": 567280,
+      "conditions": [],
+      "cities": [
+        "마르세유",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "미식의 도시 볼로냐와 서부지중해 3개국 크루즈 11일 #코스타 토스카나호 #에미레이트항공 탑승 #친퀘테레 관광 #선내 유료 레스토랑 1회 포함",
       "price": "4,590,000원~",
       "price_num": 4590000,
@@ -7700,34 +7725,6 @@
         "바르셀로나"
       ],
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC007270603EKT",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": false
-    },
-    {
-      "agency": "하나투어",
-      "title": "[크루즈 세이버] 바르셀로나와 서부 지중해 4개국 크루즈 10일 #MSC SEAVIEW ＃내측 선실 #가우디 투어 #몬세라트 #몰타 #팔레르모",
-      "price": "5,672,800원~",
-      "price_num": 5672800,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-05-15",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "남프랑스·프로방스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 8,
-      "days": 10,
-      "duration_label": "8박 10일",
-      "price_per_day": 567280,
-      "conditions": [],
-      "cities": [
-        "마르세유",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWC103270515OZS",
       "first_seen": "2026-12-06T13:44:44.544584+09:00",
       "is_new": false
     },
@@ -7791,6 +7788,39 @@
     },
     {
       "agency": "하나투어",
+      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
+      "price": "27,900,000원~",
+      "price_num": 27900000,
+      "prev_price": 0,
+      "price_diff": 0,
+      "depart_date": "2027-04-11",
+      "type": "프랑스 멀티",
+      "airline": "대한항공",
+      "hotel_grade": "등급 미표기",
+      "regions": [
+        "남프랑스·프로방스"
+      ],
+      "travel_style": "풀패키지",
+      "nights": 22,
+      "days": 24,
+      "duration_label": "22박 24일",
+      "price_per_day": 1162500,
+      "conditions": [
+        "비즈니스석"
+      ],
+      "cities": [
+        "니스",
+        "로마",
+        "베네치아",
+        "밀라노",
+        "바르셀로나"
+      ],
+      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
+      "first_seen": "2026-12-06T13:44:44.544584+09:00",
+      "is_new": false
+    },
+    {
+      "agency": "하나투어",
       "title": "[밍글링 50+] [1월특가] 런던의 품격,파리의 낭만,알프스의 설렘 서유럽 4국 12일#시내호텔1박 #전일정4성급호텔 #2대전망대(융프라우,리기산)#3대특전(세느강유람선,베네치아대운하,로마벤츠투어) #파리뷰프렌치3코스 #피사",
       "price": "5,999,000원~",
       "price_num": 5999000,
@@ -7822,39 +7852,6 @@
       "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=EWX73526122400L",
       "first_seen": "2026-12-14T10:29:53.363168+09:00",
       "is_new": true
-    },
-    {
-      "agency": "하나투어",
-      "title": "[대서양 횡단 크루즈] 뉴욕에서 유럽까지, 대서양을 건너는 특별한 여정! 2대륙 6개국 13개 도시를 만나는 22박 24일 #NCL GEM #발코니 선실 그룹 확보! #대한항공 비즈니스석 탑승 #뉴욕&베니스&밀라노 관광 포함",
-      "price": "27,900,000원~",
-      "price_num": 27900000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-04-11",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "남프랑스·프로방스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 22,
-      "days": 24,
-      "duration_label": "22박 24일",
-      "price_per_day": 1162500,
-      "conditions": [
-        "비즈니스석"
-      ],
-      "cities": [
-        "니스",
-        "로마",
-        "베네치아",
-        "밀라노",
-        "바르셀로나"
-      ],
-      "url": "https://www.hanatour.com/trp/pkg/CHPC0PKG0200M200?pkgCd=HEC044270411KEG",
-      "first_seen": "2026-12-06T13:44:44.544584+09:00",
-      "is_new": false
     },
     {
       "agency": "하나투어",
@@ -10053,63 +10050,9 @@
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "4,790,000원~",
-      "price_num": 4790000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2026-12-15",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 399167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261215OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "5,090,000원~",
-      "price_num": 5090000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2026-12-16",
-      "type": "프랑스 멀티",
-      "airline": "아시아나",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 424167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261216OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "4,790,000원~",
-      "price_num": 4790000,
+      "title": "서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
+      "price": "3,962,000원~",
+      "price_num": 3962000,
       "prev_price": 0,
       "price_diff": 0,
       "depart_date": "2026-12-17",
@@ -10120,26 +10063,28 @@
         "파리·일드프랑스"
       ],
       "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 399167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
+      "nights": 8,
+      "days": 10,
+      "duration_label": "8박 10일",
+      "price_per_day": 396200,
+      "conditions": [
+        "직항"
       ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261217OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "cities": [
+        "루체른"
+      ],
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261217OZ00",
+      "first_seen": "2026-12-14T19:51:00.611008+09:00",
       "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "5,090,000원~",
-      "price_num": 5090000,
+      "title": "★연말엔서유럽이죠★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
+      "price": "4,062,000원~",
+      "price_num": 4062000,
       "prev_price": 0,
       "price_diff": 0,
-      "depart_date": "2026-12-18",
+      "depart_date": "2026-12-29",
       "type": "프랑스 멀티",
       "airline": "대한항공",
       "hotel_grade": "등급 미표기",
@@ -10147,50 +10092,25 @@
         "파리·일드프랑스"
       ],
       "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 424167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
+      "nights": 8,
+      "days": 10,
+      "duration_label": "8박 10일",
+      "price_per_day": 406200,
+      "conditions": [
+        "직항"
       ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261218OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "cities": [
+        "루체른"
+      ],
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261229OZ00",
+      "first_seen": "2026-12-14T19:51:00.611008+09:00",
       "is_new": true
     },
     {
       "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "5,090,000원~",
-      "price_num": 5090000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2026-12-28",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 424167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261228OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "5,290,000원~",
-      "price_num": 5290000,
+      "title": "★끝과시작을잇는유럽의낭만★서유럽3개국10일#직항#아름다운풍경이가득한여행#융프라우#루체른/리기산#나/폼/소",
+      "price": "3,762,000원~",
+      "price_num": 3762000,
       "prev_price": 0,
       "price_diff": 0,
       "depart_date": "2026-12-30",
@@ -10201,151 +10121,18 @@
         "파리·일드프랑스"
       ],
       "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 440833,
-      "conditions": [],
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261230OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽4개국12일#노팅힐#옥스퍼드#융프라우&리기산특식#베르사유#베른",
-      "price": "4,790,000원~",
-      "price_num": 4790000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2026-12-31",
-      "type": "프랑스 멀티",
-      "airline": "대한항공",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 10,
-      "days": 12,
-      "duration_label": "10박 12일",
-      "price_per_day": 399167,
-      "conditions": [],
-      "cities": [
-        "베르사유"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG03&evCd=EWP3058-261231OZ00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국10일EK#밤출발#A380탑승#루체른#리기산#LOK7#나/폼/소#바티칸",
-      "price": "2,790,000원~",
-      "price_num": 2790000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-01-14",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
+      "nights": 8,
       "days": 10,
-      "duration_label": "7박 10일",
-      "price_per_day": 279000,
-      "conditions": [],
+      "duration_label": "8박 10일",
+      "price_per_day": 376200,
+      "conditions": [
+        "직항"
+      ],
       "cities": [
         "루체른"
       ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2427-270114EK00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국10일EK#밤출발#A380탑승#루체른#리기산#LOK7#나/폼/소#바티칸",
-      "price": "2,790,000원~",
-      "price_num": 2790000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-01-21",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 10,
-      "duration_label": "7박 10일",
-      "price_per_day": 279000,
-      "conditions": [],
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2427-270121EK00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국10일EK#밤출발#A380탑승#루체른#리기산#LOK7#나/폼/소#바티칸",
-      "price": "2,990,000원~",
-      "price_num": 2990000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-01-25",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 10,
-      "duration_label": "7박 10일",
-      "price_per_day": 299000,
-      "conditions": [],
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2427-270125EK00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
-      "is_new": true
-    },
-    {
-      "agency": "노랑풍선",
-      "title": "서유럽3개국10일EK#밤출발#A380탑승#루체른#리기산#LOK7#나/폼/소#바티칸",
-      "price": "2,790,000원~",
-      "price_num": 2790000,
-      "prev_price": 0,
-      "price_diff": 0,
-      "depart_date": "2027-01-28",
-      "type": "프랑스 멀티",
-      "airline": "에미레이트",
-      "hotel_grade": "등급 미표기",
-      "regions": [
-        "파리·일드프랑스"
-      ],
-      "travel_style": "풀패키지",
-      "nights": 7,
-      "days": 10,
-      "duration_label": "7박 10일",
-      "price_per_day": 279000,
-      "conditions": [],
-      "cities": [
-        "루체른"
-      ],
-      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2427-270128EK00",
-      "first_seen": "2026-12-14T17:13:17.505064+09:00",
+      "url": "https://prdt.ybtour.co.kr/product/detailPackage?menu=PKG&dspSid=AAAAG02&evCd=EWP2347-261230OZ00",
+      "first_seen": "2026-12-14T19:51:00.611008+09:00",
       "is_new": true
     },
     {
