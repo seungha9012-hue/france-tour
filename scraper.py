@@ -8,6 +8,7 @@ from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 MAX_CONCURRENT_AGENCIES = 4
+MAX_DETAIL_FETCH_PER_RUN = 40
 
 BLOCKED_RESOURCE_TYPES = {"image", "media", "font"}
 BLOCKED_URL_PATTERNS = (
@@ -413,6 +414,7 @@ def collect_modetour_events_from_json(obj, out_list):
 def build_product(agency, title, price_num, depart_date, url, full_text=""):
     trip_type, airline, cities, hotel_grade, regions, travel_style, nights, days, duration_label, conditions = parse_metadata(title, full_text)
     price_per_day = round(price_num / days) if days > 0 and price_num > 0 else 0
+    clean_summary = re.sub(r'\s+', ' ', (full_text or "").strip())[:350]
     return {
         "agency": agency,
         "title": title,
@@ -432,8 +434,101 @@ def build_product(agency, title, price_num, depart_date, url, full_text=""):
         "price_per_day": price_per_day,
         "conditions": conditions,
         "cities": cities,
+        "summary_text": clean_summary,
         "url": url
     }
+
+def extract_section(text, start_keywords, stop_keywords, max_len=600):
+    if not text:
+        return ""
+    pattern_start = "|".join(re.escape(k) for k in start_keywords)
+    m = re.search(rf'(?:{pattern_start})', text)
+    if not m:
+        return ""
+    sub = text[m.start():m.start() + max_len + 200]
+    if stop_keywords:
+        pattern_stop = "|".join(re.escape(k) for k in stop_keywords)
+        m2 = re.search(rf'(?:{pattern_stop})', sub[len(m.group(0)) + 15:])
+        if m2:
+            sub = sub[:len(m.group(0)) + 15 + m2.start()]
+    lines = [l.strip() for l in sub.splitlines() if len(l.strip()) >= 2]
+    return "\n".join(lines)[:max_len].strip()
+
+def extract_itinerary_lines(text, max_len=900):
+    if not text:
+        return ""
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    picked = []
+    for idx, line in enumerate(lines):
+        if re.match(r'^(?:DAY\s*\d+|\d+\s*일차|\d+\s*일째|제\s*\d+\s*일)', line, re.IGNORECASE):
+            chunk = line
+            if idx + 1 < len(lines) and not re.match(r'^(?:DAY\s*\d+|\d+\s*일차)', lines[idx + 1], re.IGNORECASE):
+                chunk += " · " + lines[idx + 1][:100]
+            picked.append(chunk)
+        if len("\n".join(picked)) >= max_len:
+            break
+    return "\n".join(picked)[:max_len].strip()
+
+async def fetch_detail_snapshot(browser, semaphore, item, today_str):
+    url = item.get("url", "")
+    if not url or not url.startswith("http") or any(x in url for x in ("all-search", "search-result", "searchList", "searchPdt", "search_list")):
+        return {
+            "fetched_at": today_str,
+            "highlights": item.get("summary_text", ""),
+            "included": "",
+            "excluded": "",
+            "itinerary": ""
+        }
+
+    async with semaphore:
+        context = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            locale="ko-KR",
+            viewport={"width": 1280, "height": 900}
+        )
+        await context.route("**/*", block_heavy_resources)
+        page = await context.new_page()
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=15000)
+            await page.wait_for_timeout(1800)
+            body_text = await page.evaluate("() => document.body ? document.body.innerText : ''")
+            highlights = extract_section(
+                body_text,
+                ["상품 핵심 포인트", "상품특전", "여행 핵심", "상품 포인트", "추천 포인트", "특전"],
+                ["포함사항", "불포함사항", "일정표", "상세일정", "취소수수료", "유의사항"],
+                550
+            )
+            included = extract_section(
+                body_text,
+                ["포함사항", "포함 내역", "포함내역"],
+                ["불포함사항", "불포함 내역", "불포함내역", "선택관광", "일정표", "유의사항"],
+                450
+            )
+            excluded = extract_section(
+                body_text,
+                ["불포함사항", "불포함 내역", "불포함내역"],
+                ["선택관광", "쇼핑정보", "일정표", "상세일정", "유의사항", "취소수수료"],
+                450
+            )
+            itinerary = extract_itinerary_lines(body_text, 900)
+
+            return {
+                "fetched_at": today_str,
+                "highlights": highlights or item.get("summary_text", ""),
+                "included": included,
+                "excluded": excluded,
+                "itinerary": itinerary
+            }
+        except Exception:
+            return {
+                "fetched_at": today_str,
+                "highlights": item.get("summary_text", ""),
+                "included": "",
+                "excluded": "",
+                "itinerary": ""
+            }
+        finally:
+            await context.close()
 
 async def extract_modetour(page, api_jsons, seen):
     products = []
@@ -1251,7 +1346,6 @@ def build_tier_profile(items):
     }
 
 def update_daily_history(all_products, exchange_rate, today_str):
-    """매일 1건씩 트렌드 분석용 요약 스냅샷을 history.json에 영구 누적"""
     history_list = []
     if os.path.exists("history.json"):
         try:
@@ -1364,6 +1458,16 @@ def update_daily_history(all_products, exchange_rate, today_str):
         json.dump(history_list, f, ensure_ascii=False, indent=2)
     print(f"[히스토리 저장] {today_str} 스냅샷 영구 반영 (총 {len(history_list)}일 누적)")
 
+def append_price_history(prev_hist, today_str, price_num):
+    hist = list(prev_hist) if isinstance(prev_hist, list) else []
+    if not price_num:
+        return hist
+    if hist and hist[-1].get("date") == today_str:
+        hist[-1]["price"] = price_num
+    elif not hist or hist[-1].get("price") != price_num:
+        hist.append({"date": today_str, "price": price_num})
+    return hist[-30:]
+
 async def main():
     kst = timezone(timedelta(hours=9))
     now_dt = datetime.now(kst)
@@ -1386,58 +1490,108 @@ async def main():
         except Exception:
             pass
 
+    archive_map = {}
+    if os.path.exists("archive.json"):
+        try:
+            with open("archive.json", "r", encoding="utf-8") as f:
+                arch_data = json.load(f)
+                arch_list = arch_data.get("products", []) if isinstance(arch_data, dict) else (arch_data if isinstance(arch_data, list) else [])
+                for p in arch_list:
+                    key = f"{p.get('agency')}|{p.get('title')}|{p.get('depart_date', '')}"
+                    archive_map[key] = p
+        except Exception:
+            pass
+
     exchange_rate = fetch_eur_exchange_rate()
     all_products = []
+    active_keys = set()
+    scraped_agencies = set()
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         semaphore = asyncio.Semaphore(MAX_CONCURRENT_AGENCIES)
         tasks = [scrape_agency(browser, semaphore, agency) for agency in AGENCIES]
         results = await asyncio.gather(*tasks)
-        await browser.close()
 
-    for name, items in results:
-        if len(items) > 0:
-            for item in items:
-                key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
-                if key in old_items_map:
-                    prev = old_items_map[key]
-                    fs = prev.get("first_seen") or (now_iso if prev.get("is_new") else expired_iso)
-                    prev_price = prev.get("price_num", 0)
-                    if prev_price > 0 and item["price_num"] != prev_price:
-                        item["prev_price"] = prev_price
-                        item["price_diff"] = item["price_num"] - prev_price
+        for name, items in results:
+            if len(items) > 0:
+                scraped_agencies.add(name)
+                for item in items:
+                    key = f"{name}|{item['title']}|{item.get('depart_date', '')}"
+                    active_keys.add(key)
+
+                    prev = old_items_map.get(key) or archive_map.pop(key, None)
+                    if prev:
+                        fs = prev.get("first_seen") or (now_iso if prev.get("is_new") else expired_iso)
+                        prev_price = prev.get("price_num", 0)
+                        if prev_price > 0 and item["price_num"] != prev_price:
+                            item["prev_price"] = prev_price
+                            item["price_diff"] = item["price_num"] - prev_price
+                        else:
+                            item["prev_price"] = prev.get("prev_price", 0)
+                            item["price_diff"] = prev.get("price_diff", 0)
+                        item["price_history"] = append_price_history(prev.get("price_history"), today_str, item["price_num"])
+                        if prev.get("detail_snapshot"):
+                            item["detail_snapshot"] = prev["detail_snapshot"]
                     else:
-                        item["prev_price"] = prev.get("prev_price", 0)
-                        item["price_diff"] = prev.get("price_diff", 0)
-                else:
-                    fs = now_iso if len(old_items_map) > 0 else expired_iso
-                item["first_seen"] = fs
-                item["is_new"] = is_within_7_days(fs, now_dt)
-                all_products.append(item)
-        elif name in old_by_agency:
-            print(f"[{name}] 0건 수집되어 기존 데이터 유지 (프랑스 검증 적용)")
-            for old_item in old_by_agency[name]:
-                if not is_france_product(old_item.get("title", "")):
-                    continue
-                fs = old_item.get("first_seen") or expired_iso
-                old_item["first_seen"] = fs
-                old_item["is_new"] = is_within_7_days(fs, now_dt)
-                if not old_item.get("hotel_grade"):
-                    old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
-                if not old_item.get("regions"):
-                    old_item["regions"] = classify_regions(old_item.get("title", ""), "", old_item.get("cities"))
-                if not old_item.get("travel_style"):
-                    old_item["travel_style"] = parse_travel_style(old_item.get("title", ""))
-                if not old_item.get("days"):
-                    nights, days, dlabel = parse_duration(old_item.get("title", ""))
-                    old_item["nights"] = nights
-                    old_item["days"] = days
-                    old_item["duration_label"] = dlabel
-                    old_item["price_per_day"] = round(old_item.get("price_num", 0) / days) if days > 0 else 0
-                if "conditions" not in old_item:
-                    old_item["conditions"] = parse_conditions(old_item.get("title", ""))
-                all_products.append(old_item)
+                        fs = now_iso if len(old_items_map) > 0 else expired_iso
+                        item["price_history"] = [{"date": today_str, "price": item["price_num"]}]
+
+                    item["first_seen"] = fs
+                    item["last_seen"] = today_str
+                    item["is_new"] = is_within_7_days(fs, now_dt)
+                    all_products.append(item)
+            elif name in old_by_agency:
+                print(f"[{name}] 0건 수집되어 기존 데이터 유지 (프랑스 검증 적용)")
+                for old_item in old_by_agency[name]:
+                    if not is_france_product(old_item.get("title", "")):
+                        continue
+                    key = f"{name}|{old_item.get('title')}|{old_item.get('depart_date', '')}"
+                    active_keys.add(key)
+                    fs = old_item.get("first_seen") or expired_iso
+                    old_item["first_seen"] = fs
+                    old_item["last_seen"] = old_item.get("last_seen") or today_str
+                    old_item["is_new"] = is_within_7_days(fs, now_dt)
+                    if not old_item.get("hotel_grade"):
+                        old_item["hotel_grade"] = parse_hotel_grade(old_item.get("title", ""))
+                    if not old_item.get("regions"):
+                        old_item["regions"] = classify_regions(old_item.get("title", ""), "", old_item.get("cities"))
+                    if not old_item.get("travel_style"):
+                        old_item["travel_style"] = parse_travel_style(old_item.get("title", ""))
+                    if not old_item.get("days"):
+                        nights, days, dlabel = parse_duration(old_item.get("title", ""))
+                        old_item["nights"] = nights
+                        old_item["days"] = days
+                        old_item["duration_label"] = dlabel
+                        old_item["price_per_day"] = round(old_item.get("price_num", 0) / days) if days > 0 else 0
+                    if "conditions" not in old_item:
+                        old_item["conditions"] = parse_conditions(old_item.get("title", ""))
+                    if not old_item.get("price_history"):
+                        old_item["price_history"] = [{"date": today_str, "price": old_item.get("price_num", 0)}]
+                    all_products.append(old_item)
+
+        # 사라진 상품은 archive_map으로 이동 (현재 상품과 절대 중복되지 않음)
+        newly_archived = 0
+        for key, old_item in old_items_map.items():
+            if old_item.get("agency") in scraped_agencies and key not in active_keys:
+                old_item["is_new"] = False
+                old_item["archived_at"] = today_str
+                old_item["last_seen"] = old_item.get("last_seen") or today_str
+                archive_map[key] = old_item
+                newly_archived += 1
+
+        # 상세 스냅샷이 없는 신규 상품에 한해 최초 1회만 상세 페이지 수집 (회당 최대 40건)
+        need_detail = [item for item in all_products if not item.get("detail_snapshot")][:MAX_DETAIL_FETCH_PER_RUN]
+        if need_detail:
+            print(f"[상세 스냅샷] 신규 {len(need_detail)}건 표준 폼 수집 시작...")
+            detail_sem = asyncio.Semaphore(MAX_CONCURRENT_AGENCIES)
+            detail_tasks = [fetch_detail_snapshot(browser, detail_sem, item, today_str) for item in need_detail]
+            snapshots = await asyncio.gather(*detail_tasks)
+            for item, snap in zip(need_detail, snapshots):
+                item["detail_snapshot"] = snap
+            print(f"[상세 스냅샷] {len(need_detail)}건 수집 완료")
+
+        await browser.close()
 
     result = {
         "updated_at": now_str,
@@ -1445,12 +1599,24 @@ async def main():
         "exchange_rate": exchange_rate,
         "products": all_products
     }
-
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
+    archived_list = sorted(
+        archive_map.values(),
+        key=lambda x: (x.get("archived_at") or "", x.get("depart_date") or ""),
+        reverse=True
+    )
+    archive_result = {
+        "updated_at": now_str,
+        "count": len(archived_list),
+        "products": archived_list
+    }
+    with open("archive.json", "w", encoding="utf-8") as f:
+        json.dump(archive_result, f, ensure_ascii=False, indent=2)
+
     update_daily_history(all_products, exchange_rate, today_str)
-    print(f"전체 수집 완료: 총 {len(all_products)}건")
+    print(f"전체 수집 완료: 현재 {len(all_products)}건 | 보관함(과거) {len(archived_list)}건 (신규 보관 {newly_archived}건)")
 
 if __name__ == "__main__":
     asyncio.run(main())
