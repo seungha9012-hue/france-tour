@@ -21,6 +21,7 @@
       --emerald-soft: #ecfdf5;
       --amber: #d97706;
       --amber-soft: #fffbeb;
+      --slate: #334155;
       --radius-lg: 20px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
@@ -169,23 +170,22 @@
     }
     .view-btn.active { background: #fff; color: var(--text-main); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
     .view-btn.today-btn.active { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+    .view-btn.archive-btn.active { background: linear-gradient(135deg, #334155, #0f172a); color: #fff; }
     .view-btn.trend-btn.active { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
     .view-count {
       font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.08);
     }
     .view-btn.today-btn.active .view-count,
+    .view-btn.archive-btn.active .view-count,
     .view-btn.trend-btn.active .view-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-    /* TODAY 배너 */
-    .today-banner {
+    /* 상태 배너 */
+    .status-banner {
       display: none;
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 1px solid #fecdd3;
       border-radius: 14px;
       padding: 14px 18px;
       margin-bottom: 16px;
-      color: #9f1239;
       font-size: 13.5px;
       font-weight: 700;
       justify-content: space-between;
@@ -193,7 +193,57 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .today-banner.show { display: flex; }
+    .status-banner.show { display: flex; }
+    .status-banner.today {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fecdd3;
+      color: #9f1239;
+    }
+    .status-banner.archive {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    /* 과거 상품 전용 연도·분기·월 필터 바 */
+    .archive-period-bar {
+      display: none;
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .archive-period-bar.show { display: flex; }
+    .archive-period-bar label { font-size: 12.5px; font-weight: 700; color: #cbd5e1; }
+    .archive-period-bar select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
+    .archive-period-bar select:focus { border-color: #818cf8; }
+    .btn-reset-arch {
+      margin-left: auto;
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-reset-arch:hover { background: #475569; }
 
     /* 여행사 탭 */
     .agency-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -261,6 +311,7 @@
       box-shadow: var(--shadow-sm); transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #c7d2fe; }
+    .card.archived-card { background: #fcfcfd; border-color: #cbd5e1; }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -273,6 +324,7 @@
     .badge-free { background: #ecfeff; color: #0e7490; }
     .badge-cond { background: #fef3c7; color: #92400e; }
     .badge-biz { background: #1e1b4b; color: #fef08a; }
+    .badge-arch { background: #e2e8f0; color: #334155; }
 
     .new-toggle { border: none; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
     .new-toggle.on { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
@@ -306,37 +358,200 @@
     .price-diff-tag.down { background: #dbeafe; color: #1d4ed8; }
     .price-diff-tag.up { background: #ffe4e6; color: #be123c; }
 
+    .card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .snap-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #0f172a; color: #fff; border: none;
+      padding: 8px 11px; border-radius: 10px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .snap-btn:hover { background: #334155; }
     .link-btn {
       display: inline-flex; align-items: center; gap: 4px;
       background: var(--primary-soft); color: var(--primary);
-      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; flex-shrink: 0;
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; text-decoration: none;
     }
     .link-btn:hover { background: var(--primary); color: #fff; }
+    .link-btn.muted { background: #f1f5f9; color: #64748b; }
+    .link-btn.muted:hover { background: #e2e8f0; color: #334155; }
 
     .empty {
       grid-column: 1 / -1; text-align: center; padding: 72px 20px; color: var(--text-sub);
       background: var(--surface); border: 1px dashed #cbd5e1; border-radius: 18px; font-size: 15px; font-weight: 600;
     }
 
+    /* ==================== 상세 스냅샷 모달 ==================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .modal-close {
+      background: #e2e8f0;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: #cbd5e1; }
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    @media (max-width: 640px) { .spec-grid { grid-template-columns: repeat(2, 1fr); } }
+    .spec-item { display: flex; flex-direction: column; gap: 3px; }
+    .spec-k { font-size: 11px; font-weight: 700; color: var(--text-sub); }
+    .spec-v { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+
+    .snap-sec {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fff;
+    }
+    .snap-sec h4 { font-size: 13.5px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+    .snap-sec pre {
+      font-family: inherit;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .phist-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .phist-chip {
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 5px 10px; font-size: 12px; font-weight: 700; color: #1e293b;
+    }
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* ==================== 트렌드 분석 섹션 ==================== */
     .trend-section { display: none; }
     .trend-section.show { display: block; }
 
-    .trend-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-    .trend-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .year-select {
-      background: var(--surface); border: 1.5px solid var(--primary); border-radius: 12px;
-      padding: 9px 14px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--primary); cursor: pointer; outline: none;
+    .trend-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .period-group { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px; gap: 4px; }
+    .trend-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .trend-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .scope-group {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .scope-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+    }
+    .scope-btn.active { background: #0f172a; color: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15); }
+
+    .year-select {
+      background: #f8fafc; border: 1.5px solid var(--primary); border-radius: 10px;
+      padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--primary); cursor: pointer; outline: none;
+    }
+    .period-group { display: inline-flex; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
     .period-btn, .quarter-btn, .tier-tab-btn {
-      border: none; background: transparent; padding: 7px 12px; border-radius: 8px;
-      font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--text-sub); cursor: pointer;
+      border: none; background: transparent; padding: 6px 11px; border-radius: 7px;
+      font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer;
     }
     .period-btn.active, .tier-tab-btn.active { background: var(--primary); color: #fff; }
     .quarter-btn.active { background: #0f172a; color: #fff; }
 
-    .trend-notice { font-size: 12.5px; color: #4338ca; background: var(--primary-soft); padding: 8px 14px; border-radius: 10px; font-weight: 600; }
+    .month-range-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #3730a3;
+    }
+    .month-range-wrap input[type="month"] {
+      border: 1px solid #c7d2fe;
+      background: #fff;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .trend-notice { font-size: 12.5px; color: #4338ca; background: var(--primary-soft); padding: 7px 12px; border-radius: 9px; font-weight: 700; }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -427,24 +642,63 @@
       </div>
     </section>
 
-    <!-- 메인 뷰 전환 -->
+    <!-- 메인 뷰 전환 (현재 / TODAY / 과거 기록 / 트렌드) -->
     <div class="view-switcher">
       <button class="view-btn active" id="btnViewAll" onclick="switchView('all')">
-        📦 전체 상품 <span class="view-count" id="countAll">0</span>
+        📦 현재 판매 상품 <span class="view-count" id="countAll">0</span>
       </button>
       <button class="view-btn today-btn" id="btnViewToday" onclick="switchView('today')">
         🔥 TODAY 신규 <span class="view-count" id="countToday">0</span>
+      </button>
+      <button class="view-btn archive-btn" id="btnViewArchive" onclick="switchView('archive')">
+        🗂️ 과거 상품 기록 <span class="view-count" id="countArchive">0</span>
       </button>
       <button class="view-btn trend-btn" id="btnViewTrend" onclick="switchView('trend')">
         📊 트렌드 분석 <span class="view-count" id="countDays">0일</span>
       </button>
     </div>
 
-    <!-- ==================== 상품 리스트 영역 ==================== -->
+    <!-- ==================== 상품 리스트 영역 (현재 / TODAY / 과거 분리) ==================== -->
     <div id="listSection">
-      <div class="today-banner" id="todayBanner">
+      <div class="status-banner today" id="todayBanner">
         <span id="todayBannerText">오늘 새로 등록된 상품만 모아보고 있습니다.</span>
         <span style="font-size:12px; opacity:0.85;">매일 09:00 ~ 19:00 매시 정각 자동 갱신</span>
+      </div>
+
+      <div class="status-banner archive" id="archiveBanner">
+        <span id="archiveBannerText">🗂️ 판매 종료·사라진 과거 상품 전용 보관함입니다. (현재 판매 상품과 분리됨)</span>
+        <span style="font-size:12px; opacity:0.85;">카드의 [📋 상세 스냅샷]으로 당시 일정·스펙·가격 이력 열람 가능</span>
+      </div>
+
+      <!-- 과거 상품 전용 연도 · 분기 · 월 셀렉트 바 -->
+      <div class="archive-period-bar" id="archivePeriodBar">
+        <label>기간 기준:</label>
+        <select id="archiveDateBasis" onchange="renderProducts()">
+          <option value="depart">출발일 기준</option>
+          <option value="archived">마감·보관일 기준</option>
+        </select>
+
+        <select id="archiveYearFilter" onchange="renderProducts()">
+          <option value="all">전체 연도</option>
+        </select>
+
+        <select id="archiveQuarterFilter" onchange="renderProducts()">
+          <option value="all">전체 분기</option>
+          <option value="1">1분기 (1~3월)</option>
+          <option value="2">2분기 (4~6월)</option>
+          <option value="3">3분기 (7~9월)</option>
+          <option value="4">4분기 (10~12월)</option>
+        </select>
+
+        <select id="archiveMonthFilter" onchange="renderProducts()">
+          <option value="all">전체 월</option>
+          <option value="01">1월</option><option value="02">2월</option><option value="03">3월</option>
+          <option value="04">4월</option><option value="05">5월</option><option value="06">6월</option>
+          <option value="07">7월</option><option value="08">8월</option><option value="09">9월</option>
+          <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+        </select>
+
+        <button class="btn-reset-arch" onclick="resetArchiveFilters()">기간 초기화</button>
       </div>
 
       <nav class="agency-tabs" id="agencyTabs"></nav>
@@ -493,13 +747,14 @@
 
         <select id="sortFilter" onchange="renderProducts()">
           <option value="depart_asc">출발 임박순</option>
+          <option value="depart_desc">출발 최신순</option>
           <option value="price_per_day_asc">1일당 낮은 가격순</option>
           <option value="price_asc">총액 낮은순</option>
           <option value="price_desc">총액 높은순</option>
           <option value="new">NEW 우선순</option>
         </select>
 
-        <label class="chk-pill">
+        <label class="chk-pill" id="newOnlyWrap">
           <input type="checkbox" id="newOnly" onchange="renderProducts()" />
           NEW만 보기
         </label>
@@ -514,7 +769,7 @@
 
       <div class="result-meta">
         <span id="filteredCount">검색 결과 0건</span>
-        <span>일정 박수 및 1일당 단가가 자동 계산됩니다</span>
+        <span>[📋 상세 스냅샷] 버튼으로 저장된 상품 상세 내역을 확인할 수 있습니다</span>
       </div>
 
       <main class="grid" id="productGrid"></main>
@@ -523,28 +778,49 @@
     <!-- ==================== 트렌드 분석 영역 ==================== -->
     <section class="trend-section" id="trendSection">
       <div class="trend-toolbar">
-        <div class="trend-controls">
-          <select id="trendYearFilter" class="year-select" onchange="onYearChange()">
-            <option value="all">📅 전체 연도</option>
-          </select>
-
-          <div class="period-group">
-            <button class="quarter-btn active" data-q="all" onclick="setTrendQuarter('all')">전체 분기</button>
-            <button class="quarter-btn" data-q="1" onclick="setTrendQuarter('1')">1분기</button>
-            <button class="quarter-btn" data-q="2" onclick="setTrendQuarter('2')">2분기</button>
-            <button class="quarter-btn" data-q="3" onclick="setTrendQuarter('3')">3분기</button>
-            <button class="quarter-btn" data-q="4" onclick="setTrendQuarter('4')">4분기</button>
+        <div class="trend-row">
+          <!-- 데이터 범위 3단 토글: 현재 / 과거 / 통합 -->
+          <div class="scope-group" id="trendScopeGroup">
+            <button class="scope-btn active" data-scope="current" onclick="setTrendScope('current')">📦 현재 상품만</button>
+            <button class="scope-btn" data-scope="archive" onclick="setTrendScope('archive')">🗂️ 과거 상품만</button>
+            <button class="scope-btn" data-scope="combined" onclick="setTrendScope('combined')">🔀 현재+과거 통합</button>
           </div>
 
-          <div class="period-group">
-            <button class="period-btn active" data-days="30" onclick="setTrendPeriod(30)">1개월</button>
-            <button class="period-btn" data-days="90" onclick="setTrendPeriod(90)">3개월</button>
-            <button class="period-btn" data-days="180" onclick="setTrendPeriod(180)">6개월</button>
-            <button class="period-btn" data-days="365" onclick="setTrendPeriod(365)">1년</button>
-            <button class="period-btn" data-days="0" onclick="setTrendPeriod(0)">전체</button>
+          <div class="trend-notice" id="trendNotice">모든 일별 분석 기록은 영구 보관됩니다.</div>
+        </div>
+
+        <div class="trend-row">
+          <div class="trend-controls">
+            <select id="trendYearFilter" class="year-select" onchange="onYearChange()">
+              <option value="all">📅 전체 연도</option>
+            </select>
+
+            <div class="period-group">
+              <button class="quarter-btn active" data-q="all" onclick="setTrendQuarter('all')">전체 분기</button>
+              <button class="quarter-btn" data-q="1" onclick="setTrendQuarter('1')">1분기</button>
+              <button class="quarter-btn" data-q="2" onclick="setTrendQuarter('2')">2분기</button>
+              <button class="quarter-btn" data-q="3" onclick="setTrendQuarter('3')">3분기</button>
+              <button class="quarter-btn" data-q="4" onclick="setTrendQuarter('4')">4분기</button>
+            </div>
+
+            <div class="period-group">
+              <button class="period-btn active" data-days="30" onclick="setTrendPeriod(30)">1개월</button>
+              <button class="period-btn" data-days="90" onclick="setTrendPeriod(90)">3개월</button>
+              <button class="period-btn" data-days="180" onclick="setTrendPeriod(180)">6개월</button>
+              <button class="period-btn" data-days="365" onclick="setTrendPeriod(365)">1년</button>
+              <button class="period-btn" data-days="0" onclick="setTrendPeriod(0)">전체</button>
+            </div>
+
+            <!-- 자유 월 구간 선택 (예: 2025-03 ~ 2025-09) -->
+            <div class="month-range-wrap">
+              <span>🗓️ 구간 지정</span>
+              <input type="month" id="trendStartMonth" onchange="onMonthRangeChange()" />
+              <span>~</span>
+              <input type="month" id="trendEndMonth" onchange="onMonthRangeChange()" />
+              <button class="btn-clear-date" id="clearMonthRangeBtn" onclick="clearMonthRange()">해제</button>
+            </div>
           </div>
         </div>
-        <div class="trend-notice" id="trendNotice">모든 일별 분석 기록은 영구 보관됩니다.</div>
       </div>
 
       <div class="kpi-grid">
@@ -571,17 +847,17 @@
       </div>
 
       <div class="trend-grid">
-        <!-- 신규 1: 출발 월별 공급량 & 평균가 (성수기·비수기) -->
+        <!-- 출발 월별 공급량 & 평균가 (성수기·비수기) -->
         <div class="trend-card wide">
           <h3>📅 출발 월별 공급량 & 평균가 (성수기 · 비수기 분석)</h3>
-          <p class="desc">현재 판매 중인 상품의 출발 월(YYYY-MM)을 기준으로 공급량과 평균가(만원)를 비교해 성수기 가격 급등 구간을 확인합니다.</p>
+          <p class="desc">선택한 데이터 범위(현재/과거/통합)의 출발 월(YYYY-MM)별 공급량과 평균가(만원)를 비교해 성수기 가격 급등 구간을 확인합니다.</p>
           <div class="trend-chart-wrap"><canvas id="chartMonthlyDepart"></canvas></div>
         </div>
 
-        <!-- 신규 2: 여행사별 포지셔닝 비교표 -->
+        <!-- 여행사별 포지셔닝 비교표 -->
         <div class="trend-card wide">
-          <h3>🏢 여행사별 포지셔닝 비교표 (실시간 상품 기준)</h3>
-          <p class="desc">각 여행사의 평균가, 1일당 단가, 실속/럭셔리 비중, 프랑스 단독 비중, 국적기 및 노쇼핑 비중을 한눈에 비교합니다.</p>
+          <h3>🏢 여행사별 포지셔닝 비교표</h3>
+          <p class="desc">선택한 데이터 범위 기준으로 각 여행사의 상품 수, 평균가, 1일당 단가, 실속/럭셔리 비중, 프랑스 단독 비중, 국적기 및 노쇼핑 비중을 비교합니다.</p>
           <div class="table-wrap">
             <table class="pos-table">
               <thead>
@@ -635,14 +911,14 @@
             <h3>📊 분기별 프랑스 상품 증감 추이 (Q1 ~ Q4)</h3>
             <span class="qoq-badge" id="qoqBadge">전분기 비교 대기 중</span>
           </div>
-          <p class="desc">분기별 평균 프랑스 상품 수(공급량 증감)와 해당 분기 신규 상품 누적을 비교합니다.</p>
+          <p class="desc">분기별 상품 수(공급량 증감)와 신규 등록 누적을 비교합니다.</p>
           <div class="trend-chart-wrap"><canvas id="chartQuarterlyVolume"></canvas></div>
         </div>
 
-        <!-- 신규 3: 핵심 조건 분포 -->
+        <!-- 핵심 조건 분포 -->
         <div class="trend-card">
           <h3>🏷️ 패키지 핵심 조건 분포 (3노 · 비즈니스석 · 직항)</h3>
-          <p class="desc">현재 상품 중 노쇼핑·노옵션·노팁·비즈니스석·직항 조건이 명시된 상품 수와 비중입니다.</p>
+          <p class="desc">선택한 범위 내 노쇼핑·노옵션·노팁·비즈니스석·직항 조건이 명시된 상품 수입니다.</p>
           <div class="trend-chart-wrap"><canvas id="chartConditions"></canvas></div>
         </div>
 
@@ -653,17 +929,17 @@
           <div class="trend-chart-wrap"><canvas id="chartPriceRate"></canvas></div>
         </div>
 
-        <!-- 권역별 분포 (전체 vs 기간 내 신규) -->
+        <!-- 권역별 분포 -->
         <div class="trend-card">
-          <h3>🗺️ 프랑스 권역별 분포 (전체 vs 기간 내 신규)</h3>
-          <p class="desc">현재 상품 비중(%)과 선택 기간 신규 상품 비중(%)을 비교해 지역 쏠림을 확인합니다.</p>
+          <h3>🗺️ 프랑스 권역별 분포</h3>
+          <p class="desc">선택한 범위 내 프랑스 5대 권역별 상품 분포(%)입니다.</p>
           <div class="trend-chart-wrap"><canvas id="chartRegionCompare"></canvas></div>
         </div>
 
         <!-- 호텔 등급 & 항공사 구성 -->
         <div class="trend-card">
           <h3>🏨 호텔 등급 & ✈️ 항공사 구성 분포</h3>
-          <p class="desc">선택 기간 최신 기준 호텔 등급 분포와 국적기·외항사 비중입니다.</p>
+          <p class="desc">선택한 범위 기준 호텔 등급 분포와 국적기·외항사 비중입니다.</p>
           <div class="trend-chart-wrap"><canvas id="chartHotelAir"></canvas></div>
         </div>
 
@@ -677,6 +953,32 @@
     </section>
   </div>
 
+  <!-- ==================== 자체 상세 스냅샷 모달 ==================== -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="badges" id="modalBadges" style="margin-bottom:8px;"></div>
+          <h3 id="modalTitle" style="font-size:17px; font-weight:800; line-height:1.45; color:#0f172a;"></h3>
+          <div id="modalSubMeta" style="font-size:12px; color:#64748b; margin-top:4px; font-weight:600;"></div>
+        </div>
+        <button class="modal-close" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="spec-grid" id="modalSpecGrid"></div>
+        <div class="snap-sec" id="modalPriceHistSec" style="display:none;">
+          <h4>📈 수집 기간 가격 변동 이력</h4>
+          <div class="phist-list" id="modalPriceHistory"></div>
+        </div>
+        <div id="modalSnapshotBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+      <div class="modal-footer">
+        <span id="modalFooterNote" style="font-size:12px; color:#64748b; font-weight:600;">표준 통합 폼 스냅샷</span>
+        <a id="modalExtLink" class="link-btn" href="#" target="_blank" rel="noopener noreferrer">여행사 원문 페이지 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     const OVERRIDE_KEY = "fr_dashboard_new_overrides_v1";
     const GH_TOKEN_KEY = "fr_dashboard_gh_token_v1";
@@ -686,12 +988,17 @@
     const CONDITION_TAGS = ["노쇼핑", "노옵션", "노팁", "비즈니스석", "직항"];
 
     let allProducts = [];
+    let archiveProducts = [];
     let historyData = [];
-    let currentView = "all";
+    let currentView = "all"; // 'all' | 'today' | 'archive' | 'trend'
     let selectedAgency = "전체";
+
+    let trendScope = "current"; // 'current' | 'archive' | 'combined'
     let trendDays = 30;
     let selectedYear = "all";
     let selectedQuarter = "all";
+    let trendStartMonth = "";
+    let trendEndMonth = "";
     let selectedTier = "실속형";
 
     let fullRateHistory = [];
@@ -710,7 +1017,7 @@
       }).format(new Date());
     }
 
-    function enrichProduct(p) {
+    function enrichProduct(p, isArchived = false) {
       const title = p.title || "";
       let days = p.days || 0;
       let duration_label = p.duration_label || "";
@@ -742,6 +1049,7 @@
 
       return {
         ...p,
+        _archived: isArchived,
         days,
         duration_label,
         price_per_day,
@@ -756,7 +1064,9 @@
     }
 
     function getBaseProducts() {
-      return currentView === "today" ? allProducts.filter(isTodayProduct) : allProducts;
+      if (currentView === "today") return allProducts.filter(isTodayProduct);
+      if (currentView === "archive") return archiveProducts;
+      return allProducts;
     }
 
     function getOverrides() {
@@ -766,6 +1076,7 @@
     function saveOverrides(map) { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(map)); }
     function getProductKey(p) { return `${p.agency}|${p.title}|${p.depart_date || ""}`; }
     function isEffectiveNew(p) {
+      if (p._archived) return false;
       const overrides = getOverrides();
       const key = getProductKey(p);
       if (typeof overrides[key] === "boolean") return overrides[key];
@@ -786,6 +1097,7 @@
       selectedAgency = "전체";
       document.getElementById("btnViewAll").classList.toggle("active", view === "all");
       document.getElementById("btnViewToday").classList.toggle("active", view === "today");
+      document.getElementById("btnViewArchive").classList.toggle("active", view === "archive");
       document.getElementById("btnViewTrend").classList.toggle("active", view === "trend");
 
       const isTrend = view === "trend";
@@ -797,17 +1109,66 @@
         renderTrends();
       } else {
         document.getElementById("todayBanner").classList.toggle("show", view === "today");
-        document.getElementById("todayBannerText").textContent =
-          `🔥 ${getTodayKst()} 오늘 새로 등록된 상품만 모아보고 있습니다.`;
+        document.getElementById("archiveBanner").classList.toggle("show", view === "archive");
+        document.getElementById("archivePeriodBar").classList.toggle("show", view === "archive");
+        document.getElementById("newOnlyWrap").style.display = view === "archive" ? "none" : "inline-flex";
+
+        if (view === "today") {
+          document.getElementById("todayBannerText").textContent =
+            `🔥 ${getTodayKst()} 오늘 새로 등록된 상품만 모아보고 있습니다.`;
+        } else if (view === "archive") {
+          populateArchiveYears();
+        }
         renderAgencyTabs();
         populateAirlines();
         renderProducts();
       }
     }
 
+    /* ==================== 과거 상품 전용 연도·분기·월 셀렉트 ==================== */
+    function populateArchiveYears() {
+      const sel = document.getElementById("archiveYearFilter");
+      const currentVal = sel.value;
+      const years = new Set();
+      archiveProducts.forEach(p => {
+        if (p.depart_date && p.depart_date.length >= 4) years.add(p.depart_date.slice(0, 4));
+        if (p.archived_at && p.archived_at.length >= 4) years.add(p.archived_at.slice(0, 4));
+      });
+      if (years.size === 0) {
+        years.add("2025");
+        years.add("2026");
+      }
+      const sorted = Array.from(years).sort((a, b) => b.localeCompare(a));
+      sel.innerHTML = `<option value="all">전체 연도</option>` +
+        sorted.map(y => `<option value="${y}">${y}년</option>`).join("");
+      if (Array.from(years).includes(currentVal)) sel.value = currentVal;
+    }
+
+    function resetArchiveFilters() {
+      document.getElementById("archiveDateBasis").value = "depart";
+      document.getElementById("archiveYearFilter").value = "all";
+      document.getElementById("archiveQuarterFilter").value = "all";
+      document.getElementById("archiveMonthFilter").value = "all";
+      renderProducts();
+    }
+
+    /* ==================== 트렌드 컨트롤 ==================== */
+    function setTrendScope(scope) {
+      trendScope = scope;
+      document.querySelectorAll(".scope-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.scope === scope);
+      });
+      populateTrendYears();
+      renderTrends();
+    }
+
     function populateTrendYears() {
       const sel = document.getElementById("trendYearFilter");
       const years = new Set(historyData.map(h => (h.date || "").slice(0, 4)).filter(Boolean));
+      [...allProducts, ...archiveProducts].forEach(p => {
+        if (p.depart_date && p.depart_date.length >= 4) years.add(p.depart_date.slice(0, 4));
+        if (p.archived_at && p.archived_at.length >= 4) years.add(p.archived_at.slice(0, 4));
+      });
       if (years.size === 0) years.add(getTodayKst().slice(0, 4));
       const sorted = Array.from(years).sort((a, b) => b.localeCompare(a));
       sel.innerHTML = `<option value="all">📅 전체 연도</option>` +
@@ -816,18 +1177,53 @@
     }
 
     function syncToolbarActive() {
-      document.querySelectorAll(".quarter-btn").forEach(b => b.classList.toggle("active", b.dataset.q === selectedQuarter));
+      const hasRange = Boolean(trendStartMonth || trendEndMonth);
+      document.querySelectorAll(".quarter-btn").forEach(b => b.classList.toggle("active", !hasRange && b.dataset.q === selectedQuarter));
       document.querySelectorAll(".period-btn").forEach(b => {
-        b.classList.toggle("active", selectedYear === "all" && selectedQuarter === "all" && Number(b.dataset.days) === trendDays);
+        b.classList.toggle("active", !hasRange && selectedYear === "all" && selectedQuarter === "all" && Number(b.dataset.days) === trendDays);
       });
+      document.getElementById("clearMonthRangeBtn").classList.toggle("show", hasRange);
     }
 
-    function onYearChange() { selectedYear = document.getElementById("trendYearFilter").value; syncToolbarActive(); renderTrends(); }
-    function setTrendQuarter(q) { selectedQuarter = q; syncToolbarActive(); renderTrends(); }
+    function onYearChange() {
+      trendStartMonth = ""; trendEndMonth = "";
+      document.getElementById("trendStartMonth").value = "";
+      document.getElementById("trendEndMonth").value = "";
+      selectedYear = document.getElementById("trendYearFilter").value;
+      syncToolbarActive(); renderTrends();
+    }
+    function setTrendQuarter(q) {
+      trendStartMonth = ""; trendEndMonth = "";
+      document.getElementById("trendStartMonth").value = "";
+      document.getElementById("trendEndMonth").value = "";
+      selectedQuarter = q;
+      syncToolbarActive(); renderTrends();
+    }
     function setTrendPeriod(days) {
       trendDays = days; selectedYear = "all"; selectedQuarter = "all";
+      trendStartMonth = ""; trendEndMonth = "";
       document.getElementById("trendYearFilter").value = "all";
+      document.getElementById("trendStartMonth").value = "";
+      document.getElementById("trendEndMonth").value = "";
       syncToolbarActive(); renderTrends();
+    }
+    function onMonthRangeChange() {
+      trendStartMonth = document.getElementById("trendStartMonth").value;
+      trendEndMonth = document.getElementById("trendEndMonth").value;
+      if (trendStartMonth || trendEndMonth) {
+        selectedYear = "all";
+        selectedQuarter = "all";
+        document.getElementById("trendYearFilter").value = "all";
+      }
+      syncToolbarActive();
+      renderTrends();
+    }
+    function clearMonthRange() {
+      trendStartMonth = ""; trendEndMonth = "";
+      document.getElementById("trendStartMonth").value = "";
+      document.getElementById("trendEndMonth").value = "";
+      syncToolbarActive();
+      renderTrends();
     }
     function setSelectedTier(tier) {
       selectedTier = tier;
@@ -856,12 +1252,13 @@
 
     async function loadData() {
       try {
-        const [dataRes, histRes] = await Promise.all([
+        const [dataRes, histRes, archRes] = await Promise.all([
           fetch(`data.json?t=${Date.now()}`),
-          fetch(`history.json?t=${Date.now()}`).catch(() => null)
+          fetch(`history.json?t=${Date.now()}`).catch(() => null),
+          fetch(`archive.json?t=${Date.now()}`).catch(() => null)
         ]);
         const data = await dataRes.json();
-        allProducts = (data.products || []).map(enrichProduct);
+        allProducts = (data.products || []).map(p => enrichProduct(p, false));
 
         if (histRes && histRes.ok) {
           const parsed = await histRes.json();
@@ -870,19 +1267,29 @@
           historyData = [];
         }
 
+        if (archRes && archRes.ok) {
+          const archJson = await archRes.json();
+          const rawArch = Array.isArray(archJson) ? archJson : (archJson.products || []);
+          archiveProducts = rawArch.map(p => enrichProduct(p, true));
+        } else {
+          archiveProducts = [];
+        }
+
         const todayCount = allProducts.filter(isTodayProduct).length;
         const dropCount = allProducts.filter(p => p.price_diff < 0).length;
         document.getElementById("countAll").textContent = allProducts.length;
         document.getElementById("countToday").textContent = todayCount;
+        document.getElementById("countArchive").textContent = archiveProducts.length;
         document.getElementById("countDays").textContent = `${historyData.length}일`;
         document.getElementById("updatedAt").textContent =
-          `최근 업데이트: ${data.updated_at || "-"} · 총 ${allProducts.length}개 (신규 ${todayCount} · 인하 ${dropCount})`;
+          `최근 업데이트: ${data.updated_at || "-"} · 현재 ${allProducts.length}건 · 과거 보관 ${archiveProducts.length}건 (신규 ${todayCount} · 인하 ${dropCount})`;
 
         renderRate(data.exchange_rate);
         if (currentView === "trend") {
           populateTrendYears();
           renderTrends();
         } else {
+          if (currentView === "archive") populateArchiveYears();
           renderAgencyTabs();
           populateAirlines();
           renderProducts();
@@ -1034,6 +1441,87 @@
       });
     }
 
+    /* ==================== 자체 상세 스냅샷 모달 ==================== */
+    let lastRenderedList = [];
+
+    function openDetailModal(idx) {
+      const p = lastRenderedList[idx];
+      if (!p) return;
+
+      const typeCls = p.type === "프랑스 단독" ? "badge-single" : "badge-multi";
+      const archBadge = p._archived ? `<span class="badge badge-arch">🗂️ 과거 보관 상품</span>` : `<span class="badge badge-single" style="background:#dbeafe;color:#1d4ed8;">🟢 현재 판매 중</span>`;
+      const condBadges = (p.conditions || []).map(c =>
+        `<span class="badge ${c === "비즈니스석" ? "badge-biz" : "badge-cond"}">${escapeHtml(c)}</span>`
+      ).join("");
+
+      document.getElementById("modalBadges").innerHTML = `
+        ${archBadge}
+        <span class="badge badge-agency">${escapeHtml(p.agency)}</span>
+        <span class="badge ${typeCls}">${escapeHtml(p.type)}</span>
+        <span class="badge badge-air">✈ ${escapeHtml(p.airline)}</span>
+        ${condBadges}
+      `;
+      document.getElementById("modalTitle").textContent = p.title;
+
+      const firstSeen = (p.first_seen || "-").slice(0, 10);
+      const lastSeen = p.archived_at || p.last_seen || "-";
+      document.getElementById("modalSubMeta").textContent =
+        p._archived
+          ? `최초 수집: ${firstSeen} · 판매 종료(보관): ${lastSeen}`
+          : `최초 수집: ${firstSeen} · 최근 확인: ${lastSeen}`;
+
+      document.getElementById("modalSpecGrid").innerHTML = `
+        <div class="spec-item"><span class="spec-k">최종 가격</span><span class="spec-v">${escapeHtml(p.price)}</span></div>
+        <div class="spec-item"><span class="spec-k">출발일</span><span class="spec-v">${escapeHtml(p.depart_date || "미표기")}</span></div>
+        <div class="spec-item"><span class="spec-k">일정 / 1일당 단가</span><span class="spec-v">${escapeHtml(p.duration_label || "-")} ${p.price_per_day ? `(1일 ${Math.round(p.price_per_day / 10000)}만원)` : ""}</span></div>
+        <div class="spec-item"><span class="spec-k">호텔 등급</span><span class="spec-v">${escapeHtml(p.hotel_grade || "등급 미표기")}</span></div>
+        <div class="spec-item"><span class="spec-k">여행 스타일</span><span class="spec-v">${escapeHtml(p.travel_style || "풀패키지")}</span></div>
+        <div class="spec-item"><span class="spec-k">주요 방문 도시</span><span class="spec-v">${escapeHtml((p.cities || []).join(", ") || "-")}</span></div>
+      `;
+
+      const phSec = document.getElementById("modalPriceHistSec");
+      const phList = document.getElementById("modalPriceHistory");
+      if (Array.isArray(p.price_history) && p.price_history.length > 0) {
+        phSec.style.display = "block";
+        phList.innerHTML = p.price_history.map(item =>
+          `<span class="phist-chip">${escapeHtml(item.date)} : <strong>${Number(item.price).toLocaleString()}원</strong></span>`
+        ).join("");
+      } else {
+        phSec.style.display = "none";
+      }
+
+      const snap = p.detail_snapshot || {};
+      const sections = [];
+      if (snap.highlights || p.summary_text) {
+        sections.push(`<div class="snap-sec"><h4>✨ 상품 핵심 포인트 · 요약</h4><pre>${escapeHtml(snap.highlights || p.summary_text)}</pre></div>`);
+      }
+      if (snap.included) {
+        sections.push(`<div class="snap-sec"><h4>✅ 포함 내역</h4><pre>${escapeHtml(snap.included)}</pre></div>`);
+      }
+      if (snap.excluded) {
+        sections.push(`<div class="snap-sec"><h4>❌ 불포함 내역</h4><pre>${escapeHtml(snap.excluded)}</pre></div>`);
+      }
+      if (snap.itinerary) {
+        sections.push(`<div class="snap-sec"><h4>🗓️ 일차별 주요 일정</h4><pre>${escapeHtml(snap.itinerary)}</pre></div>`);
+      }
+      if (sections.length === 0) {
+        sections.push(`<div class="snap-sec"><h4>📋 저장된 상세 내역</h4><pre>아직 상세 본문이 수집되지 않은 상품입니다. 다음 자동/수동 수집 시 신규 상품부터 표준 폼 스냅샷이 자동 기록됩니다.</pre></div>`);
+      }
+      document.getElementById("modalSnapshotBody").innerHTML = sections.join("");
+
+      const extLink = document.getElementById("modalExtLink");
+      extLink.href = p.url || "#";
+      document.getElementById("modalFooterNote").textContent = p._archived
+        ? "⚠️ 과거 상품은 여행사 원문 링크가 만료되었을 수 있습니다."
+        : (snap.fetched_at ? `상세 스냅샷 수집일: ${snap.fetched_at}` : "표준 통합 폼 스냅샷");
+
+      document.getElementById("detailModal").classList.add("show");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("show");
+    }
+
     /* ==================== 트렌드 분석 ==================== */
     function destroyTrendChart(id) {
       if (trendCharts[id]) { trendCharts[id].destroy(); delete trendCharts[id]; }
@@ -1055,17 +1543,7 @@
       };
     }
 
-    function buildLiveTierFallback() {
-      const budget = allProducts.filter(p => p.price_num > 0 && p.price_num < 4000000);
-      const mid = allProducts.filter(p => p.price_num >= 4000000 && p.price_num < 7000000);
-      const luxury = allProducts.filter(p => p.price_num >= 7000000);
-      return {
-        tier_counts: { "실속형": budget.length, "스탠다드": mid.length, "럭셔리": luxury.length },
-        tier_profiles: { "실속형": computeTierProfileFromProducts(budget), "럭셔리": computeTierProfileFromProducts(luxury) }
-      };
-    }
-
-    function buildLiveFallbackSnapshot() {
+    function buildSnapshotFromProductGroup(dateKey, items) {
       const region_counts = Object.fromEntries(REGIONS.map(r => [r, 0]));
       const new_region_counts = Object.fromEntries(REGIONS.map(r => [r, 0]));
       const type_counts = { "프랑스 단독": 0, "프랑스 멀티": 0 };
@@ -1074,7 +1552,7 @@
       const style_counts = { "자유 포함(세미팩)": 0, "풀패키지": 0 };
       const prices = [];
 
-      allProducts.forEach(p => {
+      items.forEach(p => {
         if (p.price_num > 0) prices.push(p.price_num);
         const regs = p.regions || ["파리·일드프랑스"];
         const isToday = isTodayProduct(p);
@@ -1088,20 +1566,72 @@
         style_counts[st] = (style_counts[st] || 0) + 1;
       });
 
+      const budget = items.filter(p => p.price_num > 0 && p.price_num < 4000000);
+      const mid = items.filter(p => p.price_num >= 4000000 && p.price_num < 7000000);
+      const luxury = items.filter(p => p.price_num >= 7000000);
+
+      // 해당 월에 가장 가까운 환율 매칭
+      let matchedRate = null;
+      if (fullRateHistory.length > 0 && dateKey.length >= 7) {
+        const ym = dateKey.slice(0, 7);
+        const monthRates = fullRateHistory.filter(r => r.date.startsWith(ym));
+        if (monthRates.length > 0) matchedRate = monthRates[monthRates.length - 1].rate;
+      }
+
       return {
-        date: getTodayKst(), total_count: allProducts.length, new_count: allProducts.filter(isTodayProduct).length,
-        eur_rate: null,
+        date: dateKey,
+        total_count: items.length,
+        new_count: items.filter(isTodayProduct).length,
+        eur_rate: matchedRate,
         avg_price: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0,
         min_price: prices.length ? Math.min(...prices) : 0,
-        region_counts, new_region_counts, type_counts, hotel_counts, airline_groups, style_counts,
-        ...buildLiveTierFallback()
+        region_counts,
+        new_region_counts,
+        type_counts,
+        hotel_counts,
+        airline_groups,
+        style_counts,
+        tier_counts: { "실속형": budget.length, "스탠다드": mid.length, "럭셔리": luxury.length },
+        tier_profiles: { "실속형": computeTierProfileFromProducts(budget), "럭셔리": computeTierProfileFromProducts(luxury) }
       };
     }
 
-    function renderAgencyPositionTable() {
+    function buildMonthlySeriesFromProducts(pool) {
+      const byMonth = {};
+      pool.forEach(p => {
+        const d = p.depart_date || p.archived_at || (p.first_seen || "").slice(0, 10);
+        if (d && d.length >= 7) {
+          const ym = d.slice(0, 7);
+          if (!byMonth[ym]) byMonth[ym] = [];
+          byMonth[ym].push(p);
+        }
+      });
+      const months = Object.keys(byMonth).sort();
+      if (months.length === 0) return [buildSnapshotFromProductGroup(getTodayKst(), pool)];
+      return months.map(ym => buildSnapshotFromProductGroup(`${ym}-01`, byMonth[ym]));
+    }
+
+    function matchDateFilters(dateStr) {
+      if (!dateStr) return false;
+      const ym = dateStr.slice(0, 7);
+      if (trendStartMonth && ym < trendStartMonth) return false;
+      if (trendEndMonth && ym > trendEndMonth) return false;
+      if (trendStartMonth || trendEndMonth) return true;
+
+      if (selectedYear !== "all" && !dateStr.startsWith(selectedYear)) return false;
+      if (selectedQuarter !== "all" && String(getQuarterNum(dateStr)) !== selectedQuarter) return false;
+      if (selectedYear === "all" && selectedQuarter === "all" && trendDays > 0) {
+        const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - trendDays);
+        const cutoffStr = cutoff.toISOString().slice(0, 10);
+        if (dateStr < cutoffStr) return false;
+      }
+      return true;
+    }
+
+    function renderAgencyPositionTable(pool) {
       const tbody = document.getElementById("agencyPositionBody");
       const byAgency = {};
-      allProducts.forEach(p => {
+      pool.forEach(p => {
         if (!byAgency[p.agency]) byAgency[p.agency] = [];
         byAgency[p.agency].push(p);
       });
@@ -1120,6 +1650,11 @@
         return { name, cnt, avgP, avgPpd, bPct, lPct, sPct, dPct, nsPct };
       }).sort((a, b) => b.cnt - a.cnt);
 
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#64748b;padding:24px;">선택한 조건에 해당하는 상품 데이터가 없습니다.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = rows.map(r => `
         <tr>
           <td>${escapeHtml(r.name)}</td>
@@ -1136,68 +1671,99 @@
     }
 
     function renderTrends() {
-      const liveTierFallback = buildLiveTierFallback();
-      const source = (historyData.length > 0 ? historyData : [buildLiveFallbackSnapshot()]).map(h => ({
-        ...h,
-        tier_counts: h.tier_counts || liveTierFallback.tier_counts,
-        tier_profiles: h.tier_profiles || liveTierFallback.tier_profiles
-      }));
+      // 1. 범위별 원본 풀 결정 (현재 / 과거 / 통합)
+      const rawPool = trendScope === "current"
+        ? allProducts
+        : trendScope === "archive"
+          ? archiveProducts
+          : [...allProducts, ...archiveProducts];
 
-      let filtered = source;
-      if (selectedYear !== "all") filtered = filtered.filter(h => (h.date || "").startsWith(selectedYear));
-      if (selectedQuarter !== "all") {
-        filtered = filtered.filter(h => String(getQuarterNum(h.date)) === selectedQuarter);
-      } else if (selectedYear === "all" && trendDays > 0) {
-        const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - trendDays);
-        const cutoffStr = cutoff.toISOString().slice(0, 10);
-        filtered = filtered.filter(h => (h.date || "") >= cutoffStr);
+      const hasCustomRange = Boolean(trendStartMonth || trendEndMonth);
+      // 구간 지정(예: 2025-03 ~ 2025-09) 또는 연도/분기 필터가 켜진 경우 상품 풀에도 반영
+      let activePool = rawPool;
+      if (hasCustomRange || selectedYear !== "all" || selectedQuarter !== "all") {
+        const rangedPool = rawPool.filter(p => {
+          const refDate = p.depart_date || p.archived_at || (p.first_seen || "").slice(0, 10);
+          return matchDateFilters(refDate);
+        });
+        if (rangedPool.length > 0) activePool = rangedPool;
       }
 
-      const isEmptySlice = filtered.length === 0;
-      const scopeParts = [];
-      if (selectedYear !== "all") scopeParts.push(`${selectedYear}년`);
-      if (selectedQuarter !== "all") scopeParts.push(`${selectedQuarter}분기`);
-      if (scopeParts.length === 0) scopeParts.push(trendDays === 0 ? "전체 누적" : `최근 ${trendDays}일`);
+      // 2. 시계열 스냅샷 결정
+      let sourceSeries = [];
+      if (trendScope === "current" && historyData.length > 0) {
+        const liveSnap = buildSnapshotFromProductGroup(getTodayKst(), allProducts);
+        sourceSeries = historyData.map(h => ({
+          ...h,
+          tier_counts: h.tier_counts || liveSnap.tier_counts,
+          tier_profiles: h.tier_profiles || liveSnap.tier_profiles
+        }));
+      } else {
+        sourceSeries = buildMonthlySeriesFromProducts(rawPool);
+      }
+
+      let filteredSeries = sourceSeries.filter(h => matchDateFilters(h.date));
+      // 만약 current 모드에서 history.json에 2025-03~09 기록이 없지만 출발일/보관 데이터는 있다면 출발월 기반 시계열로 대체
+      if (filteredSeries.length === 0 && (hasCustomRange || selectedYear !== "all" || selectedQuarter !== "all")) {
+        const fallbackMonthly = buildMonthlySeriesFromProducts(activePool).filter(h => matchDateFilters(h.date));
+        if (fallbackMonthly.length > 0) filteredSeries = fallbackMonthly;
+      }
+
+      const isEmptySlice = filteredSeries.length === 0;
+      const scopeNameMap = { current: "현재 상품만", archive: "과거 상품만", combined: "현재+과거 통합" };
+      const scopeParts = [`[${scopeNameMap[trendScope]}]`];
+      if (hasCustomRange) {
+        scopeParts.push(`${trendStartMonth || "처음"} ~ ${trendEndMonth || "현재"}`);
+      } else {
+        if (selectedYear !== "all") scopeParts.push(`${selectedYear}년`);
+        if (selectedQuarter !== "all") scopeParts.push(`${selectedQuarter}분기`);
+        if (selectedYear === "all" && selectedQuarter === "all") {
+          scopeParts.push(trendDays === 0 ? "전체 누적" : `최근 ${trendDays}일`);
+        }
+      }
 
       document.getElementById("trendNotice").textContent = isEmptySlice
-        ? `${scopeParts.join(" ")}에 누적된 데이터가 아직 없습니다. (최근 데이터 표시)`
-        : `${scopeParts.join(" ")} · 총 ${filtered.length}일치 영구 보관 데이터 기준`;
+        ? `${scopeParts.join(" ")} 조건에 데이터가 부족해 전체 기준을 표시합니다.`
+        : `${scopeParts.join(" ")} · 총 ${activePool.length}개 상품 분석 중`;
 
-      if (isEmptySlice) filtered = source.slice(-1);
+      if (isEmptySlice) filteredSeries = sourceSeries.slice(-1);
 
-      const latest = filtered[filtered.length - 1];
-      const labels = filtered.map(h => h.date.slice(2));
+      const latest = filteredSeries[filteredSeries.length - 1];
+      const labels = filteredSeries.map(h => h.date.slice(0, 7));
+
+      // 상품 풀 기반 요약 스냅샷 (KPI, 포지셔닝 표, 조건, 권역/호텔/항공 분포용)
+      const poolSnap = buildSnapshotFromProductGroup(getTodayKst(), activePool);
 
       // KPI 1: 실속 vs 럭셔리
-      const tc = latest.tier_counts || { "실속형": 0, "스탠다드": 0, "럭셔리": 0 };
+      const tc = poolSnap.tier_counts;
       const tTot = (tc["실속형"] + tc["스탠다드"] + tc["럭셔리"]) || 1;
       document.getElementById("kpiTierRatio").textContent = `${Math.round((tc["실속형"] / tTot) * 100)}% : ${Math.round((tc["럭셔리"] / tTot) * 100)}%`;
       document.getElementById("kpiTierSub").textContent = `실속 ${tc["실속형"]}건 · 스탠다드 ${tc["스탠다드"]}건 · 럭셔리 ${tc["럭셔리"]}건`;
 
       // KPI 2: 평균가 + 1일당 평균
-      const ppds = allProducts.map(p => p.price_per_day).filter(v => v > 0);
+      const ppds = activePool.map(p => p.price_per_day).filter(v => v > 0);
       const avgPpd = ppds.length ? Math.round(ppds.reduce((a, b) => a + b, 0) / ppds.length / 10000) : 0;
-      document.getElementById("kpiAvgPrice").textContent = latest.avg_price ? `${Math.round(latest.avg_price / 10000).toLocaleString()}만원` : "-";
+      document.getElementById("kpiAvgPrice").textContent = poolSnap.avg_price ? `${Math.round(poolSnap.avg_price / 10000).toLocaleString()}만원` : "-";
       document.getElementById("kpiMinPrice").textContent =
-        `1일당 평균 ${avgPpd ? avgPpd + "만원" : "-"} · 최저 ${latest.min_price ? Math.round(latest.min_price / 10000) + "만원" : "-"}`;
+        `1일당 평균 ${avgPpd ? avgPpd + "만원" : "-"} · 최저 ${poolSnap.min_price ? Math.round(poolSnap.min_price / 10000) + "만원" : "-"}`;
 
       // KPI 3: 최다 권역
-      const regEntries = REGIONS.map(r => [r, latest.region_counts?.[r] || 0]);
+      const regEntries = REGIONS.map(r => [r, poolSnap.region_counts[r] || 0]);
       const regTotal = regEntries.reduce((s, [, v]) => s + v, 0) || 1;
       regEntries.sort((a, b) => b[1] - a[1]);
       document.getElementById("kpiTopRegion").textContent = regEntries[0][0];
       document.getElementById("kpiTopRegionSub").textContent = `전체 비중 ${Math.round((regEntries[0][1] / regTotal) * 100)}% (${regEntries[0][1]}건)`;
 
       // KPI 4: 가격 인하 / 자유포함
-      const dropCnt = allProducts.filter(p => p.price_diff < 0).length;
-      const freeCnt = latest.style_counts?.["자유 포함(세미팩)"] || 0;
-      const styleTot = (freeCnt + (latest.style_counts?.["풀패키지"] || 0)) || 1;
+      const dropCnt = activePool.filter(p => p.price_diff < 0).length;
+      const freeCnt = poolSnap.style_counts["자유 포함(세미팩)"] || 0;
+      const styleTot = (freeCnt + (poolSnap.style_counts["풀패키지"] || 0)) || 1;
       document.getElementById("kpiDropFree").textContent = `인하 ${dropCnt}건 · 자유 ${Math.round((freeCnt / styleTot) * 100)}%`;
-      document.getElementById("kpiDropFreeSub").textContent = `자유 포함 ${freeCnt}건 / 전체 ${allProducts.length}건`;
+      document.getElementById("kpiDropFreeSub").textContent = `자유 포함 ${freeCnt}건 / 대상 ${activePool.length}건`;
 
-      // 신규 차트 1: 출발 월별 공급량 & 평균가
+      // 차트 1: 출발 월별 공급량 & 평균가
       const mMap = {};
-      allProducts.forEach(p => {
+      activePool.forEach(p => {
         if (p.depart_date && /^\d{4}-\d{2}/.test(p.depart_date)) {
           const ym = p.depart_date.slice(0, 7);
           if (!mMap[ym]) mMap[ym] = { count: 0, prices: [] };
@@ -1228,11 +1794,11 @@
         }
       });
 
-      // 신규 표: 여행사별 포지셔닝 비교표
-      renderAgencyPositionTable();
+      // 표: 여행사별 포지셔닝 비교표
+      renderAgencyPositionTable(activePool);
 
       // 가격대별 비중 추이
-      const tierTrendData = (tierName) => filtered.map(h => {
+      const tierTrendData = (tierName) => filteredSeries.map(h => {
         const c = h.tier_counts || {};
         const tot = ((c["실속형"] || 0) + (c["스탠다드"] || 0) + (c["럭셔리"] || 0)) || 1;
         return Number((((c[tierName] || 0) / tot) * 100).toFixed(1));
@@ -1252,8 +1818,8 @@
       });
 
       // 실속형 vs 럭셔리 구성 비교
-      const bp = latest.tier_profiles?.["실속형"] || {};
-      const lp = latest.tier_profiles?.["럭셔리"] || {};
+      const bp = poolSnap.tier_profiles["실속형"] || {};
+      const lp = poolSnap.tier_profiles["럭셔리"] || {};
       destroyTrendChart("tierCompare");
       trendCharts.tierCompare = new Chart(document.getElementById("chartTierCompare"), {
         type: "bar",
@@ -1268,7 +1834,7 @@
       });
 
       // 등급별 내부 트렌드
-      const extractTierMetric = (metric) => filtered.map(h => h.tier_profiles?.[selectedTier]?.[metric] ?? 0);
+      const extractTierMetric = (metric) => filteredSeries.map(h => h.tier_profiles?.[selectedTier]?.[metric] ?? 0);
       destroyTrendChart("tierInternal");
       trendCharts.tierInternal = new Chart(document.getElementById("chartTierInternal"), {
         type: "line",
@@ -1285,9 +1851,8 @@
       });
 
       // 분기별 증감 추이
-      const qSource = (selectedYear !== "all" || selectedQuarter !== "all") ? filtered : source;
       const qMap = {};
-      qSource.forEach(h => {
+      filteredSeries.forEach(h => {
         const qk = getQuarterKey(h.date);
         if (!qMap[qk]) qMap[qk] = { totals: [], newSum: 0 };
         qMap[qk].totals.push(h.total_count || 0);
@@ -1305,7 +1870,7 @@
         qoqEl.textContent = `최근 분기(${qKeys[qKeys.length - 1]}) 전분기 대비 ${diff >= 0 ? "▲" : "▼"} ${Math.abs(diff)}건 (${diff >= 0 ? "+" : ""}${pct}%)`;
       } else {
         qoqEl.className = "qoq-badge";
-        qoqEl.textContent = `${qKeys[0] || "-"} 평균 ${qAvgTotals[0] || 0}건 (다음 분기부터 증감률 표시)`;
+        qoqEl.textContent = `${qKeys[0] || "-"} 평균 ${qAvgTotals[0] || 0}건`;
       }
 
       destroyTrendChart("quarterlyVolume");
@@ -1314,21 +1879,21 @@
         data: {
           labels: qKeys,
           datasets: [
-            { type: "bar", label: "분기 평균 전체 상품 수(건)", data: qAvgTotals, backgroundColor: "rgba(79, 70, 229, 0.82)", borderRadius: 8, yAxisID: "y" },
-            { type: "line", label: "분기 신규 상품 누적(건)", data: qNewSums, borderColor: "#e11d48", backgroundColor: "#e11d48", borderWidth: 2.5, tension: 0.3, yAxisID: "y1" }
+            { type: "bar", label: "분기 상품 수(건)", data: qAvgTotals, backgroundColor: "rgba(79, 70, 229, 0.82)", borderRadius: 8, yAxisID: "y" },
+            { type: "line", label: "신규 상품 누적(건)", data: qNewSums, borderColor: "#e11d48", backgroundColor: "#e11d48", borderWidth: 2.5, tension: 0.3, yAxisID: "y1" }
           ]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
           scales: {
-            y: { beginAtZero: true, position: "left", title: { display: true, text: "평균 상품 수(건)" } },
+            y: { beginAtZero: true, position: "left", title: { display: true, text: "상품 수(건)" } },
             y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "신규 누적(건)" } }
           }
         }
       });
 
-      // 신규 차트 3: 핵심 조건 분포
-      const condCounts = CONDITION_TAGS.map(tag => allProducts.filter(p => (p.conditions || []).includes(tag)).length);
+      // 핵심 조건 분포
+      const condCounts = CONDITION_TAGS.map(tag => activePool.filter(p => (p.conditions || []).includes(tag)).length);
       destroyTrendChart("conditions");
       trendCharts.conditions = new Chart(document.getElementById("chartConditions"), {
         type: "bar",
@@ -1351,8 +1916,8 @@
         data: {
           labels,
           datasets: [
-            { label: "평균 패키지 가격(만원)", data: filtered.map(h => h.avg_price ? Math.round(h.avg_price / 10000) : null), borderColor: "#4f46e5", yAxisID: "y", tension: 0.3, borderWidth: 2.5 },
-            { label: "유로 환율(원)", data: filtered.map(h => h.eur_rate || null), borderColor: "#f59e0b", borderDash: [5, 5], yAxisID: "y1", tension: 0.3, borderWidth: 2 }
+            { label: "평균 패키지 가격(만원)", data: filteredSeries.map(h => h.avg_price ? Math.round(h.avg_price / 10000) : null), borderColor: "#4f46e5", yAxisID: "y", tension: 0.3, borderWidth: 2.5 },
+            { label: "유로 환율(원)", data: filteredSeries.map(h => h.eur_rate || null), borderColor: "#f59e0b", borderDash: [5, 5], yAxisID: "y1", tension: 0.3, borderWidth: 2 }
           ]
         },
         options: {
@@ -1364,21 +1929,17 @@
         }
       });
 
-      // 권역별 분포 (전체 vs 신규)
-      const newRegSum = Object.fromEntries(REGIONS.map(r => [r, 0]));
-      filtered.forEach(h => { REGIONS.forEach(r => { newRegSum[r] += (h.new_region_counts?.[r] || 0); }); });
-      const newRegTotal = Object.values(newRegSum).reduce((a, b) => a + b, 0) || 1;
+      // 권역별 분포
       destroyTrendChart("regionCompare");
       trendCharts.regionCompare = new Chart(document.getElementById("chartRegionCompare"), {
         type: "bar",
         data: {
           labels: REGIONS,
           datasets: [
-            { label: "기간 말 전체 비중(%)", data: REGIONS.map(r => Number((((latest.region_counts?.[r] || 0) / regTotal) * 100).toFixed(1))), backgroundColor: "#4f46e5", borderRadius: 6 },
-            { label: "기간 내 신규 비중(%)", data: REGIONS.map(r => Number(((newRegSum[r] / newRegTotal) * 100).toFixed(1))), backgroundColor: "#f43f5e", borderRadius: 6 }
+            { label: "권역 비중(%)", data: REGIONS.map(r => Number((((poolSnap.region_counts[r] || 0) / regTotal) * 100).toFixed(1))), backgroundColor: "#4f46e5", borderRadius: 6 }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } } }
       });
 
       // 호텔 등급 & 항공사 구성
@@ -1390,9 +1951,9 @@
           datasets: [{
             label: "상품 수(건)",
             data: [
-              latest.hotel_counts?.["5성급/특급"] || 0, latest.hotel_counts?.["4성급"] || 0,
-              latest.hotel_counts?.["3성급"] || 0, latest.hotel_counts?.["산장/알베르게"] || 0,
-              latest.airline_groups?.["국적기"] || 0, latest.airline_groups?.["외항사"] || 0
+              poolSnap.hotel_counts["5성급/특급"] || 0, poolSnap.hotel_counts["4성급"] || 0,
+              poolSnap.hotel_counts["3성급"] || 0, poolSnap.hotel_counts["산장/알베르게"] || 0,
+              poolSnap.airline_groups["국적기"] || 0, poolSnap.airline_groups["외항사"] || 0
             ],
             backgroundColor: ["#7c3aed", "#8b5cf6", "#a78bfa", "#c4b5fd", "#2563eb", "#60a5fa"],
             borderRadius: 8
@@ -1409,7 +1970,7 @@
           labels,
           datasets: REGIONS.map((r, i) => ({
             label: r,
-            data: filtered.map(h => {
+            data: filteredSeries.map(h => {
               const tot = REGIONS.reduce((s, k) => s + (h.region_counts?.[k] || 0), 0) || 1;
               return Number((((h.region_counts?.[r] || 0) / tot) * 100).toFixed(1));
             }),
@@ -1456,11 +2017,26 @@
       const condVal = document.getElementById("conditionFilter").value;
       const priceVal = document.getElementById("priceFilter").value;
       const sortVal = document.getElementById("sortFilter").value;
-      const newOnly = document.getElementById("newOnly").checked;
+      const newOnly = currentView !== "archive" && document.getElementById("newOnly").checked;
       const dropOnly = document.getElementById("priceDropOnly").checked;
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
+      // 과거 상품 전용 연도·분기·월 셀렉트 값
+      const archBasis = document.getElementById("archiveDateBasis").value;
+      const archYear = document.getElementById("archiveYearFilter").value;
+      const archQuarter = document.getElementById("archiveQuarterFilter").value;
+      const archMonth = document.getElementById("archiveMonthFilter").value;
+
       let list = base.filter(p => {
+        if (currentView === "archive") {
+          const refDate = archBasis === "archived"
+            ? (p.archived_at || p.last_seen || "")
+            : (p.depart_date || "");
+          if (archYear !== "all" && !refDate.startsWith(archYear)) return false;
+          if (archQuarter !== "all" && String(getQuarterNum(refDate)) !== archQuarter) return false;
+          if (archMonth !== "all" && refDate.slice(5, 7) !== archMonth) return false;
+        }
+
         if (selectedAgency !== "전체" && p.agency !== selectedAgency) return false;
         if (dateVal && p.depart_date !== dateVal) return false;
         if (typeVal !== "all" && p.type !== typeVal) return false;
@@ -1474,7 +2050,7 @@
         if (newOnly && !isEffectiveNew(p)) return false;
         if (dropOnly && !(p.price_diff < 0)) return false;
         if (query) {
-          const hay = `${p.title} ${(p.cities || []).join(" ")} ${(p.regions || []).join(" ")} ${(p.conditions || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""}`.toLowerCase();
+          const hay = `${p.title} ${(p.cities || []).join(" ")} ${(p.regions || []).join(" ")} ${(p.conditions || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""} ${p.summary_text || ""}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -1482,6 +2058,8 @@
 
       if (sortVal === "depart_asc") {
         list.sort((a, b) => (a.depart_date || "9999-99-99").localeCompare(b.depart_date || "9999-99-99") || (a.price_num || 0) - (b.price_num || 0));
+      } else if (sortVal === "depart_desc") {
+        list.sort((a, b) => (b.depart_date || "0000-00-00").localeCompare(a.depart_date || "0000-00-00"));
       } else if (sortVal === "price_per_day_asc") {
         list.sort((a, b) => (a.price_per_day || 99999999) - (b.price_per_day || 99999999));
       } else if (sortVal === "price_asc") {
@@ -1492,16 +2070,19 @@
         list.sort((a, b) => (isEffectiveNew(b) ? 1 : 0) - (isEffectiveNew(a) ? 1 : 0));
       }
 
-      document.getElementById("filteredCount").textContent =
-        `${currentView === "today" ? "오늘 신규 " : ""}검색 결과 ${list.length}건`;
+      lastRenderedList = list;
+      const prefix = currentView === "today" ? "오늘 신규 " : (currentView === "archive" ? "과거 기록 " : "");
+      document.getElementById("filteredCount").textContent = `${prefix}검색 결과 ${list.length}건`;
 
       const grid = document.getElementById("productGrid");
       if (list.length === 0) {
-        grid.innerHTML = `<div class="empty">선택한 조건에 맞는 프랑스 패키지 상품이 없습니다.</div>`;
+        grid.innerHTML = currentView === "archive"
+          ? `<div class="empty">보관된 과거 상품 기록이 아직 없습니다.<br><span style="font-size:13px;font-weight:500;">다음 수집부터 사이트에서 판매 종료·사라진 상품이 자동으로 이곳에 영구 누적됩니다.</span></div>`
+          : `<div class="empty">선택한 조건에 맞는 프랑스 패키지 상품이 없습니다.</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = list.map((p, idx) => {
         const effectiveNew = isEffectiveNew(p);
         const encodedKey = encodeURIComponent(getProductKey(p));
         const typeCls = p.type === "프랑스 단독" ? "badge-single" : "badge-multi";
@@ -1515,17 +2096,25 @@
 
         let departHtml = `<div class="depart-box">📅 출발일 미표기</div>`;
         if (p.depart_date) {
-          const dday = getDday(p.depart_date);
-          let ddayBadge = "", urgentCls = "";
-          if (dday !== null) {
-            if (dday === 0) { ddayBadge = `<span class="dday-chip">D-DAY</span>`; urgentCls = "urgent"; }
-            else if (dday > 0) { ddayBadge = `<span class="dday-chip">D-${dday}</span>`; if (dday <= 30) urgentCls = "urgent"; }
+          if (p._archived) {
+            departHtml = `<div class="depart-box">📅 출발 ${escapeHtml(p.depart_date)}</div>`;
+          } else {
+            const dday = getDday(p.depart_date);
+            let ddayBadge = "", urgentCls = "";
+            if (dday !== null) {
+              if (dday === 0) { ddayBadge = `<span class="dday-chip">D-DAY</span>`; urgentCls = "urgent"; }
+              else if (dday > 0) { ddayBadge = `<span class="dday-chip">D-${dday}</span>`; if (dday <= 30) urgentCls = "urgent"; }
+            }
+            departHtml = `<div class="depart-box ${urgentCls}">📅 ${escapeHtml(p.depart_date)} ${ddayBadge}</div>`;
           }
-          departHtml = `<div class="depart-box ${urgentCls}">📅 ${escapeHtml(p.depart_date)} ${ddayBadge}</div>`;
         }
 
         const durationHtml = p.duration_label
           ? `<div class="duration-box">🕒 ${escapeHtml(p.duration_label)}${p.price_per_day ? ` · 1일 ${Math.round(p.price_per_day / 10000)}만원` : ""}</div>`
+          : "";
+
+        const archPeriodHtml = p._archived && (p.archived_at || p.last_seen)
+          ? `<div class="depart-box" style="background:#f1f5f9;">🗂️ 보관 ${escapeHtml(p.archived_at || p.last_seen)}</div>`
           : "";
 
         let diffHtml = "";
@@ -1535,8 +2124,12 @@
           diffHtml = `<span class="price-diff-tag up">▲ ${Math.round(p.price_diff / 10000).toLocaleString()}만원 인상</span>`;
         }
 
+        const topRightHtml = p._archived
+          ? `<span class="badge badge-arch">종료됨</span>`
+          : `<button class="new-toggle ${effectiveNew ? "on" : "off"}" onclick="toggleNew('${encodedKey}')">${effectiveNew ? "NEW" : "+ NEW"}</button>`;
+
         return `
-          <article class="card">
+          <article class="card ${p._archived ? "archived-card" : ""}">
             <div>
               <div class="card-top">
                 <div class="badges">
@@ -1547,14 +2140,13 @@
                   ${styleHtml}
                   ${condHtml}
                 </div>
-                <button class="new-toggle ${effectiveNew ? "on" : "off"}" onclick="toggleNew('${encodedKey}')">
-                  ${effectiveNew ? "NEW" : "+ NEW"}
-                </button>
+                ${topRightHtml}
               </div>
               <h2 class="card-title">${escapeHtml(p.title)}</h2>
               <div class="meta-row">
                 ${departHtml}
                 ${durationHtml}
+                ${archPeriodHtml}
               </div>
               <div class="cities">${citiesHtml}</div>
             </div>
@@ -1563,7 +2155,10 @@
                 <div class="price">${escapeHtml(p.price)}</div>
                 ${diffHtml}
               </div>
-              <a class="link-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">상품 보기 →</a>
+              <div class="card-actions">
+                <button class="snap-btn" onclick="openDetailModal(${idx})">📋 상세 스냅샷</button>
+                <a class="link-btn ${p._archived ? "muted" : ""}" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${p._archived ? "원문 ↗" : "상품 보기 →"}</a>
+              </div>
             </div>
           </article>
         `;
@@ -1619,8 +2214,8 @@
         );
 
         if (res.status === 204) {
-          btn.textContent = "✅ 수집 시작됨 (약 15분 소요)";
-          alert("GitHub Actions 수집을 시작했습니다.\n완료 및 화면 반영까지 약 15분 정도 걸립니다.");
+          btn.textContent = "✅ 수집 시작됨 (약 5분 소요)";
+          alert("GitHub Actions 수집을 시작했습니다.\n병렬 수집 적용으로 완료 및 화면 반영까지 약 5~6분 정도 걸립니다.");
         } else if (res.status === 401 || res.status === 403) {
           localStorage.removeItem(GH_TOKEN_KEY);
           btn.textContent = "⚡ 지금 수집 실행";
