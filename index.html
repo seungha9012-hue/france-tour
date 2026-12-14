@@ -1679,19 +1679,20 @@
           : [...allProducts, ...archiveProducts];
 
       const hasCustomRange = Boolean(trendStartMonth || trendEndMonth);
-      // 구간 지정(예: 2025-03 ~ 2025-09) 또는 연도/분기 필터가 켜진 경우 상품 풀에도 반영
+      // 구간 지정(예: 2025-03 ~ 2025-09) 또는 연도/분기 필터가 켜진 경우 해당 기간 상품만 정확히 필터링
       let activePool = rawPool;
       if (hasCustomRange || selectedYear !== "all" || selectedQuarter !== "all") {
-        const rangedPool = rawPool.filter(p => {
+        activePool = rawPool.filter(p => {
           const refDate = p.depart_date || p.archived_at || (p.first_seen || "").slice(0, 10);
           return matchDateFilters(refDate);
         });
-        if (rangedPool.length > 0) activePool = rangedPool;
       }
 
-      // 2. 시계열 스냅샷 결정
+      // 2. 시계열 스냅샷 결정 (일별 history vs 월별 집계 구분)
       let sourceSeries = [];
+      let isDailySeries = false;
       if (trendScope === "current" && historyData.length > 0) {
+        isDailySeries = true;
         const liveSnap = buildSnapshotFromProductGroup(getTodayKst(), allProducts);
         sourceSeries = historyData.map(h => ({
           ...h,
@@ -1703,13 +1704,15 @@
       }
 
       let filteredSeries = sourceSeries.filter(h => matchDateFilters(h.date));
-      // 만약 current 모드에서 history.json에 2025-03~09 기록이 없지만 출발일/보관 데이터는 있다면 출발월 기반 시계열로 대체
-      if (filteredSeries.length === 0 && (hasCustomRange || selectedYear !== "all" || selectedQuarter !== "all")) {
+      if (filteredSeries.length === 0 && activePool.length > 0 && (hasCustomRange || selectedYear !== "all" || selectedQuarter !== "all")) {
         const fallbackMonthly = buildMonthlySeriesFromProducts(activePool).filter(h => matchDateFilters(h.date));
-        if (fallbackMonthly.length > 0) filteredSeries = fallbackMonthly;
+        if (fallbackMonthly.length > 0) {
+          filteredSeries = fallbackMonthly;
+          isDailySeries = false;
+        }
       }
 
-      const isEmptySlice = filteredSeries.length === 0;
+      const isEmptySlice = filteredSeries.length === 0 && activePool.length === 0;
       const scopeNameMap = { current: "현재 상품만", archive: "과거 상품만", combined: "현재+과거 통합" };
       const scopeParts = [`[${scopeNameMap[trendScope]}]`];
       if (hasCustomRange) {
@@ -1723,13 +1726,10 @@
       }
 
       document.getElementById("trendNotice").textContent = isEmptySlice
-        ? `${scopeParts.join(" ")} 조건에 데이터가 부족해 전체 기준을 표시합니다.`
+        ? `${scopeParts.join(" ")} 조건에 해당하는 데이터가 아직 없습니다.`
         : `${scopeParts.join(" ")} · 총 ${activePool.length}개 상품 분석 중`;
 
-      if (isEmptySlice) filteredSeries = sourceSeries.slice(-1);
-
-      const latest = filteredSeries[filteredSeries.length - 1];
-      const labels = filteredSeries.map(h => h.date.slice(0, 7));
+      const labels = filteredSeries.map(h => isDailySeries ? h.date.slice(2) : h.date.slice(0, 7));
 
       // 상품 풀 기반 요약 스냅샷 (KPI, 포지셔닝 표, 조건, 권역/호텔/항공 분포용)
       const poolSnap = buildSnapshotFromProductGroup(getTodayKst(), activePool);
@@ -1737,7 +1737,9 @@
       // KPI 1: 실속 vs 럭셔리
       const tc = poolSnap.tier_counts;
       const tTot = (tc["실속형"] + tc["스탠다드"] + tc["럭셔리"]) || 1;
-      document.getElementById("kpiTierRatio").textContent = `${Math.round((tc["실속형"] / tTot) * 100)}% : ${Math.round((tc["럭셔리"] / tTot) * 100)}%`;
+      document.getElementById("kpiTierRatio").textContent = activePool.length
+        ? `${Math.round((tc["실속형"] / tTot) * 100)}% : ${Math.round((tc["럭셔리"] / tTot) * 100)}%`
+        : "-";
       document.getElementById("kpiTierSub").textContent = `실속 ${tc["실속형"]}건 · 스탠다드 ${tc["스탠다드"]}건 · 럭셔리 ${tc["럭셔리"]}건`;
 
       // KPI 2: 평균가 + 1일당 평균
@@ -1751,8 +1753,10 @@
       const regEntries = REGIONS.map(r => [r, poolSnap.region_counts[r] || 0]);
       const regTotal = regEntries.reduce((s, [, v]) => s + v, 0) || 1;
       regEntries.sort((a, b) => b[1] - a[1]);
-      document.getElementById("kpiTopRegion").textContent = regEntries[0][0];
-      document.getElementById("kpiTopRegionSub").textContent = `전체 비중 ${Math.round((regEntries[0][1] / regTotal) * 100)}% (${regEntries[0][1]}건)`;
+      document.getElementById("kpiTopRegion").textContent = regEntries[0][1] > 0 ? regEntries[0][0] : "-";
+      document.getElementById("kpiTopRegionSub").textContent = regEntries[0][1] > 0
+        ? `전체 비중 ${Math.round((regEntries[0][1] / regTotal) * 100)}% (${regEntries[0][1]}건)`
+        : "해당 기간 데이터 없음";
 
       // KPI 4: 가격 인하 / 자유포함
       const dropCnt = activePool.filter(p => p.price_diff < 0).length;
