@@ -1,0 +1,54 @@
+=== https://quotation-api-cdn.dunamu.com/v1/forex/recent?codes=FRX.KRWEUR
+
+=== https://open.er-api.com/v6/latest/EUR
+HTTP/2 200 
+date: Tue, 15 Dec 2026 23:35:21 GMT
+access-control-allow-origin: *
+cache-control: public, max-age=3600
+{"result":"success","provider":"https://www.exchangerate-api.com","documentation":"https://www.exchangerate-api.com/docs/free","terms_of_use":"https://www.exchangerate-api.com/terms","time_last_update_unix":1797292951,"time_last_update_utc":"Tue, 15 Dec 2026 00:02:31 +0000","time_next_update_unix":1797381341,"time_next_update_utc":"Wed, 16 Dec 2026 00:35:41 +0000","time_eol_unix":0,"base_code":"EUR","rates":{"EUR":1,"AED":3.94939,"AFN":71.80519,"ALL":89.497209,"AMD":386.718259,"ANG":1.924958,"AOA":1028.926373,"ARS":1752.258357,"AUD":1.662806,"AWG":1.924958,"AZN":1.831307,"BAM":1.95583,"BBD":2.
+=== https://api.frankfurter.app/latest?from=EUR&to=KRW
+HTTP/2 301 
+date: Tue, 15 Dec 2026 23:35:22 GMT
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>cloudflare</center>
+</body>
+</html>
+
+=== https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json
+HTTP/2 200 
+access-control-allow-origin: *
+access-control-expose-headers: *
+cache-control: public, max-age=604800, s-maxage=43200
+date: Tue, 15 Dec 2026 23:35:22 GMT
+{
+	"date": "2026-12-14",
+	"eur": {
+		"1inch": 22.44677612,
+		"aave": 0.011968007,
+		"ada": 8.69387782,
+		"aed": 3.95023986,
+		"afn": 71.6466581,
+		"akt": 2.94281448,
+		"algo": 11.38104677,
+		"all": 89.48214766,
+		"amd": 386.30979513,
+		"amp": 2351.47541056,
+		"ang": 1.93876173,
+		"aoa": 989.84418144,
+		"ape": 22.20748921,
+		"apt": 3.21749138,
+		"ar": 0.56564863,
+		"arb": 10.57646783,
+		"ars": 1752.7020183,
+		"atom": 1.08472581,
+		"ats": 13.7603,
+		"aud": 1.6584241,
+		"avax": 0.18857603,
+		"awg": 1.92537219,
+		"axs": 2.11578068,
+		"azm": 9142.88970186,
+		"azn": 1.82857794,
+		"bake": 4577.619305
