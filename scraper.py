@@ -1406,6 +1406,26 @@ async def extract_generic(page, name, base_domain, api_jsons, seen):
             continue
     return products
 
+async def goto_with_retry(page, url, name, attempts=3):
+    """사이트 응답이 느릴 때(노랑풍선 등) 한 번의 시간 초과로 전체 수집이 0건이 되지 않도록 재시도."""
+    last_err = None
+    for i in range(attempts):
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            return
+        except Exception as e:
+            last_err = e
+            # 시간 초과여도 본문이 이미 그려졌다면 그대로 진행
+            try:
+                if len(await page.content()) > 20000 and await page.locator("body *").count() > 50:
+                    print(f"[{name}] 페이지 로딩 지연, 이미 표시된 내용으로 진행")
+                    return
+            except Exception:
+                pass
+            print(f"[{name}] 페이지 열기 재시도 {i + 1}/{attempts}: {e}")
+            await page.wait_for_timeout(5000)
+    raise last_err
+
 async def scrape_agency(browser, semaphore, agency):
     name = agency["name"]
     mode = agency.get("mode", "direct")
@@ -1454,7 +1474,7 @@ async def scrape_agency(browser, semaphore, agency):
                         break
                     products.extend(page_items)
             else:
-                await page.goto(agency["url"], wait_until="domcontentloaded", timeout=35000)
+                await goto_with_retry(page, agency["url"], name)
                 await page.wait_for_timeout(4000)
                 await page.keyboard.press("Escape")
 
