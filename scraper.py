@@ -71,6 +71,22 @@ FREE_STYLE_KEYWORDS = [
 
 CONDITION_TAGS = ["노쇼핑", "노옵션", "노팁", "비즈니스석", "직항"]
 
+def modetour_search_url():
+    """검색 기간을 실행일 기준으로 자동 계산(고정 날짜가 지나면 결과가 비는 문제 방지)."""
+    today = datetime.now(timezone(timedelta(hours=9))).date()
+    sf = today.strftime("%Y-%m-%d")
+    st = (today + timedelta(days=365)).strftime("%Y-%m-%d")
+    return (
+        "https://www.modetour.com/main-page/search-result?ty=o&dm=p"
+        "&an=%ED%94%84%EB%9E%91%EC%8A%A4&akn=321&tn=0"
+        f"&sf={sf}&st={st}&f.sp=SEL&f.tn=%ED%8C%A8%ED%82%A4%EC%A7%80"
+    )
+
+MODETOUR_MAX_MONTHS = 12          # 상품 그룹당 몇 개월치 달력을 넘겨볼지
+MODETOUR_EXTRA_DATES_PER_MONTH = 0  # 월별 첫 출발일 외에 추가로 클릭할 출발일 수(늘리면 수집량↑, 시간↑)
+YBTOUR_MAX_PAGES = 5
+YBTOUR_MAX_EVENTS_PER_PRODUCT = 30
+
 AGENCIES = [
     {
         "name": "하나투어",
@@ -80,7 +96,7 @@ AGENCIES = [
     },
     {
         "name": "모두투어",
-        "url": "https://www.modetour.com/main-page/search-result?ty=o&dm=p&an=%ED%94%84%EB%9E%91%EC%8A%A4&akn=321&tn=0&sf=2026-12-11&st=2027-11-11&f.sp=SEL&f.tn=%ED%8C%A8%ED%82%A4%EC%A7%80",
+        "url": modetour_search_url(),
         "mode": "scroll",
         "max_scrolls": 10
     },
@@ -530,40 +546,152 @@ async def fetch_detail_snapshot(browser, semaphore, item, today_str):
         finally:
             await context.close()
 
+MODETOUR_NAME_FIXES = (
+    ("에어 프랑스", "에어프랑스"), ("트리니티 항공", "트리니티항공"), ("카타르 항공", "카타르항공"),
+    ("에미레이트 항공", "에미레이트"), ("터키 항공", "터키항공"), ("에티하드 항공", "에티하드"),
+)
+
+def normalize_modetour_text(text):
+    t = text or ""
+    for a, b in MODETOUR_NAME_FIXES:
+        t = t.replace(a, b)
+    return t
+
+JS_MODETOUR_LINKS = """() => [...document.querySelectorAll('a[href*="/package/"]')]
+    .map(a => ({href: a.getAttribute('href') || '', text: a.innerText || ''}))"""
+
+JS_MODETOUR_MONTH = """() => {
+    const el = [...document.querySelectorAll('div,span,p,strong')]
+        .find(e => e.children.length === 0 && /^\\d{4}\\. \\d{2}$/.test((e.textContent || '').trim()));
+    return el ? el.textContent.trim() : '';
+}"""
+
+JS_MODETOUR_NEXT_MONTH = """() => {
+    const el = [...document.querySelectorAll('div,span,p,strong')]
+        .find(e => e.children.length === 0 && /^\\d{4}\\. \\d{2}$/.test((e.textContent || '').trim()));
+    if (!el) return false;
+    let btn = el.nextElementSibling;
+    while (btn && btn.tagName !== 'BUTTON') btn = btn.nextElementSibling;
+    if (!btn || btn.disabled) return false;
+    btn.click();
+    return true;
+}"""
+
+JS_MODETOUR_CLICK_PRICED_DATE = """(k) => {
+    const priced = [...document.querySelectorAll('p')]
+        .filter(p => /^[\\d,.]+만$/.test((p.textContent || '').trim()))
+        .map(p => p.parentElement && p.parentElement.querySelector('button'))
+        .filter(Boolean);
+    if (k >= priced.length) return -1;
+    priced[k].click();
+    return priced.length;
+}"""
+
+def parse_modetour_event(text, href, month_label):
+    raw = normalize_modetour_text(text)
+    lines = [l.strip() for l in raw.split("\n") if l.strip()]
+    title = next((l for l in lines if is_valid_title(l) and not l.startswith("예약인원")), "")
+    if not title:
+        return None
+    amounts = [int(a.replace(",", "")) for a in re.findall(r'([1-9]\d{0,2}(?:,\d{3}){2,})\s*원', raw)]
+    amounts = [a for a in amounts if 1000000 <= a <= 30000000]
+    if not amounts:
+        return None
+    price_num = amounts[-1]  # 즉시할인 적용가가 마지막에 표기됨
+    depart_date = ""
+    m = re.search(r'출발\s*(\d{1,2})-(\d{1,2})', raw)
+    ml = re.match(r'(\d{4})\.\s*(\d{2})', month_label or "")
+    if m:
+        mm, dd = int(m.group(1)), int(m.group(2))
+        if ml:
+            yr, lm = int(ml.group(1)), int(ml.group(2))
+            if mm < lm - 6:
+                yr += 1
+            depart_date = f"{yr}-{mm:02d}-{dd:02d}"
+        else:
+            depart_date = normalize_date(f"{mm}-{dd}")
+    pm = re.search(r'/package/(\d+)', href or "")
+    if not pm:
+        return None
+    return {
+        "pnum": pm.group(1),
+        "title": title,
+        "price_num": price_num,
+        "depart_date": depart_date,
+        "url": f"https://www.modetour.com/package/{pm.group(1)}",
+        "text": raw,
+    }
+
 async def extract_modetour(page, api_jsons, seen):
+    """모두투어: 상품 그룹 카드마다 '상품 상세 보기'를 열고 월별 달력을 넘기며 개별 출발상품(/package/번호)을 수집.
+    (기존 코드는 항상 첫 번째 카드만 반복해서 열어 1개 그룹만 수집되던 문제가 있었음)"""
     products = []
-    btns = await page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").all()
+    toggles = page.locator("button:has-text('상품 상세')")
+    n_groups = await toggles.count()
+    print(f"[모두투어] 상품 그룹 {n_groups}개 발견")
 
-    for _ in range(len(btns)):
+    for gi in range(n_groups):
+        group_title, group_text = "", ""
         try:
-            btn = page.locator("button:has-text('상품 상세 보기'), a:has-text('상품 상세 보기')").first
-            if await btn.count() == 0 or not await btn.is_visible():
-                break
-            prev_len = len(api_jsons)
+            btn = toggles.nth(gi)
+            card = btn.locator("xpath=ancestor::*[.//h3][1]")
+            if await card.count() > 0:
+                group_text = normalize_modetour_text(await card.first.inner_text())
+                h3 = card.first.locator("h3").first
+                group_title = (await h3.inner_text()).strip() if await h3.count() > 0 else ""
+
             await btn.scroll_into_view_if_needed()
-            await btn.click(force=True)
-            await page.wait_for_timeout(1400)
+            await btn.click()
+            await page.wait_for_timeout(2200)
 
-            ev_items = []
-            for data in api_jsons[prev_len:]:
-                collect_modetour_events_from_json(data, ev_items)
+            group_events = {}
 
-            for ev in ev_items:
-                key = ev["pnum"]
-                if key in seen or not is_france_product(ev["title"]):
+            async def harvest(month_label):
+                for ln in await page.evaluate(JS_MODETOUR_LINKS):
+                    ev = parse_modetour_event(ln["text"], ln["href"], month_label)
+                    if ev and ev["pnum"] not in group_events:
+                        group_events[ev["pnum"]] = ev
+
+            prev_label = None
+            for _ in range(MODETOUR_MAX_MONTHS):
+                label = await page.evaluate(JS_MODETOUR_MONTH)
+                if label and label == prev_label:
+                    break
+                prev_label = label
+                await harvest(label)
+                for k in range(1, MODETOUR_EXTRA_DATES_PER_MONTH + 1):
+                    res = await page.evaluate(JS_MODETOUR_CLICK_PRICED_DATE, k)
+                    if res == -1:
+                        break
+                    await page.wait_for_timeout(1300)
+                    await harvest(label)
+                if not await page.evaluate(JS_MODETOUR_NEXT_MONTH):
+                    break
+                await page.wait_for_timeout(1500)
+
+            added = 0
+            for ev in group_events.values():
+                if ev["pnum"] in seen or not is_france_product(ev["title"], ev["text"]):
                     continue
-                seen.add(key)
-                products.append(build_product(
-                    "모두투어", ev["title"], ev["price_num"],
-                    normalize_date(ev["depart_date"], ev["url"]),
-                    ev["url"], f"{ev['title']} {ev['airline_raw']}"
-                ))
+                seen.add(ev["pnum"])
+                products.append(build_product("모두투어", ev["title"], ev["price_num"], ev["depart_date"], ev["url"], ev["text"]))
+                added += 1
 
-            close_btn = page.locator("button:has-text('상품 상세 닫기'), a:has-text('상품 상세 닫기')").first
-            if await close_btn.count() > 0 and await close_btn.is_visible():
-                await close_btn.click(force=True)
-                await page.wait_for_timeout(300)
-        except Exception:
+            # 달력 탐색이 실패해도 그룹 자체(대표가)는 남기도록 대체 수집
+            if added == 0 and group_title and is_france_product(group_title, group_text):
+                pm = re.search(r'([1-9]\d{0,2}(?:,\d{3}){2,})\s*원', group_text)
+                price_num = int(pm.group(1).replace(",", "")) if pm else 0
+                key = f"group|{group_title}"
+                if price_num and key not in seen:
+                    seen.add(key)
+                    products.append(build_product("모두투어", group_title, price_num, "", page.url, group_text))
+                    added = 1
+            print(f"[모두투어] ({gi + 1}/{n_groups}) {group_title[:30]} → {added}건")
+
+            await toggles.nth(gi).click()  # 상세 닫기
+            await page.wait_for_timeout(400)
+        except Exception as e:
+            print(f"[모두투어] 그룹 {gi + 1} 처리 오류: {e}")
             continue
 
     if not products:
@@ -826,63 +954,134 @@ def decode_ybtour_href(raw_href):
         return ""
     return h if h.startswith("http") else "https://pkg.ybtour.co.kr" + h
 
-async def extract_ybtour(page, seen):
-    products = []
-    btns = await page.locator("ul#prdtList button.btn_day, button.btn_day").all()
+JS_YBTOUR_LIST = """() => {
+    const out = [];
+    const items = [...document.querySelectorAll('li')].filter(li =>
+        li.querySelector('h5') && /출발기간/.test(li.innerText || '') &&
+        [...li.querySelectorAll('button')].some(b => (b.textContent || '').includes('출발일 보기')));
+    items.forEach((li, i) => {
+        li.setAttribute('data-ft-idx', String(i));
+        const txt = li.innerText || '';
+        const code = (txt.match(/\\b([A-Z]{3}\\d{4})\\b/) || [])[1] || '';
+        out.push({idx: i, code, title: (li.querySelector('h5').innerText || '').trim(), text: txt});
+    });
+    return out;
+}"""
 
-    for idx in range(len(btns)):
+JS_YBTOUR_OPEN = """(i) => {
+    const tb = document.querySelector('tbody#prtdEventList');
+    if (tb) tb.innerHTML = '';
+    const li = document.querySelector('[data-ft-idx="' + i + '"]');
+    if (!li) return false;
+    const b = [...li.querySelectorAll('button')].find(x => (x.textContent || '').includes('출발일 보기'));
+    if (!b) return false;
+    b.click();   // 카드 위를 덮는 투명 링크 때문에 좌표 클릭은 버튼에 닿지 않음 → DOM click 사용
+    return true;
+}"""
+
+JS_YBTOUR_CLOSE = """() => {
+    document.querySelectorAll('[class*="close" i]').forEach(e => {
+        if (e.offsetParent !== null && /BUTTON|A/.test(e.tagName)) { try { e.click(); } catch (_) {} }
+    });
+}"""
+
+JS_YBTOUR_NEXT_PAGE = """(target) => {
+    const a = [...document.querySelectorAll('a,button')].find(e =>
+        (e.textContent || '').trim() === String(target) && e.offsetParent !== null &&
+        e.closest('[class*="pag" i], [class*="paging" i], [class*="page" i]'));
+    if (!a) return false;
+    a.click();
+    return true;
+}"""
+
+async def read_ybtour_event_rows(page):
+    rows_out = []
+    rows = await page.locator("tbody#prtdEventList tr").all()
+    for row in rows[:YBTOUR_MAX_EVENTS_PER_PRODUCT]:
         try:
-            btn = page.locator("ul#prdtList button.btn_day, button.btn_day").nth(idx)
-            if not await btn.is_visible():
+            a_loc = row.locator("td.pdt_name a[href]").first
+            if await a_loc.count() == 0:
                 continue
-            await btn.scroll_into_view_if_needed()
-            await btn.click(force=True)
-            await page.wait_for_timeout(1200)
-
-            rows = await page.locator("tbody#prtdEventList tr").all()
-            for row in rows:
-                try:
-                    a_loc = row.locator("td.pdt_name a[href]").first
-                    if await a_loc.count() == 0:
-                        continue
-                    raw_href = (await a_loc.get_attribute("href") or "").strip()
-                    full_link = decode_ybtour_href(raw_href)
-                    if not full_link or is_bad_href(full_link):
-                        continue
-
-                    title = (await a_loc.inner_text()).strip()
-                    rtxt = (await row.inner_text()).strip()
-                    if not title or not is_france_product(title, rtxt):
-                        continue
-
-                    ploc = row.locator("td.price").first
-                    price_txt = (await ploc.inner_text()).strip() if await ploc.count() > 0 else rtxt
-                    pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
-                    if not pm:
-                        continue
-                    pnum = int(pm.group(1).replace(",", ""))
-                    if pnum < 1000000 or pnum > 30000000:
-                        continue
-
-                    dep_date = normalize_date("", full_link, rtxt)
-                    key = f"{full_link}|{dep_date}|{pnum}"
-                    if key in seen:
-                        continue
-                    seen.add(key)
-
-                    products.append(build_product("노랑풍선", title, pnum, dep_date, full_link, rtxt))
-                except Exception:
-                    continue
-
-            close_btn = page.locator("div.popup_wrap:visible button[class*='close' i], div.popup_wrap:visible a[class*='close' i], .popup_top button").first
-            if await close_btn.count() > 0 and await close_btn.is_visible():
-                await close_btn.click(force=True)
-            else:
-                await page.keyboard.press("Escape")
-            await page.wait_for_timeout(300)
+            full_link = decode_ybtour_href((await a_loc.get_attribute("href") or "").strip())
+            if not full_link or is_bad_href(full_link):
+                continue
+            title = (await a_loc.inner_text()).strip()
+            rtxt = (await row.inner_text()).strip()
+            ploc = row.locator("td.price").first
+            price_txt = (await ploc.inner_text()).strip() if await ploc.count() > 0 else rtxt
+            pm = re.search(r'([1-9][0-9]?,[0-9]{3},[0-9]{3})', price_txt)
+            if not title or not pm:
+                continue
+            rows_out.append((title, int(pm.group(1).replace(",", "")), full_link, rtxt))
         except Exception:
-            await page.keyboard.press("Escape")
             continue
+    return rows_out
+
+async def extract_ybtour(page, seen):
+    """노랑풍선: 검색결과 카드(상품코드·제목·최저가·출발기간)를 먼저 확보하고,
+    '출발일 보기' 팝업에서 개별 출발상품을 읽을 수 있으면 그것으로 대체.
+    (기존 코드는 카드 위 투명 링크 때문에 버튼 클릭이 막혀 첫 상품 일부만 수집되던 문제가 있었음)"""
+    products = []
+    seen_codes = set()
+
+    for page_no in range(1, YBTOUR_MAX_PAGES + 1):
+        cards = await page.evaluate(JS_YBTOUR_LIST)
+        new_cards = [c for c in cards if c["code"] and c["code"] not in seen_codes]
+        if not new_cards:
+            break
+
+        for c in new_cards:
+            seen_codes.add(c["code"])
+            title, ctext = c["title"], c["text"]
+            if not is_france_product(title, ctext):
+                continue
+
+            events = []
+            try:
+                if await page.evaluate(JS_YBTOUR_OPEN, c["idx"]):
+                    await page.wait_for_timeout(1500)
+                    events = await read_ybtour_event_rows(page)
+            except Exception:
+                events = []
+            finally:
+                try:
+                    await page.evaluate(JS_YBTOUR_CLOSE)
+                    await page.keyboard.press("Escape")
+                    await page.wait_for_timeout(250)
+                except Exception:
+                    pass
+
+            added = 0
+            for ev_title, pnum, link, rtxt in events:
+                if pnum < 1000000 or pnum > 30000000 or not is_france_product(ev_title, rtxt):
+                    continue
+                dep_date = normalize_date("", link, rtxt)
+                key = f"{link}|{dep_date}|{pnum}"
+                if key in seen:
+                    continue
+                seen.add(key)
+                products.append(build_product("노랑풍선", ev_title, pnum, dep_date, link, f"{ctext} {rtxt}"))
+                added += 1
+
+            if added == 0:
+                pm = re.search(r'([1-9]\d{0,2}(?:,\d{3}){2,})\s*원', ctext)
+                price_num = int(pm.group(1).replace(",", "")) if pm else 0
+                period = re.search(r'출발기간\s*(\d{4}\.\d{2}\.\d{2})', ctext)
+                dep_date = normalize_date(period.group(1)) if period else ""
+                key = f"code|{c['code']}"
+                if 1000000 <= price_num <= 30000000 and key not in seen:
+                    seen.add(key)
+                    url = f"https://pkg.ybtour.co.kr/search/searchPdt.yb?query={c['code']}"
+                    products.append(build_product("노랑풍선", title, price_num, dep_date, url, ctext))
+                    added = 1
+            print(f"[노랑풍선] {c['code']} {title[:30]} → {added}건 (팝업 {len(events)}건)")
+
+        try:
+            if not await page.evaluate(JS_YBTOUR_NEXT_PAGE, page_no + 1):
+                break
+            await page.wait_for_timeout(2500)
+        except Exception:
+            break
 
     return products
 
