@@ -8,7 +8,8 @@ from datetime import datetime, timezone, timedelta
 from playwright.async_api import async_playwright
 
 MAX_CONCURRENT_AGENCIES = 4
-MAX_DETAIL_FETCH_PER_RUN = 40
+MAX_DETAIL_FETCH_PER_RUN = 120
+FLIGHT_PARSE_VERSION = 1
 
 BLOCKED_RESOURCE_TYPES = {"image", "media", "font"}
 BLOCKED_URL_PATTERNS = (
@@ -211,6 +212,33 @@ def parse_conditions(title, full_text=""):
         tags.append("직항")
     return tags
 
+def fetch_live_eur_krw():
+    """장중(실시간) EUR/KRW. 1순위 Yahoo Finance(분 단위), 2순위 open.er-api(일 1회 갱신)."""
+    kst = timezone(timedelta(hours=9))
+    sources = [
+        ("Yahoo Finance", "https://query1.finance.yahoo.com/v8/finance/chart/EURKRW=X?interval=5m&range=1d"),
+        ("ExchangeRate-API", "https://open.er-api.com/v6/latest/EUR"),
+    ]
+    for name, url in sources:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+            with urllib.request.urlopen(req, timeout=15) as res:
+                data = json.loads(res.read().decode("utf-8"))
+            if name == "Yahoo Finance":
+                meta = data["chart"]["result"][0]["meta"]
+                rate, ts = float(meta["regularMarketPrice"]), int(meta["regularMarketTime"])
+            else:
+                rate, ts = float(data["rates"]["KRW"]), int(data["time_last_update_unix"])
+            if 800 < rate < 3000:
+                return {
+                    "rate": round(rate, 2),
+                    "as_of": datetime.fromtimestamp(ts, kst).strftime("%Y-%m-%d %H:%M"),
+                    "source": name,
+                }
+        except Exception as e:
+            print(f"실시간 환율({name}) 오류: {e}")
+    return None
+
 def fetch_eur_exchange_rate():
     try:
         end_date = datetime.now(timezone(timedelta(hours=9))).date()
@@ -243,10 +271,15 @@ def fetch_eur_exchange_rate():
         position = "평균보다 높은 구간" if current > avg else "평균보다 낮은(유리한) 구간"
         summary = f"현재 1유로는 {current:,.1f}원이며, {trend} 최근 30일 평균({avg:,.1f}원) 대비 {position}에 있습니다."
 
-        return {
+        result = {
             "current": current, "high": high, "low": low, "avg": avg,
             "diff": diff, "diff_pct": diff_pct, "summary": summary, "history": history
         }
+        live = fetch_live_eur_krw()
+        if live:
+            result["live"] = live
+            print(f"실시간 환율: 1 EUR = {live['rate']}원 ({live['as_of']} KST, {live['source']})")
+        return result
     except Exception as e:
         print(f"환율 수집 오류: {e}")
         return None
@@ -295,9 +328,10 @@ def parse_metadata(title, full_text):
     combined = f"{title} {full_text}"
     trip_type = "프랑스 멀티" if any(c in combined for c in OTHER_COUNTRIES) else "프랑스 단독"
     airline = "항공사 미표기"
-    for a in AIRLINES:
-        if a in combined:
-            airline = a
+    norm_combined = normalize_airline_text(combined)
+    for a in CANONICAL_AIRLINES + [x for x in AIRLINES if x != "직항"]:
+        if a in norm_combined:
+            airline = canonical_airline(a)
             break
     cleaned = combined
     for trap in ("바티칸", "비즈니스", "베니스", "테니스"):
@@ -427,11 +461,151 @@ def collect_modetour_events_from_json(obj, out_list):
         for item in obj:
             collect_modetour_events_from_json(item, out_list)
 
+# ==================== 항공사 · IN/OUT 도시 추출 ====================
+IATA_AIRLINES = {
+    "KE": "대한항공", "OZ": "아시아나", "AF": "에어프랑스", "TW": "트리니티항공", "TK": "터키항공",
+    "EK": "에미레이트", "QR": "카타르항공", "EY": "에티하드", "AY": "핀에어", "LH": "루프트한자",
+    "LX": "스위스항공", "KL": "KLM", "LO": "폴란드항공", "T5": "투르크메니스탄항공", "BA": "영국항공",
+    "IB": "이베리아항공", "TP": "TAP포르투갈항공", "CA": "중국국제항공", "MU": "중국동방항공",
+    "CZ": "중국남방항공", "VN": "베트남항공", "SQ": "싱가포르항공", "CX": "캐세이퍼시픽",
+    "HY": "우즈베키스탄항공", "KC": "에어아스타나", "AZ": "ITA항공", "OS": "오스트리아항공",
+}
+AIRLINE_ALIASES = [
+    ("에어 프랑스", "에어프랑스"), ("트리니티 항공", "트리니티항공"), ("티웨이항공", "티웨이"),
+    ("아시아나항공", "아시아나"), ("에미레이트 항공", "에미레이트"), ("에미레이트항공", "에미레이트"),
+    ("카타르 항공", "카타르항공"), ("터키 항공", "터키항공"), ("튀르키예항공", "터키항공"), ("튀르키예 항공", "터키항공"),
+    ("에티하드항공", "에티하드"), ("에티하드 항공", "에티하드"), ("루프트한자 독일항공", "루프트한자"),
+    ("투르크메니스탄 항공", "투르크메니스탄항공"), ("핀에어항공", "핀에어"), ("폴란드 항공", "폴란드항공"),
+    ("LOT 폴란드항공", "폴란드항공"), ("KLM 네덜란드항공", "KLM"), ("네덜란드항공", "KLM"),
+    ("우즈베키스탄 항공", "우즈베키스탄항공"), ("영국 항공", "영국항공"), ("스위스 국제항공", "스위스항공"),
+]
+CANONICAL_AIRLINES = sorted(set(IATA_AIRLINES.values()) | {"티웨이"}, key=len, reverse=True)
+TRANSIT_HUBS = {"두바이", "도하", "아부다비", "이스탄불", "헬싱키", "아시가바트", "타슈켄트", "알마티",
+                "아스타나", "바르샤바", "베이징", "상하이", "광저우", "싱가포르", "홍콩", "하노이", "호치민"}
+AIRPORT_TO_CITY = {
+    "샤를드골": "파리", "오를리": "파리", "말펜사": "밀라노", "리나테": "밀라노", "피우미치노": "로마",
+    "히드로": "런던", "개트윅": "런던", "바라하스": "마드리드", "엘프라트": "바르셀로나", "스키폴": "암스테르담",
+    "CDG": "파리", "ORY": "파리", "NCE": "니스", "MRS": "마르세유", "LYS": "리옹", "MXP": "밀라노",
+    "FCO": "로마", "LHR": "런던", "MAD": "마드리드", "BCN": "바르셀로나", "ZRH": "취리히", "FRA": "프랑크푸르트",
+    "MUC": "뮌헨", "AMS": "암스테르담", "LIS": "리스본", "VCE": "베네치아", "GVA": "제네바",
+}
+CITY_STOP = {"인천", "김포", "부산", "김해", "기내박", "기내", "공항", "국제공항", "호텔", "현지", "출발", "도착", "경유"}
+
+def normalize_airline_text(text):
+    t = text or ""
+    for a, b in AIRLINE_ALIASES:
+        t = t.replace(a, b)
+    return t
+
+def canonical_airline(name):
+    n = normalize_airline_text((name or "").strip())
+    for c in CANONICAL_AIRLINES:
+        if c in n:
+            return c
+    return n if n else ""
+
+def clean_city(raw):
+    c = (raw or "").strip()
+    c = re.sub(r'\(\d+\)$', '', c)
+    c = re.sub(r'(국제)?공항$', '', c).strip()
+    if c.upper() in AIRPORT_TO_CITY:
+        return AIRPORT_TO_CITY[c.upper()]
+    if "-" in c:
+        head, tail = c.split("-", 1)
+        c = AIRPORT_TO_CITY.get(tail, head) if tail in AIRPORT_TO_CITY else head
+    c = AIRPORT_TO_CITY.get(c, c)
+    if not re.fullmatch(r'[가-힣]{2,8}', c) or c in CITY_STOP:
+        return ""
+    return c
+
+FLIGHT_NO_RE = re.compile(r'(?<![A-Z0-9])(' + "|".join(IATA_AIRLINES.keys()) + r')\s?(\d{2,4})(?:편)?(?![0-9])')
+
+def extract_airline_from_detail(text):
+    t = normalize_airline_text(text)
+    # 1) 항공 정보 영역(항공여정/항공사/가는 날) 근처의 항공사명
+    for anchor in ("항공여정", "항공사", "가는 날", "이용항공", "출발 :"):
+        for m in re.finditer(re.escape(anchor), t):
+            window = t[max(0, m.start() - 120): m.start() + 250]
+            for c in CANONICAL_AIRLINES:
+                if c in window:
+                    return c
+    # 2) 편명(KE909, TW401, TK091 …)
+    m = FLIGHT_NO_RE.search(t)
+    if m:
+        return IATA_AIRLINES[m.group(1)]
+    # 3) 항공권이 빠진 지상비(랜드) 상품
+    if re.search(r'항공\s*불포함|항공권\s*불포함|지상비\s*상품', t):
+        return "항공 불포함"
+    return ""
+
+def extract_in_out(text):
+    """상세/목록 텍스트에서 유럽 첫 도착 도시(IN)와 마지막 출발 도시(OUT)를 추정."""
+    t = normalize_airline_text(text or "")
+    in_c, out_c = "", ""
+
+    # 1) 모두투어형: '가는 날 : 인천 … → 파리-샤를드골 …' / '오는 날 : 바르셀로나 … → 인천'
+    m = re.search(r'가는\s*날\s*:?\s*인천[^→\n]*→\s*([가-힣A-Z]+(?:-[가-힣A-Z]+)?)', t)
+    if m:
+        in_c = clean_city(m.group(1))
+    m = re.search(r'오는\s*날\s*:?\s*([가-힣A-Z]+(?:-[가-힣A-Z]+)?)[^→\n]*→\s*인천', t)
+    if m:
+        out_c = clean_city(m.group(1))
+
+    # 2) 시각 + 도시 + 출발/도착 나열형 (참좋은여행·혜초 등)
+    if not (in_c and out_c):
+        evs = []
+        for mm in re.finditer(r'\d{1,2}:\d{2}\]?\s*(?:[A-Z0-9]{2}\s?\d{2,4}편?\s*)?([가-힣A-Z]+(?:-[가-힣]+)?)\s*(?:국제)?(?:공항\s*)?(?:\d\s*터미널\s*)?(출발|도착)', t):
+            city = mm.group(1)
+            evs.append(("인천" if city.startswith("인천") else clean_city(city), mm.group(2)))
+        try:
+            i = next(k for k, e in enumerate(evs) if e == ("인천", "출발"))
+            j = next(k for k in range(i + 1, len(evs)) if evs[k] == ("인천", "도착"))
+            if not in_c:
+                in_c = next((c for c, kind in evs[i + 1:j] if kind == "도착" and c and c not in TRANSIT_HUBS), "")
+            if not out_c:
+                out_c = next((c for c, kind in reversed(evs[i + 1:j]) if kind == "출발" and c and c not in TRANSIT_HUBS), "")
+        except StopIteration:
+            pass
+
+    # 3) 하나투어형: '여행도시 밀라노-알레산드리아(1)-…-밀라노 예약현황'
+    if not (in_c and out_c):
+        m = re.search(r'여행도시\s+([가-힣A-Z ()\d-]+?)(?:\s+예약|\n|$)', t)
+        if m:
+            parts = [clean_city(p.replace(" ", "")) for p in m.group(1).split("-")]
+            parts = [p for p in parts if p and p not in TRANSIT_HUBS]
+            if len(parts) >= 2:
+                in_c = in_c or parts[0]
+                out_c = out_c or parts[-1]
+
+    # 4) 여정 경로형: '인천-런던(1)-파리(2)-…-로마-기내박(1)-인천' / '인천,밀라노,…,밀라노,인천'
+    if not (in_c and out_c):
+        for rm in re.finditer(r'인천\s*[-,]\s*((?:[가-힣A-Z ]+(?:\(\d\))?\s*[-,]\s*){1,40})인천', t):
+            parts = [clean_city(p) for p in re.split(r'\s*[-,]\s*', rm.group(1)) if p.strip()]
+            parts = [p for p in parts if p and p not in TRANSIT_HUBS]
+            if len(parts) >= 2:
+                in_c = in_c or parts[0]
+                out_c = out_c or parts[-1]
+                break
+    return in_c, out_c
+
+def apply_flight_info(item, text, overwrite_airline=False):
+    if not text:
+        return
+    airline = extract_airline_from_detail(text)
+    if airline and (overwrite_airline or item.get("airline") in ("", "항공사 미표기", "국적기", "직항", None)):
+        item["airline"] = airline
+        item["airlines"] = [airline]
+    i, o = extract_in_out(text)
+    if i and not item.get("in_city"):
+        item["in_city"] = i
+    if o and not item.get("out_city"):
+        item["out_city"] = o
+
 def build_product(agency, title, price_num, depart_date, url, full_text=""):
     trip_type, airline, cities, hotel_grade, regions, travel_style, nights, days, duration_label, conditions = parse_metadata(title, full_text)
     price_per_day = round(price_num / days) if days > 0 and price_num > 0 else 0
     clean_summary = re.sub(r'\s+', ' ', (full_text or "").strip())[:350]
-    return {
+    product = {
         "agency": agency,
         "title": title,
         "price": f"{price_num:,}원~",
@@ -451,8 +625,14 @@ def build_product(agency, title, price_num, depart_date, url, full_text=""):
         "conditions": conditions,
         "cities": cities,
         "summary_text": clean_summary,
-        "url": url
+        "url": url,
+        "airlines": [airline] if airline != "항공사 미표기" else [],
+        "in_city": "",
+        "out_city": ""
     }
+    in_c, out_c = extract_in_out(full_text)
+    product["in_city"], product["out_city"] = in_c, out_c
+    return product
 
 def extract_section(text, start_keywords, stop_keywords, max_len=600):
     if not text:
@@ -485,9 +665,13 @@ def extract_itinerary_lines(text, max_len=900):
             break
     return "\n".join(picked)[:max_len].strip()
 
+def is_detail_url(url):
+    return bool(url) and url.startswith("http") and not any(
+        x in url for x in ("all-search", "search-result", "searchList", "searchPdt", "search_list", "evtList"))
+
 async def fetch_detail_snapshot(browser, semaphore, item, today_str):
     url = item.get("url", "")
-    if not url or not url.startswith("http") or any(x in url for x in ("all-search", "search-result", "searchList", "searchPdt", "search_list")):
+    if not is_detail_url(url):
         return {
             "fetched_at": today_str,
             "highlights": item.get("summary_text", ""),
@@ -505,8 +689,8 @@ async def fetch_detail_snapshot(browser, semaphore, item, today_str):
         await context.route("**/*", block_heavy_resources)
         page = await context.new_page()
         try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=15000)
-            await page.wait_for_timeout(1800)
+            await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            await page.wait_for_timeout(2500)
             body_text = await page.evaluate("() => document.body ? document.body.innerText : ''")
             highlights = extract_section(
                 body_text,
@@ -527,13 +711,18 @@ async def fetch_detail_snapshot(browser, semaphore, item, today_str):
                 450
             )
             itinerary = extract_itinerary_lines(body_text, 900)
+            in_c, out_c = extract_in_out(body_text)
 
             return {
                 "fetched_at": today_str,
                 "highlights": highlights or item.get("summary_text", ""),
                 "included": included,
                 "excluded": excluded,
-                "itinerary": itinerary
+                "itinerary": itinerary,
+                "flight_v": FLIGHT_PARSE_VERSION,
+                "airline": extract_airline_from_detail(body_text),
+                "in_city": in_c,
+                "out_city": out_c
             }
         except Exception:
             return {
@@ -1017,6 +1206,59 @@ async def read_ybtour_event_rows(page):
             continue
     return rows_out
 
+JS_YBTOUR_AIRLINES = """() => [...document.querySelectorAll('#airCd li[clicktab^="airLine_PRD_"]')]
+    .map(li => ({tab: li.getAttribute('clicktab'), name: li.getAttribute('data-braze-data') || (li.innerText || '').trim()}))"""
+
+JS_YBTOUR_CLICK_AIRLINE = """(tab) => {
+    const li = document.querySelector('#airCd li[clicktab="' + tab + '"]');
+    if (!li) return false;
+    (li.querySelector('a') || li).click();
+    return true;
+}"""
+
+async def ybtour_codes_on_page(page):
+    codes = set()
+    for page_no in range(1, YBTOUR_MAX_PAGES + 1):
+        cards = await page.evaluate(JS_YBTOUR_LIST)
+        new = {c["code"] for c in cards if c["code"]} - codes
+        if not new:
+            break
+        codes |= new
+        if not await page.evaluate(JS_YBTOUR_NEXT_PAGE, page_no + 1):
+            break
+        await page.wait_for_timeout(2500)
+    return codes
+
+async def ybtour_airline_map(page, base_url, all_codes):
+    """검색결과 왼쪽 '이용항공' 필터를 항공사별로 하나씩 적용해 상품코드 → 항공사(복수 가능) 매핑."""
+    mapping = {}
+    try:
+        await goto_with_retry(page, base_url, "노랑풍선")
+        await page.wait_for_timeout(3500)
+        airlines = await page.evaluate(JS_YBTOUR_AIRLINES)
+    except Exception as e:
+        print(f"[노랑풍선] 이용항공 필터 확인 실패: {e}")
+        return mapping
+    for al in airlines:
+        try:
+            await goto_with_retry(page, base_url, "노랑풍선")
+            await page.wait_for_timeout(3000)
+            if not await page.evaluate(JS_YBTOUR_CLICK_AIRLINE, al["tab"]):
+                continue
+            await page.wait_for_timeout(3500)
+            codes = await ybtour_codes_on_page(page)
+            # 필터가 적용되지 않아 전체 목록이 그대로 나온 경우는 버림
+            if not codes or (all_codes and len(codes) >= len(all_codes)):
+                print(f"[노랑풍선] 이용항공 '{al['name']}' 필터 결과 무시 ({len(codes)}건)")
+                continue
+            name = canonical_airline(al["name"])
+            for c in codes:
+                mapping.setdefault(c, set()).add(name)
+            print(f"[노랑풍선] 이용항공 '{name}' → {len(codes)}개 상품")
+        except Exception as e:
+            print(f"[노랑풍선] 이용항공 '{al.get('name')}' 처리 오류: {e}")
+    return mapping
+
 async def extract_ybtour(page, seen):
     """노랑풍선: 검색결과 카드(상품코드·제목·최저가·출발기간)를 먼저 확보하고,
     '출발일 보기' 팝업에서 개별 출발상품을 읽을 수 있으면 그것으로 대체.
@@ -1060,7 +1302,9 @@ async def extract_ybtour(page, seen):
                 if key in seen:
                     continue
                 seen.add(key)
-                products.append(build_product("노랑풍선", ev_title, pnum, dep_date, link, f"{ctext} {rtxt}"))
+                prod = build_product("노랑풍선", ev_title, pnum, dep_date, link, f"{ctext} {rtxt}")
+                prod["product_code"] = c["code"]
+                products.append(prod)
                 added += 1
 
             if added == 0:
@@ -1072,7 +1316,9 @@ async def extract_ybtour(page, seen):
                 if 1000000 <= price_num <= 30000000 and key not in seen:
                     seen.add(key)
                     url = f"https://pkg.ybtour.co.kr/search/searchPdt.yb?query={c['code']}"
-                    products.append(build_product("노랑풍선", title, price_num, dep_date, url, ctext))
+                    prod = build_product("노랑풍선", title, price_num, dep_date, url, ctext)
+                    prod["product_code"] = c["code"]
+                    products.append(prod)
                     added = 1
             print(f"[노랑풍선] {c['code']} {title[:30]} → {added}건 (팝업 {len(events)}건)")
 
@@ -1082,6 +1328,21 @@ async def extract_ybtour(page, seen):
             await page.wait_for_timeout(2500)
         except Exception:
             break
+
+    # 항공사 보완: 이용항공 필터로 상품코드별 항공사 확인 (출발일마다 다르면 복수 표기)
+    if products:
+        base_url = page.url if "searchPdt" in page.url else "https://pkg.ybtour.co.kr/search/searchPdt.yb?query=%ED%94%84%EB%9E%91%EC%8A%A4"
+        amap = await ybtour_airline_map(page, base_url, seen_codes)
+        filled = 0
+        for prod in products:
+            names = sorted(amap.get(prod.get("product_code", ""), []))
+            if not names:
+                continue
+            if prod.get("airline") in ("항공사 미표기", "국적기", "직항", "", None) or len(names) > 1:
+                prod["airline"] = " · ".join(names)
+                prod["airlines"] = names
+                filled += 1
+        print(f"[노랑풍선] 이용항공 필터로 항공사 보완: {filled}/{len(products)}건")
 
     return products
 
@@ -1800,7 +2061,13 @@ async def main():
                 newly_archived += 1
 
         # 상세 스냅샷이 없는 신규 상품에 한해 최초 1회만 상세 페이지 수집 (회당 최대 40건)
-        need_detail = [item for item in all_products if not item.get("detail_snapshot")][:MAX_DETAIL_FETCH_PER_RUN]
+        def needs_detail(it):
+            snap = it.get("detail_snapshot")
+            if not snap:
+                return True
+            # 항공사·IN/OUT 정보가 없는 기존 스냅샷은 실제 상세 페이지가 있는 상품에 한해 재수집
+            return snap.get("flight_v") != FLIGHT_PARSE_VERSION and is_detail_url(it.get("url", ""))
+        need_detail = [item for item in all_products if needs_detail(item)][:MAX_DETAIL_FETCH_PER_RUN]
         if need_detail:
             print(f"[상세 스냅샷] 신규 {len(need_detail)}건 표준 폼 수집 시작...")
             detail_sem = asyncio.Semaphore(MAX_CONCURRENT_AGENCIES)
@@ -1809,6 +2076,22 @@ async def main():
             for item, snap in zip(need_detail, snapshots):
                 item["detail_snapshot"] = snap
             print(f"[상세 스냅샷] {len(need_detail)}건 수집 완료")
+
+        # 상세 페이지에서 읽은 항공사·IN/OUT을 상품에 반영
+        for item in all_products:
+            snap = item.get("detail_snapshot") or {}
+            if snap.get("airline") and item.get("airline") in ("항공사 미표기", "국적기", "직항", "", None):
+                item["airline"] = snap["airline"]
+                item["airlines"] = [snap["airline"]]
+            if snap.get("in_city"):
+                item["in_city"] = snap["in_city"]
+            if snap.get("out_city"):
+                item["out_city"] = snap["out_city"]
+            if item.get("airline") and item["airline"] != "항공사 미표기" and not item.get("airlines"):
+                item["airlines"] = [a for a in re.split(r'\s*·\s*', item["airline"]) if a]
+        miss_air = sum(1 for it in all_products if it.get("airline") == "항공사 미표기")
+        has_io = sum(1 for it in all_products if it.get("in_city") or it.get("out_city"))
+        print(f"[항공·IN/OUT] 항공사 미표기 {miss_air}/{len(all_products)}건 · IN/OUT 확보 {has_io}/{len(all_products)}건")
 
         await browser.close()
 
