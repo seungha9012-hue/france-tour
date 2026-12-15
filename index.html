@@ -350,6 +350,17 @@
 
     .cities { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
     .city-tag { font-size: 11px; font-weight: 600; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 3px 8px; border-radius: 6px; }
+    /* 카드 간결화: 항공사 · IN/OUT 한 줄 요약 */
+    .card-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .route-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #475569; margin: -2px 0 10px; }
+    .route-line .air { color: #1d4ed8; }
+    .route-line .sep { color: #cbd5e1; }
+    .route-line .route { color: #0f172a; }
+    .route-line .muted { color: #94a3b8; font-weight: 500; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .badge-more { background: #f1f5f9; color: #64748b; cursor: help; }
+    .rate-live { margin-top: 6px; font-size: 12px; font-weight: 600; color: #4f46e5; display: flex; align-items: center; gap: 6px; }
+    .rate-live .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.18); }
 
     .card-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid #f1f5f9; gap: 8px; }
     .price-wrap { display: flex; flex-direction: column; gap: 3px; }
@@ -613,6 +624,7 @@
           <span class="rate-value" id="rateCurrent">-</span>
           <span class="rate-diff" id="rateDiff">-</span>
         </div>
+        <div class="rate-live" id="rateLive" style="display:none;"></div>
         <div class="rate-summary" id="rateSummary">-</div>
         <div class="rate-stats" id="rateStats">-</div>
       </div>
@@ -727,6 +739,10 @@
 
         <select id="airlineFilter" onchange="renderProducts()">
           <option value="all">항공사 전체</option>
+        </select>
+
+        <select id="inCityFilter" onchange="renderProducts()">
+          <option value="all">IN 도시 전체</option>
         </select>
 
         <select id="conditionFilter" onchange="renderProducts()">
@@ -1120,7 +1136,7 @@
           populateArchiveYears();
         }
         renderAgencyTabs();
-        populateAirlines();
+        populateAirlines(); populateInCities();
         renderProducts();
       }
     }
@@ -1291,7 +1307,7 @@
         } else {
           if (currentView === "archive") populateArchiveYears();
           renderAgencyTabs();
-          populateAirlines();
+          populateAirlines(); populateInCities();
           renderProducts();
         }
       } catch (e) {
@@ -1308,6 +1324,7 @@
       }
       card.style.display = "grid";
       fullRateHistory = rate.history;
+      liveRate = rate.live || null;
 
       if (fullRateHistory.length <= 35) {
         try {
@@ -1354,6 +1371,8 @@
       syncRateButtons(); updateRateView();
     }
 
+    let liveRate = null;
+
     function updateRateView() {
       if (!fullRateHistory.length) return;
       let filtered = fullRateHistory;
@@ -1389,7 +1408,16 @@
       }
 
       const values = filtered.map(h => h.rate);
-      const current = values[values.length - 1], first = values[0];
+      // 최근 기간 보기에서는 장중 실시간 환율을 현재값으로 사용
+      const useLive = !!(liveRate && liveRate.rate && rateYear === "all" && rateMonth === "all");
+      const current = useLive ? liveRate.rate : values[values.length - 1], first = values[0];
+      const liveEl = document.getElementById("rateLive");
+      if (liveRate && liveRate.rate) {
+        liveEl.style.display = "flex";
+        liveEl.innerHTML = `<span class="dot"></span>실시간 ${Number(liveRate.rate).toLocaleString()}원 · ${escapeHtml(liveRate.as_of || "")} 기준 (${escapeHtml(liveRate.source || "")}, 수집 시마다 갱신)`;
+      } else {
+        liveEl.style.display = "none";
+      }
       const high = Math.max(...values), low = Math.min(...values);
       const avg = Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100;
       const diff = Math.round((current - first) * 100) / 100;
@@ -1408,7 +1436,7 @@
           : `기간 내 큰 변동 없이 보합세(${diff >= 0 ? "+" : ""}${diff.toFixed(1)}원)를 유지했습니다.`;
       const posWord = current > avg ? "평균보다 높은 구간" : "평균보다 낮은(유리한) 구간";
       document.getElementById("rateSummary").textContent =
-        `${scopeText} 기준 종가는 ${current.toLocaleString()}원이며, ${trendWord} 기간 평균(${avg.toLocaleString()}원) 대비 ${posWord}입니다.`;
+        `${scopeText} 기준 ${useLive ? "현재 환율" : "종가"}는 ${current.toLocaleString()}원이며, ${trendWord} 기간 평균(${avg.toLocaleString()}원) 대비 ${posWord}입니다.`;
       document.getElementById("rateStats").textContent =
         `최고 ${high.toLocaleString()}원 · 최저 ${low.toLocaleString()}원 · 평균 ${avg.toLocaleString()}원 (${filtered.length}영업일)`;
 
@@ -1458,7 +1486,7 @@
         ${archBadge}
         <span class="badge badge-agency">${escapeHtml(p.agency)}</span>
         <span class="badge ${typeCls}">${escapeHtml(p.type)}</span>
-        <span class="badge badge-air">✈ ${escapeHtml(p.airline)}</span>
+        <span class="badge badge-air">✈ ${escapeHtml(getAirlines(p).join(" · ") || "항공사 미표기")}</span>
         ${condBadges}
       `;
       document.getElementById("modalTitle").textContent = p.title;
@@ -1476,6 +1504,7 @@
         <div class="spec-item"><span class="spec-k">일정 / 1일당 단가</span><span class="spec-v">${escapeHtml(p.duration_label || "-")} ${p.price_per_day ? `(1일 ${Math.round(p.price_per_day / 10000)}만원)` : ""}</span></div>
         <div class="spec-item"><span class="spec-k">호텔 등급</span><span class="spec-v">${escapeHtml(p.hotel_grade || "등급 미표기")}</span></div>
         <div class="spec-item"><span class="spec-k">여행 스타일</span><span class="spec-v">${escapeHtml(p.travel_style || "풀패키지")}</span></div>
+        <div class="spec-item"><span class="spec-k">IN / OUT 도시</span><span class="spec-v">${escapeHtml(routeLabel(p) || "확인 중")}</span></div>
         <div class="spec-item"><span class="spec-k">주요 방문 도시</span><span class="spec-v">${escapeHtml((p.cities || []).join(", ") || "-")}</span></div>
       `;
 
@@ -1538,7 +1567,7 @@
         avg_price: prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0,
         single_pct: Number(((items.filter(p => p.type === "프랑스 단독").length / cnt) * 100).toFixed(1)),
         free_pct: Number(((items.filter(p => p.travel_style === "자유 포함(세미팩)").length / cnt) * 100).toFixed(1)),
-        domestic_air_pct: Number(((items.filter(p => DOMESTIC_AIRLINES.includes(p.airline)).length / cnt) * 100).toFixed(1)),
+        domestic_air_pct: Number(((items.filter(p => isDomestic(p)).length / cnt) * 100).toFixed(1)),
         hotel_45_pct: Number(((items.filter(p => ["5성급/특급", "4성급"].includes(p.hotel_grade)).length / cnt) * 100).toFixed(1))
       };
     }
@@ -1559,7 +1588,7 @@
         regs.forEach(r => { if (region_counts[r] !== undefined) { region_counts[r]++; if (isToday) new_region_counts[r]++; } });
         type_counts[p.type || "프랑스 단독"] = (type_counts[p.type || "프랑스 단독"] || 0) + 1;
         hotel_counts[p.hotel_grade || "등급 미표기"] = (hotel_counts[p.hotel_grade || "등급 미표기"] || 0) + 1;
-        if (DOMESTIC_AIRLINES.includes(p.airline)) airline_groups["국적기"]++;
+        if (isDomestic(p)) airline_groups["국적기"]++;
         else if (!p.airline || p.airline === "항공사 미표기") airline_groups["미표기"]++;
         else airline_groups["외항사"]++;
         const st = p.travel_style || "풀패키지";
@@ -1645,7 +1674,7 @@
         const bPct = Math.round((items.filter(p => p.price_num > 0 && p.price_num < 4000000).length / cnt) * 100);
         const lPct = Math.round((items.filter(p => p.price_num >= 7000000).length / cnt) * 100);
         const sPct = Math.round((items.filter(p => p.type === "프랑스 단독").length / cnt) * 100);
-        const dPct = Math.round((items.filter(p => DOMESTIC_AIRLINES.includes(p.airline)).length / cnt) * 100);
+        const dPct = Math.round((items.filter(p => isDomestic(p)).length / cnt) * 100);
         const nsPct = Math.round((items.filter(p => (p.conditions || []).includes("노쇼핑")).length / cnt) * 100);
         return { name, cnt, avgP, avgPpd, bPct, lPct, sPct, dPct, nsPct };
       }).sort((a, b) => b.cnt - a.cnt);
@@ -1999,11 +2028,35 @@
 
     function selectAgency(name) { selectedAgency = name; renderAgencyTabs(); renderProducts(); }
 
+    function getAirlines(p) {
+      if (Array.isArray(p.airlines) && p.airlines.length) return p.airlines;
+      return (p.airline && p.airline !== "항공사 미표기") ? [p.airline] : [];
+    }
+    function isDomestic(p) { return getAirlines(p).some(a => DOMESTIC_AIRLINES.includes(a)); }
+    function routeLabel(p) {
+      const i = p.in_city, o = p.out_city;
+      if (i && o) return i === o ? `${i} 왕복` : `${i} IN → ${o} OUT`;
+      if (i) return `${i} IN`;
+      if (o) return `${o} OUT`;
+      return "";
+    }
+
+    function populateInCities() {
+      const base = getBaseProducts();
+      const sel = document.getElementById("inCityFilter");
+      const current = sel.value;
+      const counts = {};
+      base.forEach(p => { if (p.in_city) counts[p.in_city] = (counts[p.in_city] || 0) + 1; });
+      const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+      sel.innerHTML = `<option value="all">IN 도시 전체</option>` + names.map(c => `<option value="${c}">${c} IN (${counts[c]})</option>`).join("");
+      if (names.includes(current)) sel.value = current;
+    }
+
     function populateAirlines() {
       const base = getBaseProducts();
       const sel = document.getElementById("airlineFilter");
       const current = sel.value;
-      const set = new Set(base.map(p => p.airline).filter(Boolean));
+      const set = new Set(base.flatMap(p => getAirlines(p).length ? getAirlines(p) : ["항공사 미표기"]));
       sel.innerHTML = `<option value="all">항공사 전체</option>` + Array.from(set).sort().map(a => `<option value="${a}">${a}</option>`).join("");
       if (Array.from(set).includes(current)) sel.value = current;
     }
@@ -2018,6 +2071,7 @@
       const typeVal = document.getElementById("typeFilter").value;
       const hotelVal = document.getElementById("hotelFilter").value;
       const airVal = document.getElementById("airlineFilter").value;
+      const inCityVal = document.getElementById("inCityFilter").value;
       const condVal = document.getElementById("conditionFilter").value;
       const priceVal = document.getElementById("priceFilter").value;
       const sortVal = document.getElementById("sortFilter").value;
@@ -2046,7 +2100,11 @@
         if (typeVal !== "all" && p.type !== typeVal) return false;
         const pHotel = p.hotel_grade || "등급 미표기";
         if (hotelVal !== "all" && pHotel !== hotelVal) return false;
-        if (airVal !== "all" && p.airline !== airVal) return false;
+        if (airVal !== "all") {
+          const al = getAirlines(p);
+          if (airVal === "항공사 미표기" ? al.length > 0 : !al.includes(airVal)) return false;
+        }
+        if (inCityVal !== "all" && p.in_city !== inCityVal) return false;
         if (condVal !== "all" && !(p.conditions || []).includes(condVal)) return false;
         if (priceVal === "under400" && p.price_num >= 4000000) return false;
         if (priceVal === "400to700" && (p.price_num < 4000000 || p.price_num >= 7000000)) return false;
@@ -2054,7 +2112,7 @@
         if (newOnly && !isEffectiveNew(p)) return false;
         if (dropOnly && !(p.price_diff < 0)) return false;
         if (query) {
-          const hay = `${p.title} ${(p.cities || []).join(" ")} ${(p.regions || []).join(" ")} ${(p.conditions || []).join(" ")} ${p.agency} ${p.airline} ${pHotel} ${p.depart_date || ""} ${p.summary_text || ""}`.toLowerCase();
+          const hay = `${p.title} ${(p.cities || []).join(" ")} ${(p.regions || []).join(" ")} ${(p.conditions || []).join(" ")} ${p.agency} ${p.airline} ${p.in_city || ""} ${p.out_city || ""} ${pHotel} ${p.depart_date || ""} ${p.summary_text || ""}`.toLowerCase();
           if (!hay.includes(query)) return false;
         }
         return true;
@@ -2093,10 +2151,25 @@
         const hotelGrade = p.hotel_grade || "등급 미표기";
         const hotelHtml = hotelGrade !== "등급 미표기" ? `<span class="badge badge-hotel">🏨 ${escapeHtml(hotelGrade)}</span>` : "";
         const styleHtml = p.travel_style === "자유 포함(세미팩)" ? `<span class="badge badge-free">🎒 자유포함</span>` : "";
-        const condHtml = (p.conditions || []).map(c =>
-          `<span class="badge ${c === "비즈니스석" ? "badge-biz" : "badge-cond"}">${c === "비즈니스석" ? "👑 " : ""}${escapeHtml(c)}</span>`
-        ).join("");
-        const citiesHtml = (p.cities || []).map(c => `<span class="city-tag">📍 ${escapeHtml(c)}</span>`).join("");
+        // 조건·호텔·스타일 태그는 최대 3개만 보이고 나머지는 +N으로 접기
+        const tagList = [];
+        (p.conditions || []).forEach(c => tagList.push(`<span class="badge ${c === "비즈니스석" ? "badge-biz" : "badge-cond"}">${c === "비즈니스석" ? "👑 " : ""}${escapeHtml(c)}</span>`));
+        if (hotelHtml) tagList.push(hotelHtml);
+        if (styleHtml) tagList.push(styleHtml);
+        const hiddenTags = tagList.length > 3 ? tagList.slice(3).map(t => t.replace(/<[^>]+>/g, "")).join(", ") : "";
+        const tagRowHtml = tagList.length
+          ? `<div class="tag-row">${tagList.slice(0, 3).join("")}${hiddenTags ? `<span class="badge badge-more" title="${escapeHtml(hiddenTags)}">+${tagList.length - 3}</span>` : ""}</div>`
+          : "";
+
+        const airs = getAirlines(p);
+        const airText = airs.length ? airs.join(" · ") : "";
+        const route = routeLabel(p);
+        const routeParts = [];
+        if (airText) routeParts.push(`<span class="air">✈ ${escapeHtml(airText)}</span>`);
+        if (route) routeParts.push(`<span class="route">🛬 ${escapeHtml(route)}</span>`);
+        const routeHtml = routeParts.length
+          ? `<div class="route-line">${routeParts.join(`<span class="sep">|</span>`)}</div>`
+          : `<div class="route-line"><span class="muted">✈ 항공·IN/OUT 정보 확인 중</span></div>`;
 
         let departHtml = `<div class="depart-box">📅 출발일 미표기</div>`;
         if (p.depart_date) {
@@ -2139,20 +2212,17 @@
                 <div class="badges">
                   <span class="badge badge-agency">${escapeHtml(p.agency)}</span>
                   <span class="badge ${typeCls}">${escapeHtml(p.type)}</span>
-                  <span class="badge badge-air">✈ ${escapeHtml(p.airline)}</span>
-                  ${hotelHtml}
-                  ${styleHtml}
-                  ${condHtml}
                 </div>
                 ${topRightHtml}
               </div>
-              <h2 class="card-title">${escapeHtml(p.title)}</h2>
+              <h2 class="card-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h2>
+              ${routeHtml}
               <div class="meta-row">
                 ${departHtml}
                 ${durationHtml}
                 ${archPeriodHtml}
               </div>
-              <div class="cities">${citiesHtml}</div>
+              ${tagRowHtml}
             </div>
             <div class="card-bottom">
               <div class="price-wrap">
