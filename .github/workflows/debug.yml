@@ -2,6 +2,9 @@ name: Debug detail dump
 on:
   push:
     branches: ['debug/**']
+    paths: ['tools/**', '.github/workflows/debug.yml']
+permissions:
+  contents: write
 jobs:
   dump:
     runs-on: ubuntu-latest
@@ -11,5 +14,13 @@ jobs:
         with: { python-version: '3.11' }
       - run: pip install playwright && playwright install chromium
       - run: python tools/debug_dump.py
-      - uses: actions/upload-artifact@v4
-        with: { name: debug, path: debug/ }
+      - name: FX CORS check
+        run: |
+          for u in "https://quotation-api-cdn.dunamu.com/v1/forex/recent?codes=FRX.KRWEUR" "https://open.er-api.com/v6/latest/EUR" "https://api.frankfurter.app/latest?from=EUR&to=KRW" "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json"; do
+            echo "=== $u" >> debug/fx.txt
+            curl -s -m 20 -D - -o /tmp/body -H "Origin: https://seungha9012-hue.github.io" "$u" | grep -i -E "^HTTP|access-control|date|cache-control" >> debug/fx.txt
+            head -c 600 /tmp/body >> debug/fx.txt; echo >> debug/fx.txt
+          done
+      - run: |
+          git config user.name github-actions[bot]; git config user.email github-actions[bot]@users.noreply.github.com
+          git add -f debug && git commit -m "debug output" && git push
