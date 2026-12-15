@@ -16,9 +16,10 @@ jobs:
       - run: python tools/debug_dump.py
       - name: FX CORS check
         run: |
+          set +e
           for u in "https://quotation-api-cdn.dunamu.com/v1/forex/recent?codes=FRX.KRWEUR" "https://open.er-api.com/v6/latest/EUR" "https://api.frankfurter.app/latest?from=EUR&to=KRW" "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json"; do
             echo "=== $u" >> debug/fx.txt
-            curl -s -m 20 -D - -o /tmp/body -H "Origin: https://seungha9012-hue.github.io" "$u" | grep -i -E "^HTTP|access-control|date|cache-control" >> debug/fx.txt
+            curl -s -m 20 -D - -o /tmp/body -H "Origin: https://seungha9012-hue.github.io" "$u" | grep -i -E "^HTTP|access-control|date|cache-control" >> debug/fx.txt || true
             head -c 600 /tmp/body >> debug/fx.txt; echo >> debug/fx.txt
           done
       - run: |
