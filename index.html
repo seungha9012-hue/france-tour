@@ -2162,10 +2162,12 @@
           : "";
 
         const airs = getAirlines(p);
-        const airText = airs.length ? airs.join(" · ") : "";
+        // 출발일·옵션마다 항공사가 다른 상품은 '대한항공 외 N'으로 줄이고 전체는 툴팁으로
+        const airText = airs.length > 2 ? `${airs[0]} 외 ${airs.length - 1}` : airs.join(" · ");
+        const airTitle = airs.length > 2 ? ` title="출발일별 이용 항공사: ${escapeHtml(airs.join(", "))}"` : "";
         const route = routeLabel(p);
         const routeParts = [];
-        if (airText) routeParts.push(`<span class="air">✈ ${escapeHtml(airText)}</span>`);
+        if (airText) routeParts.push(`<span class="air"${airTitle}>✈ ${escapeHtml(airText)}</span>`);
         if (route) routeParts.push(`<span class="route">🛬 ${escapeHtml(route)}</span>`);
         const routeHtml = routeParts.length
           ? `<div class="route-line">${routeParts.join(`<span class="sep">|</span>`)}</div>`

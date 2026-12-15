@@ -1209,6 +1209,14 @@ async def read_ybtour_event_rows(page):
 JS_YBTOUR_AIRLINES = """() => [...document.querySelectorAll('#airCd li[clicktab^="airLine_PRD_"]')]
     .map(li => ({tab: li.getAttribute('clicktab'), name: li.getAttribute('data-braze-data') || (li.innerText || '').trim()}))"""
 
+JS_YBTOUR_FILTER_STATE = """(name) => {
+    const chip = [...document.querySelectorAll('button')].some(b =>
+        (b.textContent || '').trim() === '삭제' && b.parentElement &&
+        (b.parentElement.textContent || '').replace('삭제', '').trim() === name);
+    const codes = [...document.querySelectorAll('li[title="상품번호"]')].map(e => e.textContent.trim());
+    return {chip, sig: codes.join(',')};
+}"""
+
 JS_YBTOUR_CLICK_AIRLINE = """(tab) => {
     const li = document.querySelector('#airCd li[clicktab="' + tab + '"]');
     if (!li) return false;
@@ -1245,7 +1253,18 @@ async def ybtour_airline_map(page, base_url, all_codes):
             await page.wait_for_timeout(3000)
             if not await page.evaluate(JS_YBTOUR_CLICK_AIRLINE, al["tab"]):
                 continue
-            await page.wait_for_timeout(3500)
+            # 선택 필터 칩(항공사명 + 삭제 버튼)이 나타나고 목록이 안정될 때까지 대기
+            applied, prev_sig = False, None
+            for _ in range(16):
+                await page.wait_for_timeout(700)
+                state = await page.evaluate(JS_YBTOUR_FILTER_STATE, al["name"])
+                if state["chip"] and state["sig"] and state["sig"] == prev_sig:
+                    applied = True
+                    break
+                prev_sig = state["sig"]
+            if not applied:
+                print(f"[노랑풍선] 이용항공 '{al['name']}' 필터 적용 확인 실패 → 건너뜀")
+                continue
             codes = await ybtour_codes_on_page(page)
             # 필터가 적용되지 않아 전체 목록이 그대로 나온 경우는 버림
             if not codes or (all_codes and len(codes) >= len(all_codes)):
@@ -2067,7 +2086,11 @@ async def main():
                 return True
             # 항공사·IN/OUT 정보가 없는 기존 스냅샷은 실제 상세 페이지가 있는 상품에 한해 재수집
             return snap.get("flight_v") != FLIGHT_PARSE_VERSION and is_detail_url(it.get("url", ""))
-        need_detail = [item for item in all_products if needs_detail(item)][:MAX_DETAIL_FETCH_PER_RUN]
+        # 항공사 미표기 → IN/OUT 미확보 순으로 우선 처리
+        need_detail = sorted(
+            [item for item in all_products if needs_detail(item)],
+            key=lambda it: (it.get("airline") != "항공사 미표기", bool(it.get("in_city")))
+        )[:MAX_DETAIL_FETCH_PER_RUN]
         if need_detail:
             print(f"[상세 스냅샷] 신규 {len(need_detail)}건 표준 폼 수집 시작...")
             detail_sem = asyncio.Semaphore(MAX_CONCURRENT_AGENCIES)
